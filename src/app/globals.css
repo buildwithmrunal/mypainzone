@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --mpz-banner-offset: 33px;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #050505;
+    color: #f4f4f5;
+  }
+
+  body {
+    overscroll-behavior: none;
+  }
+
+  main > :first-child {
+    margin-top: 0 !important;
+  }
+
+  main > :last-child {
+    margin-bottom: 0 !important;
+  }
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  background-color: #fe7c01;
+  color: #050505;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-radius: 0.25rem;
+}
+
+:where(a:any-link, button, input, select, textarea):focus-visible {
+  outline: 2px solid #fe7c01;
+  outline-offset: 2px;
+}
+
+.bg-radial {
+  background-image: radial-gradient(ellipse at center, var(--tw-gradient-stops));
+}
+
+@keyframes heroZoom {
+  0%,
+  100% {
+    transform: scale(1.04);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.animate-hero-bg {
+  animation: heroZoom 24s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.28;
+    transform: scale(1.06);
+  }
+}
+
+.animate-ambient-glow {
+  animation: pulseGlow 8s ease-in-out infinite;
+}
+
+@keyframes bounceSlow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.animate-bounce-slow {
+  animation: bounceSlow 2s ease-in-out infinite;
+}
+
+@keyframes rotatePhrase1 {
+  0%,
+  28% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  33%,
+  95% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rotatePhrase2 {
+  0%,
+  28% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  33%,
+  61% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  66%,
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes rotatePhrase3 {
+  0%,
+  61% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  66%,
+  95% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.animate-phrase-1 {
+  animation: rotatePhrase1 6s infinite ease-in-out;
+}
+
+.animate-phrase-2 {
+  animation: rotatePhrase2 6s infinite ease-in-out;
+}
+
+.animate-phrase-3 {
+  animation: rotatePhrase3 6s infinite ease-in-out;
+}
+
+/* Native <dialog> mobile navigation drawer reset & slide transition */
+dialog.mpz-drawer {
+  inset: 0;
+  width: 100dvw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+dialog.mpz-drawer::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+}
+
+dialog.mpz-modal {
+  max-width: 560px;
+  width: calc(100dvw - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0e0e11;
+  color: #f4f4f5;
+  border-radius: 0.75rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.95);
+}
+
+dialog.mpz-modal::backdrop {
+  background: rgba(5, 5, 5, 0.88);
+  backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-bg,
+  .animate-ambient-glow,
+  .animate-bounce-slow,
+  .animate-phrase-1,
+  .animate-phrase-2,
+  .animate-phrase-3,
+  .animate-pulse {
+    animation: none !important;
+  }
+
+  .animate-phrase-1 {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .animate-phrase-2,
+  .animate-phrase-3 {
+    display: none !important;
+  }
+}

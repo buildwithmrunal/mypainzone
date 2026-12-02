@@ -1,0 +1,115 @@
+{
+  "seo": {
+    "title": "MY PAIN ZONE® — Brand Vision & Creatine Monohydrate",
+    "description": "Welcome to MyPainZone — a fitness and sports nutrition brand built around performance, ambition, wellness, and community."
+  },
+  "hero": {
+    "id": "brand-manifesto",
+    "backgroundAssetId": "hero-gym-atmosphere",
+    "backgroundAlt": "Cinematic Gym Atmosphere / Video Frame",
+    "kickerPrefix": "A",
+    "rotatingPhrases": ["BRAND.", "COMMUNITY.", "MOVEMENT."],
+    "headlinePrefix": "MORE THAN A",
+    "headlineScript": "Fitness",
+    "headlineSuffix": "BRAND",
+    "subheadline": "Built with purpose. driven by people",
+    "description": "Welcome to MyPainZone — a fitness and sports nutrition brand built around performance, ambition, wellness, and community.",
+    "pills": [
+      "SPORTS NUTRITION & PERFORMANCE",
+      "CREATORS CLUB COMMUNITY",
+      "HOLISTIC ATHLETIC WELLNESS"
+    ],
+    "primaryCta": {
+      "label": "EXPLORE CREATORS CLUB COMMUNITY",
+      "href": "#creators-club"
+    },
+    "scrollCue": {
+      "label": "SCROLL TO EXPLORE ↓",
+      "href": "#creators-club"
+    }
+  },
+  "creatorsClub": {
+    "id": "creators-club",
+    "badge": "COMMUNITY OF DISCIPLINE",
+    "headingPrefix": "Creators Club",
+    "headingScript": "Community",
+    "description": "Built for fitness creators, athletes, and storytellers who live the work.",
+    "steps": ["01 CREATE", "02 CONNECT", "03 GROW"],
+    "primaryReel": {
+      "stepHeadline": "CREATE",
+      "assetId": "creator-reel-aakash",
+      "alt": "Aakash training hard reel",
+      "reelBadge": "REEL",
+      "initials": "AF",
+      "handle": "@Aakash_Fit",
+      "followers": "1.2M",
+      "caption": "\"No shortcuts. Pure heavy training powered by @MyPainZone Creatine.\"",
+      "audio": "Aakash_Fit • Original Audio",
+      "likes": "45K",
+      "comments": "198"
+    },
+    "secondaryReels": [
+      {
+        "position": "upper",
+        "stepHeadline": "CONNECT",
+        "assetId": "creator-reel-priya",
+        "alt": "Female fitness creator mobility and stretching reel",
+        "badgeIcon": "self_improvement",
+        "badgeLabel": "MOBILITY",
+        "badgeVariant": "dark",
+        "handle": "@priya.yoga.power",
+        "verified": false,
+        "caption": "Deep recovery & flexibility session",
+        "likesLabel": "32.4K likes"
+      },
+      {
+        "position": "lower",
+        "stepHeadline": "GROW",
+        "assetId": "creator-reel-rohit",
+        "alt": "Athletic male creator taking creatine powder scoop reel",
+        "badgeIcon": "bolt",
+        "badgeLabel": "NUTRITION",
+        "badgeVariant": "primary",
+        "handle": "@rohit_lifts",
+        "verified": true,
+        "caption": "Post-workout Raw 0.0 Creatine protocol",
+        "likesLabel": "68.1K likes"
+      }
+    ],
+    "ctaLabel": "JOIN CREATORS CLUB",
+    "whatsappMessage": "Hello My Pain Zone, I would like to apply for the Creators Club"
+  },
+  "founder": {
+    "id": "founder-manifesto",
+    "portraitAssetId": "founder-tanmay",
+    "portraitAlt": "Founder of My Pain Zone",
+    "name": "TANMAY MISALE",
+    "roleBadge": "FOUNDER",
+    "headingPrefix": "WHY MY PAIN ZONE",
+    "headingScript": "Exists",
+    "paragraphs": [
+      "\"I didn't start My Pain Zone to build another supplement label. I built it because the fitness industry was full of shortcuts, fillers, and synthetic promises that disrespect the grit an athlete puts in every single day.\"",
+      "\"Pain is not a setback; it is the exact boundary where growth begins. We exist to engineer zero-compromise sports nutrition and a relentless culture of discipline — giving every creator, lifter, and fighter the exact fuel they need to push beyond comfort.\""
+    ],
+    "storyLinkLabel": "Read our story.",
+    "storyLinkHref": "#founder-manifesto",
+    "nextSectionLabel": "Scroll more to see our feature product",
+    "nextSectionHref": "#creatine-featured"
+  },
+  "featuredProduct": {
+    "id": "creatine-featured",
+    "badge": "PURE PERFORMANCE FORMULATION",
+    "headlineLines": ["Elevate", "Your Fitness"],
+    "headlineAccent": "Journey",
+    "description": "Take your workout to the next level with MY PAIN ZONE® Micronised Creatine Monohydrate, the ultimate performance enhancer.",
+    "specs": ["250G NET WT", "83 SERVINGS", "RAW 0.0 UNFLAVOURED"],
+    "assetId": "creatine-tilted-jar",
+    "assetAlt": "MY PAIN ZONE Micronised Creatine Monohydrate Tilted Jar",
+    "productHref": "/products/creatine-monohydrate",
+    "bottomPrompt": "Start Your Fitness Transformation Today!",
+    "exploreLabel": "Explore more PRODUCTS",
+    "exploreHref": "/shop",
+    "whatsappLabel": "Order on WhatsApp",
+    "whatsappMessage": "Hello My Pain Zone, I would like to order Creatine Monohydrate"
+  }
+}

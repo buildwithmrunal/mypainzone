@@ -1,0 +1,491 @@
+{
+  "products": [
+    {
+      "id": "creatine-monohydrate",
+      "slug": "creatine-monohydrate",
+      "hasDetailPage": true,
+      "featuredOrder": 1,
+      "bestSellerRank": 1,
+      "releaseOrder": 1,
+      "seo": {
+        "title": "Micronized Creatine Monohydrate | MY PAIN ZONE®",
+        "description": "100% pure 200-mesh pharmaceutical-grade Micronized Creatine Monohydrate. 250g jar, 83 servings, zero fillers."
+      },
+      "breadcrumbTitle": "Micronized Creatine Monohydrate",
+      "shopTitle": "Micronized creatine monohydrate",
+      "title": "MICRONIZED CREATINE MONOHYDRATE",
+      "price": 999,
+      "currency": "₹",
+      "taxNote": "(Incl. of all taxes)",
+      "rating": "4.9",
+      "reviewCountLabel": "1,420 REVIEWS",
+      "inStockLabel": "IN STOCK",
+      "badge": "Best Seller",
+      "badgeUppercase": "BEST SELLER",
+      "sizeLabel": "250g Jar · 83 Servings",
+      "promoPlaceholder": "ENTER CODE (E.G. MPZCLUB)",
+      "validPromoCodes": {
+        "MPZCLUB": "MPZCLUB verified — Free personalized diet & workout plan + priority dispatch unlocked.",
+        "PAINZONE10": "PAINZONE10 applied — 10% member privilege eligible on WhatsApp checkout."
+      },
+      "whatsappButtonLabel": "Order on Whatsapp",
+      "whatsappMessage": "Hi My Pain Zone, I would like to order Micronized Creatine Monohydrate 250g",
+      "deliveryHighlight": "Free Express Delivery:",
+      "deliveryDetail": "Dispatches today. Arrives in 2-4 business days.",
+      "shopAssetId": "shop-creatine-jar",
+      "shopImageAlt": "Creatine Monohydrate 250g",
+      "pdpAssetId": "creatine-pdp-showcase",
+      "pdpImageAlt": "Micronized Creatine Monohydrate 250g Jar with 3g scoop of pure powder",
+      "pdpThumbAlt": "Micronized Creatine Monohydrate 250g Jar thumbnail",
+      "highlights": [
+        { "icon": "check_circle", "title": "100% PURE", "subtitle": "No additives or sugar" },
+        { "icon": "check_circle", "title": "ZERO FILLERS", "subtitle": "Ultra-clean compound" },
+        { "icon": "bolt", "title": "ATP SYNTHESIS", "subtitle": "Explosive muscle power" },
+        { "icon": "filter_vintage", "title": "200 MESH ULTRA-FINE", "subtitle": "Instant dissolve & mix" }
+      ],
+      "galleryPanels": {
+        "labTest": {
+          "eyebrow": "THIRD-PARTY ANALYTICAL REPORT",
+          "heading": "99.9% HPLC VERIFIED PURITY",
+          "items": [
+            { "label": "ACTIVE COMPOUND", "value": "Creatine Monohydrate (200 Mesh)" },
+            { "label": "HEAVY METALS", "value": "Not Detected (ICP-MS)" },
+            { "label": "WADA COMPLIANCE", "value": "100% Banned-Substance Free" },
+            { "label": "BATCH STATUS", "value": "Pharmaceutical Standard Passed" }
+          ]
+        },
+        "facts": {
+          "eyebrow": "SUPPLEMENT FACTS // SERVING SIZE: 1 LEVEL SCOOP (3g)",
+          "heading": "83 SERVINGS PER CONTAINER",
+          "items": [
+            { "label": "MICRONISED CREATINE MONOHYDRATE", "value": "3,000 mg" },
+            { "label": "ADDED SUGAR / FLAVOURS", "value": "0 g" },
+            { "label": "NET WEIGHT", "value": "250 g (Raw Unflavoured)" },
+            { "label": "DIETARY PROFILE", "value": "100% Vegetarian Nutraceutical" }
+          ]
+        },
+        "usage": {
+          "eyebrow": "PROTOCOL // DAILY DOSAGE",
+          "heading": "3G DAILY CONSISTENCY",
+          "items": [
+            { "label": "STEP 01 — MIX", "value": "1 level scoop (3g) in 250ml cold water or juice" },
+            { "label": "STEP 02 — TIMING", "value": "Post-workout or morning on rest days" },
+            { "label": "STEP 03 — HYDRATION", "value": "Consume 3–4 liters of water daily" }
+          ]
+        }
+      },
+      "scienceVariant": "lab-standard",
+      "labStandard": {
+        "eyebrow": "Purity isn't a claim.",
+        "heading": "IT'S A STANDARD",
+        "description": "Every batch undergoes rigorous quality testing so you get creatine that's tested for purity, quality, and consistency.",
+        "verifications": ["Purity Verified", "Quality Verified", "Consistency Verified"],
+        "footnote": "Manufactured to German Pharmaceutical Standards · Certified Pure Compound",
+        "assetId": "creatine-lab-testing",
+        "imageAlt": "Pharmaceutical cleanroom laboratory technician conducting rigorous quality and purity testing of pure micronized creatine monohydrate powder"
+      },
+      "benefitsSection": {
+        "kicker": "FUEL EVERY REP.",
+        "watermark": "POWER SET",
+        "heading": "POWER EVERY SET.",
+        "cards": [
+          {
+            "kicker": "SUPPORTS",
+            "titleLine1": "LEAN MUSCLE",
+            "titleLine2": "GROWTH",
+            "assetId": "creatine-benefit-muscle",
+            "alt": "Lean Muscle Growth",
+            "imageClass": "brightness-90"
+          },
+          {
+            "kicker": "ENHANCES MUSCLE",
+            "titleLine1": "PERFORMANCE",
+            "titleLine2": "& RECOVERY",
+            "assetId": "creatine-benefit-recovery",
+            "alt": "Performance and Recovery",
+            "imageClass": "brightness-85 sepia-[0.35] hue-rotate-[340deg]"
+          },
+          {
+            "kicker": "INCREASES",
+            "titleLine1": "EXPLOSIVE",
+            "titleLine2": "POWER",
+            "assetId": "creatine-benefit-power",
+            "alt": "Explosive Power Lift",
+            "imageClass": "brightness-90"
+          },
+          {
+            "kicker": "BOOSTS ATP FOR",
+            "titleLine1": "STRENGTH &",
+            "titleLine2": "ENDURANCE",
+            "assetId": "creatine-benefit-strength",
+            "alt": "Strength and Endurance",
+            "imageClass": "brightness-90"
+          }
+        ]
+      },
+      "reviews": {
+        "heading": "Customer Reviews",
+        "averageRating": "4.7",
+        "totalRatingsLabel": "Based on 20,378 customer ratings",
+        "distribution": [
+          { "stars": "5 star", "percent": 75 },
+          { "stars": "4 star", "percent": 20 },
+          { "stars": "3 star", "percent": 3 },
+          { "stars": "2 star", "percent": 1 },
+          { "stars": "1 star", "percent": 2 }
+        ],
+        "carouselEyebrow": "WHAT OUR CONSUMERS SAY",
+        "initialSlideIndex": 1,
+        "items": [
+          {
+            "name": "Rahul Sharma",
+            "avatarAssetId": "reviewer-rahul",
+            "date": "Aug 18, 2023",
+            "verifiedText": "Verified Buyer",
+            "title": "Best micronized creatine in India",
+            "quote": "Clean 200-mesh powder. Dissolves completely within seconds, no grittiness or stomach issues. Noticeable strength gains after 2 weeks of consistent intake."
+          },
+          {
+            "name": "Ananya Deshmukh",
+            "avatarAssetId": "reviewer-ananya",
+            "date": "Nov 04, 2023",
+            "verifiedText": "Verified Buyer",
+            "title": "Zero bloating, pure performance",
+            "quote": "Unlike generic brands that feel like drinking sand, this blends seamlessly into my morning post-workout shake. Explosive sets during heavy squats."
+          },
+          {
+            "name": "Vivek Nair",
+            "avatarAssetId": "reviewer-vivek",
+            "date": "Jul 10, 2023",
+            "verifiedText": "Verified Buyer",
+            "title": "Fast delivery & good mix",
+            "quote": "Very fast delivery, mixes quickly in shaker without clumps. Recovery times between high volume deadlifts improved notably."
+          },
+          {
+            "name": "Priya Patel",
+            "avatarAssetId": "reviewer-priya",
+            "date": "Sep 29, 2023",
+            "verifiedText": "Verified Buyer",
+            "title": "Authentic lab quality",
+            "quote": "Scanned the QR batch code and verified the purity analysis. My power output on overhead presses has shot up. Genuine standard."
+          },
+          {
+            "name": "Rohan Kulkarni",
+            "avatarAssetId": "reviewer-rohan",
+            "date": "Jan 12, 2024",
+            "verifiedText": "Verified Buyer",
+            "title": "Peak cellular stamina",
+            "quote": "The 200 mesh micronization makes a huge difference in hydration and gut comfort. Easily the benchmark for Indian sports nutrition."
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "question": "What are the primary ingredients in this creatine formula?",
+          "answer": "MY PAIN ZONE® Micronised Creatine Monohydrate contains 100% pure pharmaceutical-grade creatine monohydrate with zero unlisted fillers, artificial flavors, sweetening agents, or preservatives. Each 3g serving delivers pure, unadulterated micronized compound."
+        },
+        {
+          "question": "What are the key benefits of incorporating this creatine into my routine?",
+          "answer": "Creatine monohydrate rapidly saturates intramuscular phosphocreatine reserves, accelerating the regeneration of ATP (adenosine triphosphate) during high-intensity training. This translates to increased maximal strength, explosive power, enhanced training volume, and faster inter-set recovery."
+        },
+        {
+          "question": "Is this supplement safe and free from banned substances?",
+          "answer": "Yes. Every production batch undergoes rigorous third-party analytical lab screening to German pharmaceutical standards. It is 100% compliant with WADA guidelines and certified free from banned substances, heavy metals, and harmful contaminants."
+        },
+        {
+          "question": "How should I consume this creatine for optimal results?",
+          "answer": "Mix 1 level scoop (3g) with 250ml of water, fruit juice, or your preferred post-workout protein shake. Consume daily, ideally post-workout or in the morning. Ensure you maintain adequate daily hydration (3-4 liters of water)."
+        }
+      ],
+      "trustPillars": [
+        {
+          "icon": "verified_user",
+          "title": "TRUSTED QUALITY",
+          "description": "Third-party tested and certified for peak biological purity."
+        },
+        {
+          "icon": "science",
+          "title": "QUALITY ASSURED",
+          "description": "Zero unlisted fillers, artificial additives, or banned substances."
+        },
+        {
+          "icon": "local_shipping",
+          "title": "RELIABLE DELIVERY",
+          "description": "Expedited and temperature-controlled dispatch straight to your door."
+        }
+      ]
+    },
+    {
+      "id": "moringa-leaf-powder",
+      "slug": "moringa-leaf-powder",
+      "hasDetailPage": true,
+      "featuredOrder": 2,
+      "bestSellerRank": 2,
+      "releaseOrder": 2,
+      "seo": {
+        "title": "Organic Moringa Leaf Powder | MY PAIN ZONE®",
+        "description": "100% pure organically cultivated shade-dried Moringa Oleifera leaf powder. 92+ essential nutrients, 7x Vitamin C vs oranges."
+      },
+      "breadcrumbTitle": "Organic Moringa Leaf Powder",
+      "shopTitle": "Organic Moringa Leaf Powder",
+      "title": "ORGANIC MORINGA LEAF POWDER",
+      "price": 599,
+      "currency": "₹",
+      "taxNote": "(Incl. of all taxes)",
+      "rating": "4.9",
+      "reviewCountLabel": "1,420 REVIEWS",
+      "inStockLabel": "IN STOCK",
+      "badge": null,
+      "badgeUppercase": null,
+      "sizeLabel": "250g Pouch · 100% Pure Organic Leaf",
+      "promoPlaceholder": "ENTER CODE (E.G. MPZCLUB)",
+      "validPromoCodes": {
+        "MPZCLUB": "MPZCLUB verified — Free personalized diet & workout plan + priority dispatch unlocked.",
+        "PAINZONE10": "PAINZONE10 applied — 10% member privilege eligible on WhatsApp checkout."
+      },
+      "whatsappButtonLabel": "Order on Whatsapp",
+      "whatsappMessage": "Hi My Pain Zone, I would like to order Organic Moringa Leaf Powder 250g",
+      "deliveryHighlight": "Free Express Delivery:",
+      "deliveryDetail": "Dispatches today. Arrives in 2-4 business days.",
+      "shopAssetId": "shop-moringa-pouch",
+      "shopImageAlt": "Moringa Leaf Powder 250g",
+      "pdpAssetId": "moringa-pdp-showcase",
+      "pdpImageAlt": "MY PAIN ZONE Organic Moringa Leaf Powder Pouch with ceramic bowl of fresh green moringa powder",
+      "pdpThumbAlt": "Organic Moringa Leaf Powder showcase thumbnail",
+      "highlights": [
+        { "icon": "eco", "title": "100% ORGANIC", "subtitle": "Pure Moringa Oleifera leaf" },
+        { "icon": "check_circle", "title": "ZERO ADDITIVES", "subtitle": "No fillers, sugars or preservatives" },
+        { "icon": "spa", "title": "NUTRIENT DENSE", "subtitle": "Rich in iron, vitamins & antioxidants" },
+        { "icon": "filter_vintage", "title": "SHADE DRIED", "subtitle": "Maximum chlorophyll & bio-actives" }
+      ],
+      "galleryPanels": {
+        "labTest": {
+          "eyebrow": "BOTANICAL PURITY SCREENING",
+          "heading": "FSSAI & ISO 22000 CERTIFIED",
+          "items": [
+            { "label": "BOTANICAL SPECIES", "value": "100% Moringa Oleifera Leaf" },
+            { "label": "HEAVY METALS & PESTICIDES", "value": "Tested Negative per Batch" },
+            { "label": "PROCESSING", "value": "Low-Temp Shade-Dried & Micro-Milled" },
+            { "label": "PRESERVATIVES / GMO", "value": "Zero Additives, Non-GMO" }
+          ]
+        },
+        "facts": {
+          "eyebrow": "BOTANICAL NUTRITION // SERVING SIZE: 1 TSP (3g)",
+          "heading": "92+ NATURAL MICRONUTRIENTS",
+          "items": [
+            { "label": "MORINGA OLEIFERA LEAF POWDER", "value": "3,000 mg (100%)" },
+            { "label": "ANTIOXIDANT COMPOUNDS", "value": "46 Natural Antioxidants" },
+            { "label": "NET WEIGHT", "value": "250 g Aroma-Locked Pouch" },
+            { "label": "DIETARY PROFILE", "value": "100% Vegan, Gluten-Free" }
+          ]
+        },
+        "usage": {
+          "eyebrow": "PROTOCOL // DAILY RITUAL",
+          "heading": "1 TEASPOON DAILY VITALITY",
+          "items": [
+            { "label": "STEP 01 — MIX", "value": "1 teaspoon (2.5g–3g) in lukewarm water or smoothie" },
+            { "label": "STEP 02 — TIMING", "value": "Morning fasted or post-training recovery" },
+            { "label": "STEP 03 — STORAGE", "value": "Reseal zip-lock tightly away from sunlight" }
+          ]
+        }
+      },
+      "scienceVariant": "moringa-anatomy",
+      "moringaAnatomy": {
+        "pouchAssetId": "moringa-clear-pouch",
+        "pouchAlt": "Transparent clear plastic packaging pouch with whole moringa leaves and green powder",
+        "callouts": [
+          {
+            "title": "Moringa Leaves",
+            "line1": "100% pure leaves.",
+            "highlight": "No stems, no fillers."
+          },
+          {
+            "title": "Vitamin C",
+            "line1": "7x more than oranges.",
+            "highlight": "Immunity support & cellular defense."
+          }
+        ],
+        "brandTag": "MY PAIN ZONE®",
+        "productHeading": "Moringa Powder",
+        "bigMetric": "92+ nutrients",
+        "metricSubline": "in every single teaspoon."
+      },
+      "nutrientStrip": {
+        "eyebrow": "PURE. POTENT. PROVEN.",
+        "heading": "Rooted in science, formulated to work.",
+        "metrics": [
+          { "value": "7x", "unit": "", "accent": false, "labelLine1": "VITAMIN C", "labelLine2": "VS ORANGES" },
+          { "value": "92+", "unit": "", "accent": true, "labelLine1": "ESSENTIAL", "labelLine2": "NUTRIENTS" },
+          { "value": "0", "unit": "g", "accent": false, "labelLine1": "ARTIFICIAL", "labelLine2": "INGREDIENTS" },
+          { "value": "100", "unit": "%", "accent": false, "labelLine1": "NATURAL &", "labelLine2": "VEGETARIAN" }
+        ]
+      },
+      "benefitsSection": {
+        "kicker": "NOURISH EVERY SYSTEM.",
+        "watermark": "VITALITY",
+        "heading": "VITALITY EVERY DAY.",
+        "cards": [
+          {
+            "kicker": "SUPPORTS",
+            "titleLine1": "IMMUNITY &",
+            "titleLine2": "VITALITY",
+            "assetId": "moringa-benefit-immunity",
+            "alt": "Supports Immunity & Vitality",
+            "imageClass": "brightness-90"
+          },
+          {
+            "kicker": "ENHANCES",
+            "titleLine1": "METABOLISM",
+            "titleLine2": "& DETOX",
+            "assetId": "moringa-benefit-metabolism",
+            "alt": "Metabolism and Detox",
+            "imageClass": "brightness-85"
+          },
+          {
+            "kicker": "PROMOTES",
+            "titleLine1": "CELLULAR",
+            "titleLine2": "RECOVERY",
+            "assetId": "moringa-benefit-cellular",
+            "alt": "Cellular Energy and Recovery Matrix",
+            "imageClass": "brightness-90"
+          },
+          {
+            "kicker": "BOOSTS",
+            "titleLine1": "NATURAL ENERGY",
+            "titleLine2": "& FOCUS",
+            "assetId": "moringa-benefit-energy",
+            "alt": "Lean muscular athletic man jogging outdoors in city garden",
+            "imageClass": "brightness-90"
+          }
+        ]
+      },
+      "reviews": {
+        "heading": "Customer Reviews",
+        "averageRating": "4.7",
+        "totalRatingsLabel": "Based on 20,378 customer ratings",
+        "distribution": [
+          { "stars": "5 star", "percent": 75 },
+          { "stars": "4 star", "percent": 20 },
+          { "stars": "3 star", "percent": 3 },
+          { "stars": "2 star", "percent": 1 },
+          { "stars": "1 star", "percent": 2 }
+        ],
+        "carouselEyebrow": "WHAT OUR CONSUMERS SAY",
+        "initialSlideIndex": 3,
+        "items": [
+          {
+            "name": "Rahul Sharma",
+            "avatarAssetId": "reviewer-rahul",
+            "date": "Aug 18, 2023",
+            "verifiedText": "Verified Buyer",
+            "title": "Pure green powerhouse",
+            "quote": "Vibrant deep green colour and fresh botanical aroma. Mixes smoothly into warm water and gives clean, sustained vitality without any jitteriness or crash."
+          },
+          {
+            "name": "Ananya Deshmukh",
+            "avatarAssetId": "reviewer-ananya",
+            "date": "Nov 04, 2023",
+            "verifiedText": "Verified Buyer",
+            "title": "High energy without caffeine crash",
+            "quote": "I replaced my afternoon coffee with 1 tsp of this Organic Moringa powder. Digestion feels super light and my morning focus has improved tenfold."
+          },
+          {
+            "name": "Vivek Nair",
+            "avatarAssetId": "reviewer-vivek",
+            "date": "Jul 10, 2023",
+            "verifiedText": "Verified Buyer",
+            "title": "Mixes wonderfully in morning smoothies",
+            "quote": "Fine grade powder that blends effortlessly without clumping. Noticeable boost in gut comfort and post-workout inflammation recovery."
+          },
+          {
+            "name": "Priya Patel",
+            "avatarAssetId": "reviewer-priya",
+            "date": "Sep 29, 2023",
+            "verifiedText": "Verified Buyer",
+            "title": "Authentic organic quality",
+            "quote": "Zero earthy bitterness compared to common retail brands. Pure shade-dried leaf with unmatched nutrient integrity. Truly elite botanical standard."
+          },
+          {
+            "name": "Rohan Kulkarni",
+            "avatarAssetId": "reviewer-rohan",
+            "date": "Jan 12, 2024",
+            "verifiedText": "Verified Buyer",
+            "title": "Peak cellular stamina",
+            "quote": "The 200 mesh micronization makes a huge difference in hydration and gut comfort. Easily the benchmark for Indian sports nutrition."
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "question": "What are the primary ingredients in this Moringa formula?",
+          "answer": "MY PAIN ZONE® Organic Moringa Leaf Powder contains 100% pure organically cultivated Moringa Oleifera leaves, shade-dried and micro-milled with zero additives, binders, or artificial colors."
+        },
+        {
+          "question": "What are the key health and fitness benefits of Moringa Leaf Powder?",
+          "answer": "Moringa is a complete botanical superfood containing 90+ nutrients, 46 antioxidants, and essential amino acids. It supports natural metabolic energy, joint mobility, systemic recovery, immune resilience, and cellular health without stimulants."
+        },
+        {
+          "question": "Is this supplement certified pure and free from contaminants?",
+          "answer": "Yes. Every harvest batch undergoes thorough testing for heavy metals, pesticides, and microbial purity. 100% compliant with FSSAI, ISO 22000, and organic agricultural standards."
+        },
+        {
+          "question": "How should I consume Moringa Leaf Powder for best results?",
+          "answer": "Mix 1 teaspoon (2.5g–3g) daily with lukewarm water, fresh vegetable juices, morning smoothies, or your post-workout greens shake."
+        }
+      ],
+      "trustPillars": [
+        {
+          "icon": "eco",
+          "title": "100% ORGANIC & PURE",
+          "description": "Certified organic shade-dried leaves with zero additives."
+        },
+        {
+          "icon": "spa",
+          "title": "BOTANICALLY VERIFIED",
+          "description": "Tested for peak chlorophyll, vital minerals, and micronutrients."
+        },
+        {
+          "icon": "verified_user",
+          "title": "FRESH SEAL GUARANTEE",
+          "description": "Aroma-locked zipper pouch preserving raw botanical potency."
+        }
+      ]
+    },
+    {
+      "id": "beet-root-powder",
+      "slug": "beet-root-powder",
+      "hasDetailPage": false,
+      "featuredOrder": 3,
+      "bestSellerRank": 3,
+      "releaseOrder": 3,
+      "shopTitle": "Pure Beet Root Powder",
+      "title": "PURE BEET ROOT POWDER",
+      "price": 699,
+      "currency": "₹",
+      "badge": null,
+      "sizeLabel": "250g Pouch · Beta Vulgaris",
+      "shopAssetId": "shop-beetroot-pouch",
+      "shopImageAlt": "Beet Root Powder 250g",
+      "whatsappMessage": "Hi My Pain Zone, I would like to order Pure Beet Root Powder 250g",
+      "summary": "100% pure, natural Beta Vulgaris root powder engineered for nitric oxide endurance, blood flow, and clean stamina."
+    },
+    {
+      "id": "ashwagandha-powder",
+      "slug": "ashwagandha-powder",
+      "hasDetailPage": false,
+      "featuredOrder": 4,
+      "bestSellerRank": 4,
+      "releaseOrder": 4,
+      "shopTitle": "Pure Ashwagandha Powder",
+      "title": "PURE ASHWAGANDHA POWDER",
+      "price": 799,
+      "currency": "₹",
+      "badge": null,
+      "sizeLabel": "250g Pouch · Withania Somnifera",
+      "shopAssetId": "shop-ashwagandha-pouch",
+      "shopImageAlt": "Ashwagandha Root Powder 250g",
+      "whatsappMessage": "Hi My Pain Zone, I would like to order Pure Ashwagandha Powder 250g",
+      "summary": "100% pure Withania Somnifera root powder supporting stress resilience, recovery sleep, strength, and vitality."
+    }
+  ]
+}

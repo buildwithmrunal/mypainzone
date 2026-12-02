@@ -1,0 +1,62 @@
+{
+  "brand": {
+    "name": "MY PAIN ZONE®",
+    "shortName": "MY PAIN ZONE",
+    "logoAssetId": "brand-logo",
+    "logoAlt": "MY PAIN ZONE Brand Logo",
+    "philosophyEyebrow": "MY PAIN ZONE // PHILOSOPHY",
+    "philosophyHeading": "DISCIPLINE OVER COMFORT",
+    "tagline": "ELITE TRAINING SERVICES & SUPREME PERFORMANCE NUTRITION",
+    "copyright": "© 2026 MY PAIN ZONE®. ALL RIGHTS RESERVED."
+  },
+  "announcementBanner": {
+    "prefix": "EVERY ORDER INCLUDES A",
+    "highlight": "FREE PERSONALIZED DIET & WORKOUT PLAN",
+    "suffix": "— TAILORED TO YOUR GOALS",
+    "dismissAriaLabel": "Dismiss banner"
+  },
+  "contact": {
+    "phoneDisplay": "+91 98765 43210",
+    "phoneHref": "tel:+919876543210",
+    "email": "support@mypainzone.com",
+    "emailHref": "mailto:support@mypainzone.com",
+    "whatsappBaseUrl": "https://wa.me/",
+    "whatsappConciergeMessage": "Hello My Pain Zone"
+  },
+  "navigation": {
+    "items": [
+      { "label": "Shop", "href": "/shop", "matchPrefix": "/shop" },
+      { "label": "Training & Services", "href": "/#creators-club", "matchPrefix": "" },
+      { "label": "Verify", "href": "/#creatine-featured", "matchPrefix": "" },
+      { "label": "Creator's Club", "href": "/#creators-club", "isPill": true, "matchPrefix": "" },
+      { "label": "About Us", "href": "/#brand-manifesto", "matchPrefix": "" },
+      { "label": "Our Story", "href": "/#founder-manifesto", "matchPrefix": "" }
+    ],
+    "mobileDrawer": {
+      "conciergeLabel": "WhatsApp Concierge",
+      "tagline": "Discipline Over Comfort"
+    }
+  },
+  "footer": {
+    "ordersHeading": "ORDERS & POLICIES",
+    "ordersLinks": [
+      { "label": "Shipping & Delivery", "href": "/shop#brand-trust-pillars" },
+      { "label": "Returns", "href": "/shop#brand-trust-pillars" }
+    ],
+    "customerCareHeading": "CUSTOMER CARE",
+    "certificationsHeading": "CERTIFICATIONS",
+    "certifications": [
+      { "label": "ISO 22000", "href": "/products/creatine-monohydrate#lab-standard" },
+      { "label": "GMP", "href": "/products/creatine-monohydrate#lab-standard" },
+      { "label": "HACCP", "href": "/products/creatine-monohydrate#lab-standard" },
+      { "label": "FSSAI", "href": "/products/moringa-leaf-powder#faq" }
+    ],
+    "newsletter": {
+      "heading": "NEWSLETTER",
+      "description": "Subscribe to receive updates, access to exclusive deals, and more.",
+      "placeholder": "E-mail",
+      "buttonLabel": "Subscribe",
+      "successMessage": "Subscribed. Exclusive formulation drops and member offers will arrive in your inbox."
+    }
+  }
+}

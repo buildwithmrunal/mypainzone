@@ -1,0 +1,50 @@
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), geolocation=(), microphone=()" },
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin-allow-popups" }
+      ]
+    },
+    {
+      "source": "/vault/(.*)",
+      "headers": [
+        { "key": "Content-Type", "value": "application/octet-stream" },
+        { "key": "Cross-Origin-Resource-Policy", "value": "same-origin" },
+        { "key": "Cache-Control", "value": "private, no-store" },
+        { "key": "Vary", "value": "Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site, Referer" },
+        { "key": "X-Robots-Tag", "value": "noindex, noimageindex" }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "src": "/vault/(.*)",
+      "has": [
+        { "type": "header", "key": "sec-fetch-site", "value": "cross-site" }
+      ],
+      "status": 403,
+      "dest": "/403.html"
+    },
+    {
+      "src": "/vault/(.*)",
+      "has": [
+        { "type": "header", "key": "sec-fetch-dest", "value": "document" }
+      ],
+      "status": 403,
+      "dest": "/403.html"
+    },
+    {
+      "src": "/vault/(.*)",
+      "has": [
+        { "type": "header", "key": "sec-fetch-mode", "value": "navigate" }
+      ],
+      "status": 403,
+      "dest": "/403.html"
+    }
+  ]
+}

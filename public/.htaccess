@@ -1,0 +1,22 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Block direct tab navigation or missing/external Referer for protected media vault
+  RewriteCond %{REQUEST_URI} ^/vault/ [NC]
+  RewriteCond %{HTTP:Sec-Fetch-Mode} ^navigate$ [NC,OR]
+  RewriteCond %{HTTP:Sec-Fetch-Dest} ^document$ [NC,OR]
+  RewriteCond %{HTTP:Sec-Fetch-Site} ^cross-site$ [NC,OR]
+  RewriteCond %{HTTP_REFERER} ^$ [OR]
+  RewriteCond %{HTTP_REFERER} !^https?://(www\.)?%{HTTP_HOST}(:[0-9]+)?/ [NC]
+  RewriteRule ^vault/ - [F,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.mpz$">
+    Header set Content-Type "application/octet-stream"
+    Header set Cross-Origin-Resource-Policy "same-origin"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Robots-Tag "noindex, noimageindex"
+    Header set Vary "Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site, Referer"
+  </FilesMatch>
+</IfModule>
