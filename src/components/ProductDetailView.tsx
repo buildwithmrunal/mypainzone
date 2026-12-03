@@ -191,6 +191,133 @@ export function ProductDetailView({ product }: { product: DetailProductRecord })
           </>
         )}
 
+        {product.scienceVariant === "root-potency" && product.rootPotency && (
+          <div
+            id="root-potency"
+            className="w-full my-8 relative rounded-xl border border-white/[0.08] bg-[#0c0c0f] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.85)]"
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+              <div className="lg:col-span-7 flex flex-col justify-between p-6 sm:p-10 lg:p-12 bg-gradient-to-br from-[#111115] via-[#0c0c0f] to-[#08080a] border-b lg:border-b-0 lg:border-r border-white/[0.08] space-y-8">
+                <div className="space-y-4">
+                  <h3 className="font-anton text-4xl sm:text-5xl lg:text-6xl text-[#f4f4f5] uppercase tracking-tight leading-[0.98]">
+                    {product.rootPotency.headingLine1}
+                    <br />
+                    <span className="text-[#fe7c01]">{product.rootPotency.headingLine2}</span>
+                  </h3>
+                  <p className="font-body-md text-sm sm:text-base text-[#a1a1aa] leading-relaxed max-w-xl">
+                    {product.rootPotency.description}
+                  </p>
+                </div>
+                <div className="grid grid-cols-3 gap-4 py-5 border-t border-b border-white/[0.08]">
+                  {product.rootPotency.stats.map((stat, idx) => (
+                    <div
+                      key={stat.label}
+                      className={`space-y-1 ${idx > 0 ? "border-l border-white/[0.08] pl-4" : ""}`}
+                    >
+                      <div
+                        className={`font-anton text-2xl sm:text-3xl tracking-tight ${
+                          stat.accent ? "text-[#fe7c01]" : "text-[#f4f4f5]"
+                        }`}
+                      >
+                        {stat.value}
+                      </div>
+                      <div className="font-label-caps-mono text-[10px] uppercase tracking-wider text-[#9ca3af]">
+                        {stat.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5">
+                  {product.rootPotency.verifications.map((label) => (
+                    <div key={label} className="flex items-center gap-2">
+                      <Icon name="verified" className="w-4 h-4 text-[#fe7c01]" />
+                      <span className="font-label-caps-mono text-xs uppercase tracking-wider text-[#e4e4e7]">
+                        {label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="lg:col-span-5 relative min-h-[300px] sm:min-h-[360px] lg:min-h-full bg-[#09090b] overflow-hidden">
+                <ProtectedImage
+                  assetId={product.rootPotency.assetId}
+                  alt={product.rootPotency.imageAlt}
+                  pendingLabel={`Stitch Visual: ${product.rootPotency.imageAlt}`}
+                  className="absolute inset-0 w-full h-full object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
+                <div className="absolute bottom-5 left-5 right-5 z-10 flex items-center justify-between gap-3 px-4 py-3 rounded-lg bg-black/75 backdrop-blur-md border border-white/[0.1]">
+                  <div className="flex flex-col">
+                    <span className="font-label-caps-mono text-[10px] uppercase tracking-widest text-[#fe7c01] font-semibold">
+                      {product.rootPotency.captionLabel}
+                    </span>
+                    <span className="font-body-md text-xs text-[#e4e4e7]">
+                      {product.rootPotency.captionValue}
+                    </span>
+                  </div>
+                  <Icon name="spa" className="w-5 h-5 text-[#fe7c01]" />
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {product.scienceVariant === "beet-conversion" && product.beetConversion && (
+          <div
+            id="beet-conversion"
+            className="w-full my-8 relative rounded-xl border border-white/[0.08] bg-[#0c0c0f] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.85)]"
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[420px]">
+              <div className="lg:col-span-6 relative min-h-[340px] sm:min-h-[400px] lg:min-h-[440px] bg-[#0e0e11] overflow-hidden flex flex-col justify-between p-6 sm:p-10 lg:p-12 border-b lg:border-b-0 lg:border-r border-white/[0.08]">
+                <ProtectedImage
+                  assetId={product.beetConversion.leftAssetId}
+                  alt={product.beetConversion.leftAlt}
+                  pendingLabel={`Stitch Visual: ${product.beetConversion.leftAlt}`}
+                  className="absolute inset-0 w-full h-full object-cover object-bottom"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-[#0e0e11]/95 via-[#0e0e11]/45 to-transparent pointer-events-none" />
+                <div className="relative z-10 space-y-2">
+                  <span className="font-label-caps-mono text-xs uppercase tracking-[0.2em] text-[#fe7c01] font-semibold block">
+                    {product.beetConversion.eyebrow}
+                  </span>
+                  <h3 className="font-anton text-4xl sm:text-5xl lg:text-6xl text-[#f4f4f5] uppercase tracking-tight leading-none drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
+                    <span className="text-[#fe7c01]">{product.beetConversion.leftHeadingAccent}</span>{" "}
+                    {product.beetConversion.leftHeadingSuffix}
+                  </h3>
+                </div>
+              </div>
+              <div className="lg:col-span-6 relative min-h-[340px] sm:min-h-[400px] lg:min-h-[440px] bg-[#09090b] overflow-hidden flex flex-col justify-between p-6 sm:p-10 lg:p-12">
+                <ProtectedImage
+                  assetId={product.beetConversion.rightAssetId}
+                  alt={product.beetConversion.rightAlt}
+                  pendingLabel={`Stitch Visual: ${product.beetConversion.rightAlt}`}
+                  className="absolute inset-0 w-full h-full object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/35 pointer-events-none" />
+                <div className="relative z-10 space-y-4">
+                  <h3 className="font-anton text-4xl sm:text-5xl lg:text-6xl text-white uppercase tracking-tight leading-[1.02] drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
+                    <span className="text-[#fe7c01]">{product.beetConversion.rightHeadingAccent}</span>{" "}
+                    {product.beetConversion.rightHeadingSuffix}
+                  </h3>
+                  <p className="font-body-md text-sm text-[#e4e4e7] leading-relaxed max-w-md">
+                    {product.beetConversion.description}
+                  </p>
+                </div>
+                <div className="relative z-10 pt-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5 border-t border-white/[0.15]">
+                  {product.beetConversion.verifications.map((label) => (
+                    <div key={label} className="flex items-center gap-2">
+                      <Icon name="verified" className="w-4 h-4 text-[#fe7c01]" />
+                      <span className="font-label-caps-mono text-xs uppercase tracking-wider text-[#f4f4f5]">
+                        {label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Staggered 4-Card Benefit Grid */}
         <section className="w-full py-10 my-4 border-t border-b border-white/[0.06] relative overflow-hidden">
           <div className="flex flex-col items-center text-center pt-6 pb-6 mb-12 sm:mb-16 relative">

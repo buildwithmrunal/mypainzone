@@ -454,38 +454,466 @@
     {
       "id": "beet-root-powder",
       "slug": "beet-root-powder",
-      "hasDetailPage": false,
+      "hasDetailPage": true,
       "featuredOrder": 3,
       "bestSellerRank": 3,
       "releaseOrder": 3,
+      "seo": {
+        "title": "Pure Beet Root Powder | MY PAIN ZONE®",
+        "description": "100% pure, shade-dried and stone-milled Beta Vulgaris root powder. Naturally rich in dietary nitrates and betalains for nitric oxide endurance, blood flow, and clean stamina."
+      },
+      "breadcrumbTitle": "Beet Root Powder",
       "shopTitle": "Pure Beet Root Powder",
-      "title": "PURE BEET ROOT POWDER",
-      "price": 699,
+      "title": "BEET ROOT POWDER",
+      "price": 599,
       "currency": "₹",
+      "taxNote": "(Incl. of all taxes)",
+      "rating": "4.9",
+      "reviewCountLabel": "1,420 REVIEWS",
+      "inStockLabel": "IN STOCK",
       "badge": null,
-      "sizeLabel": "250g Pouch · Beta Vulgaris",
+      "badgeUppercase": null,
+      "sizeLabel": "250g Pouch · 100% Pure Beta Vulgaris",
+      "promoPlaceholder": "ENTER CODE (E.G. MPZCLUB)",
+      "validPromoCodes": {
+        "MPZCLUB": "MPZCLUB verified — Free personalized diet & workout plan + priority dispatch unlocked.",
+        "PAINZONE10": "PAINZONE10 applied — 10% member privilege eligible on WhatsApp checkout."
+      },
+      "whatsappButtonLabel": "Order on Whatsapp",
+      "whatsappMessage": "Hi My Pain Zone, I would like to order Beet Root Powder 250g",
+      "deliveryHighlight": "Free Express Delivery:",
+      "deliveryDetail": "Dispatches today. Arrives in 2-4 business days.",
       "shopAssetId": "shop-beetroot-pouch",
       "shopImageAlt": "Beet Root Powder 250g",
-      "whatsappMessage": "Hi My Pain Zone, I would like to order Pure Beet Root Powder 250g",
-      "summary": "100% pure, natural Beta Vulgaris root powder engineered for nitric oxide endurance, blood flow, and clean stamina."
+      "pdpAssetId": "shop-beetroot-pouch",
+      "pdpImageAlt": "MY PAIN ZONE Beet Root Powder 250g Pouch packaging",
+      "pdpThumbAlt": "Beet Root Powder packaging thumbnail",
+      "highlights": [
+        { "icon": "eco", "title": "100% PURE CORE ROOT", "subtitle": "Single-origin Beta Vulgaris" },
+        { "icon": "check_circle", "title": "ZERO ADDITIVES", "subtitle": "No sugar, gluten, soy or dyes" },
+        { "icon": "bolt", "title": "HIGH NITRATE POTENCY", "subtitle": "Boosts nitric oxide & blood flow" },
+        { "icon": "filter_vintage", "title": "SHADE DRIED & MILLED", "subtitle": "Preserves betalains & ORAC potency" }
+      ],
+      "galleryPanels": {
+        "labTest": {
+          "eyebrow": "NITRATE PURITY SCREENING",
+          "heading": "FSSAI & ISO 22000 CERTIFIED",
+          "items": [
+            { "label": "BOTANICAL SPECIES", "value": "100% Beta Vulgaris Core Root" },
+            { "label": "HEAVY METALS & PESTICIDES", "value": "Tested Negative per Batch" },
+            { "label": "PROCESSING", "value": "Shade-Dried & Stone-Milled" },
+            { "label": "PRESERVATIVES / GMO", "value": "Zero Additives, Non-GMO" }
+          ]
+        },
+        "facts": {
+          "eyebrow": "ROOT NUTRITION // SERVING SIZE: 1 TSP (3g–5g)",
+          "heading": "DIETARY NITRATE & BETALAIN COMPLEX",
+          "items": [
+            { "label": "BETA VULGARIS ROOT POWDER", "value": "3,000–5,000 mg" },
+            { "label": "DIETARY NITRATES", "value": "Naturally Concentrated" },
+            { "label": "NET WEIGHT", "value": "250 g Aroma-Locked Pouch" },
+            { "label": "DIETARY PROFILE", "value": "100% Vegan, Gluten-Free" }
+          ]
+        },
+        "usage": {
+          "eyebrow": "PROTOCOL // PRE-TRAINING RITUAL",
+          "heading": "3 TBSP PRE-WORKOUT STAMINA",
+          "items": [
+            { "label": "STEP 01 — MIX", "value": "1 teaspoon (3g–5g) in cold water, lemon juice, or smoothie" },
+            { "label": "STEP 02 — TIMING", "value": "30–45 minutes before training" },
+            { "label": "STEP 03 — STORAGE", "value": "Reseal zip-lock tightly away from sunlight" }
+          ]
+        }
+      },
+      "scienceVariant": "beet-conversion",
+      "beetConversion": {
+        "eyebrow": "CONCENTRATED CONVERSION",
+        "leftHeadingAccent": "3",
+        "leftHeadingSuffix": "TABLESPOONS =",
+        "leftAssetId": "beetroot-spoons",
+        "leftAlt": "Three wooden spoons overflowing with pure crimson beetroot powder",
+        "rightHeadingAccent": "1 CUP",
+        "rightHeadingSuffix": "OF FRESHLY SHREDDED BEETROOT",
+        "description": "Replace one cup of freshly shredded beetroot with just 3 tablespoons of beetroot powder—shade-dried and stone-milled from pure core roots to lock in dietary nitrates, betalains, and zero-additive potency.",
+        "rightAssetId": "beetroot-whole",
+        "rightAlt": "Fresh organic whole ruby-red beetroots with stems and leaves",
+        "verifications": ["100% Pure Root", "Zero Heavy Metals", "Lab-Tested Nitrates"]
+      },
+      "benefitsSection": {
+        "kicker": "FUEL EVERY SYSTEM.",
+        "watermark": "STAMINA",
+        "heading": "ENDURANCE EVERY DAY.",
+        "cards": [
+          {
+            "kicker": "SUPPORTS",
+            "titleLine1": "HEART & BLOOD",
+            "titleLine2": "HEALTH",
+            "assetId": "beetroot-benefit-heart",
+            "alt": "Heart and blood health circulation support",
+            "imageClass": "brightness-90"
+          },
+          {
+            "kicker": "ENHANCES",
+            "titleLine1": "DETOX & LIVER",
+            "titleLine2": "SUPPORT",
+            "assetId": "beetroot-benefit-detox",
+            "alt": "Detox and liver support wellness drink",
+            "imageClass": "brightness-85"
+          },
+          {
+            "kicker": "PROMOTES",
+            "titleLine1": "SKIN &",
+            "titleLine2": "RECOVERY",
+            "assetId": "beetroot-benefit-skin",
+            "alt": "Skin glow and tissue recovery",
+            "imageClass": "brightness-90"
+          },
+          {
+            "kicker": "BOOSTS",
+            "titleLine1": "PERFORMANCE",
+            "titleLine2": "& ENERGY",
+            "assetId": "beetroot-benefit-performance",
+            "alt": "Athletic performance and energy boost",
+            "imageClass": "brightness-90"
+          }
+        ]
+      },
+      "reviews": {
+        "heading": "Customer Reviews",
+        "averageRating": "4.7",
+        "totalRatingsLabel": "Based on 20,378 customer ratings",
+        "distribution": [
+          { "stars": "5 star", "percent": 75 },
+          { "stars": "4 star", "percent": 20 },
+          { "stars": "3 star", "percent": 3 },
+          { "stars": "2 star", "percent": 1 },
+          { "stars": "1 star", "percent": 2 }
+        ],
+        "carouselEyebrow": "WHAT OUR CONSUMERS SAY",
+        "initialSlideIndex": 1,
+        "items": [
+          {
+            "name": "Rahul Sharma",
+            "avatarAssetId": "reviewer-rahul",
+            "date": "Aug 18, 2023",
+            "verifiedText": "Verified Buyer",
+            "title": "Clean pre-workout pump",
+            "quote": "Deep crimson colour and fresh earthy taste. Mixes smoothly into pre-workout water and delivers clean nitric oxide endurance without any caffeine crash."
+          },
+          {
+            "name": "Ananya Deshmukh",
+            "avatarAssetId": "reviewer-ananya",
+            "date": "Nov 04, 2023",
+            "verifiedText": "Verified Buyer",
+            "title": "High energy without caffeine crash",
+            "quote": "I replaced my stimulant pre-workout with 1 tsp of this Beet Root powder. Blood flow feels stronger and my cardio stamina has improved noticeably."
+          },
+          {
+            "name": "Vivek Nair",
+            "avatarAssetId": "reviewer-vivek",
+            "date": "Jul 10, 2023",
+            "verifiedText": "Verified Buyer",
+            "title": "Mixes wonderfully in morning smoothies",
+            "quote": "Fine grade powder that blends effortlessly without clumping. Noticeable boost in digestion, circulation, and post-workout recovery."
+          },
+          {
+            "name": "Priya Patel",
+            "avatarAssetId": "reviewer-priya",
+            "date": "Sep 29, 2023",
+            "verifiedText": "Verified Buyer",
+            "title": "Authentic natural quality",
+            "quote": "Zero artificial sweeteners compared to common retail blends. Pure cold-milled beetroot with unmatched nitrate integrity. Truly elite botanical standard."
+          },
+          {
+            "name": "Rohan Kulkarni",
+            "avatarAssetId": "reviewer-rohan",
+            "date": "Jan 12, 2024",
+            "verifiedText": "Verified Buyer",
+            "title": "Peak cellular stamina",
+            "quote": "The ultra-fine milling makes a huge difference in mixability and endurance. Easily the benchmark for Indian plant-based performance nutrition."
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "question": "What's in Power Beets Powder?",
+          "answer": "MY PAIN ZONE® Beet Root Powder is crafted from 100% pure, shade-dried and stone-milled Beta Vulgaris core root. It is naturally rich in dietary nitrates, betalain antioxidants, and essential minerals—with zero added sugar, fillers, gluten, soy, or preservatives."
+        },
+        {
+          "question": "How do I use beetroot powder?",
+          "answer": "Mix 1 teaspoon (3g–5g) into 200ml–250ml of cold water, lemon juice, or a morning smoothie. For athletic endurance and blood-flow support, take it 30 to 45 minutes before training."
+        },
+        {
+          "question": "When will I notice results from Power Beets Powder?",
+          "answer": "Many users feel cleaner pre-workout pump and natural energy within 30–60 minutes of their first serving. Consistent daily use over 2–4 weeks supports sustained stamina, cardiovascular circulation, and recovery."
+        },
+        {
+          "question": "What do BCAAs and L-Carnitine add to a beetroot drink?",
+          "answer": "Pairing beetroot powder with BCAAs helps reduce muscle breakdown and speed up post-workout recovery, while L-Carnitine supports fatty-acid transport for cellular energy—complementing beetroot's nitric oxide blood-flow boost."
+        },
+        {
+          "question": "Can I mix Power Beets Powder with Lion's Mane Coffee or other supplements?",
+          "answer": "Yes. Beetroot powder stacks well with pre-workouts, creatine monohydrate, electrolytes, and functional drinks like Lion's Mane coffee. If mixing into hot coffee, let it cool slightly first to preserve heat-sensitive nutrients."
+        },
+        {
+          "question": "Is beetroot powder or beetroot capsules better for beginners?",
+          "answer": "Beetroot powder is generally better for beginners because it delivers a full, effective serving (3g–5g) in one scoop, absorbs quickly in liquid, and lets you adjust your dose or blend it into smoothies—whereas capsules often require taking 4–6 pills to match one scoop."
+        },
+        {
+          "question": "How should I store beetroot powder after opening?",
+          "answer": "Reseal the aroma-locked zipper pouch tightly after every use and store it in a cool, dry place away from direct sunlight and moisture. Always use a dry spoon to prevent clumping."
+        }
+      ],
+      "trustPillars": [
+        {
+          "icon": "eco",
+          "title": "100% PURE & NATURAL",
+          "description": "Pure cold-milled Beta Vulgaris root with zero additives."
+        },
+        {
+          "icon": "spa",
+          "title": "NITRATE POTENCY TESTED",
+          "description": "Screened for natural dietary nitrates, betalains, and purity."
+        },
+        {
+          "icon": "verified_user",
+          "title": "FRESH SEAL GUARANTEE",
+          "description": "Aroma-locked zipper pouch preserving raw botanical potency."
+        }
+      ]
     },
     {
       "id": "ashwagandha-powder",
       "slug": "ashwagandha-powder",
-      "hasDetailPage": false,
+      "hasDetailPage": true,
       "featuredOrder": 4,
       "bestSellerRank": 4,
       "releaseOrder": 4,
+      "seo": {
+        "title": "Ashwagandha Powder | MY PAIN ZONE®",
+        "description": "100% pure, shade-dried and stone-milled Withania Somnifera root powder. Zero leaf fillers, adaptogenic withanolide potency for calm strength, recovery, and sleep."
+      },
+      "breadcrumbTitle": "Ashwagandha Powder",
       "shopTitle": "Pure Ashwagandha Powder",
-      "title": "PURE ASHWAGANDHA POWDER",
-      "price": 799,
+      "title": "ASHWAGANDHA POWDER",
+      "price": 599,
       "currency": "₹",
+      "taxNote": "(Incl. of all taxes)",
+      "rating": "4.9",
+      "reviewCountLabel": "1,680 REVIEWS",
+      "inStockLabel": "IN STOCK",
       "badge": null,
-      "sizeLabel": "250g Pouch · Withania Somnifera",
+      "badgeUppercase": null,
+      "sizeLabel": "250g Pouch · 100% Pure Withania Somnifera",
+      "promoPlaceholder": "ENTER CODE (E.G. MPZCLUB)",
+      "validPromoCodes": {
+        "MPZCLUB": "MPZCLUB verified — Free personalized diet & workout plan + priority dispatch unlocked.",
+        "PAINZONE10": "PAINZONE10 applied — 10% member privilege eligible on WhatsApp checkout."
+      },
+      "whatsappButtonLabel": "Order on Whatsapp",
+      "whatsappMessage": "Hi My Pain Zone, I would like to order Ashwagandha Powder 250g",
+      "deliveryHighlight": "Free Express Delivery:",
+      "deliveryDetail": "Dispatches today. Arrives in 2-4 business days.",
       "shopAssetId": "shop-ashwagandha-pouch",
       "shopImageAlt": "Ashwagandha Root Powder 250g",
-      "whatsappMessage": "Hi My Pain Zone, I would like to order Pure Ashwagandha Powder 250g",
-      "summary": "100% pure Withania Somnifera root powder supporting stress resilience, recovery sleep, strength, and vitality."
+      "pdpAssetId": "shop-ashwagandha-pouch",
+      "pdpImageAlt": "MY PAIN ZONE Ashwagandha Powder 250g Pouch packaging",
+      "pdpThumbAlt": "Ashwagandha Powder packaging thumbnail",
+      "highlights": [
+        { "icon": "eco", "title": "100% PURE ROOT-ONLY", "subtitle": "Single-origin Withania Somnifera" },
+        { "icon": "check_circle", "title": "ZERO ADDITIVES", "subtitle": "No sugar, gluten, soy or fillers" },
+        { "icon": "bolt", "title": "ADAPTOGENIC POTENCY", "subtitle": "Supports cortisol & stress balance" },
+        { "icon": "filter_vintage", "title": "SHADE DRIED & MILLED", "subtitle": "Preserves natural withanolides" }
+      ],
+      "galleryPanels": {
+        "labTest": {
+          "eyebrow": "ADAPTOGENIC PURITY SCREENING",
+          "heading": "FSSAI & ISO 22000 CERTIFIED",
+          "items": [
+            { "label": "BOTANICAL SPECIES", "value": "100% Withania Somnifera Root" },
+            { "label": "HEAVY METALS & PESTICIDES", "value": "Tested Negative per Batch" },
+            { "label": "PROCESSING", "value": "Shade-Dried & Stone-Milled" },
+            { "label": "PRESERVATIVES / GMO", "value": "Zero Additives, Non-GMO" }
+          ]
+        },
+        "facts": {
+          "eyebrow": "ROOT NUTRITION // SERVING SIZE: 1 TSP (3g)",
+          "heading": "ADAPTOGENIC WITHANOLIDE COMPLEX",
+          "items": [
+            { "label": "WITHANIA SOMNIFERA ROOT POWDER", "value": "3,000 mg (100%)" },
+            { "label": "NATURAL WITHANOLIDES", "value": "Standardized Adaptogenic Actives" },
+            { "label": "NET WEIGHT", "value": "250 g Aroma-Locked Pouch" },
+            { "label": "DIETARY PROFILE", "value": "100% Vegetarian, Gluten-Free" }
+          ]
+        },
+        "usage": {
+          "eyebrow": "PROTOCOL // DAILY RITUAL",
+          "heading": "1 TEASPOON DAILY CALM",
+          "items": [
+            { "label": "STEP 01 — MIX", "value": "1/2 to 1 teaspoon (2g–5g) in warm milk or water" },
+            { "label": "STEP 02 — TIMING", "value": "Morning for focus or evening for sleep" },
+            { "label": "STEP 03 — STORAGE", "value": "Reseal zip-lock tightly away from sunlight" }
+          ]
+        }
+      },
+      "scienceVariant": "root-potency",
+      "rootPotency": {
+        "headingLine1": "ROOT-ONLY POTENCY.",
+        "headingLine2": "ZERO LEAF FILLERS.",
+        "description": "Replace raw, bulky herbal decoctions with just 1 teaspoon of shade-dried, stone-milled Ashwagandha root powder—preserving natural withanolides for calm focus, strength, and restorative sleep.",
+        "stats": [
+          { "value": "1 TSP", "label": "Daily Root Dose", "accent": true },
+          { "value": "100%", "label": "Core Root Only", "accent": false },
+          { "value": "0%", "label": "Fillers or Stems", "accent": false }
+        ],
+        "verifications": ["100% Pure Root", "Zero Heavy Metals", "Lab-Tested Withanolides"],
+        "assetId": "ashwagandha-root-leaf",
+        "imageAlt": "Raw dried ashwagandha roots and fresh green leaves",
+        "captionLabel": "WITHANIA SOMNIFERA",
+        "captionValue": "Shade-Dried & Stone-Milled"
+      },
+      "benefitsSection": {
+        "kicker": "MASTER YOUR RECOVERY.",
+        "watermark": "RESILIENCE",
+        "heading": "CALM STRENGTH EVERY DAY.",
+        "cards": [
+          {
+            "kicker": "REDUCES",
+            "titleLine1": "STRESS &",
+            "titleLine2": "CORTISOL",
+            "assetId": "ashwagandha-benefit-stress",
+            "alt": "Calm mindful breathing for stress relief",
+            "imageClass": "brightness-90"
+          },
+          {
+            "kicker": "SUPPORTS",
+            "titleLine1": "MUSCLE &",
+            "titleLine2": "STRENGTH",
+            "assetId": "ashwagandha-benefit-muscle",
+            "alt": "Strength training for muscle growth",
+            "imageClass": "brightness-85"
+          },
+          {
+            "kicker": "BOOSTS",
+            "titleLine1": "IMMUNITY &",
+            "titleLine2": "VITALITY",
+            "assetId": "ashwagandha-benefit-immunity",
+            "alt": "Warm wellness drink for immunity and vitality",
+            "imageClass": "brightness-90"
+          },
+          {
+            "kicker": "PROMOTES",
+            "titleLine1": "DEEP SLEEP &",
+            "titleLine2": "RECOVERY",
+            "assetId": "ashwagandha-benefit-sleep",
+            "alt": "Restful sleep for overnight recovery",
+            "imageClass": "brightness-90"
+          }
+        ]
+      },
+      "reviews": {
+        "heading": "Customer Reviews",
+        "averageRating": "4.8",
+        "totalRatingsLabel": "Based on 18,420 customer ratings",
+        "distribution": [
+          { "stars": "5 star", "percent": 78 },
+          { "stars": "4 star", "percent": 17 },
+          { "stars": "3 star", "percent": 3 },
+          { "stars": "2 star", "percent": 1 },
+          { "stars": "1 star", "percent": 1 }
+        ],
+        "carouselEyebrow": "WHAT OUR CONSUMERS SAY",
+        "initialSlideIndex": 3,
+        "items": [
+          {
+            "name": "Rahul Sharma",
+            "avatarAssetId": "reviewer-rahul",
+            "date": "Aug 18, 2023",
+            "verifiedText": "Verified Buyer",
+            "title": "Deep, uninterrupted sleep",
+            "quote": "Pure earthy root taste with zero fillers. Taking 1 tsp in warm milk before bed noticeably calmed my late-night stress and improved recovery."
+          },
+          {
+            "name": "Ananya Deshmukh",
+            "avatarAssetId": "reviewer-ananya",
+            "date": "Nov 04, 2023",
+            "verifiedText": "Verified Buyer",
+            "title": "Calm focus without afternoon crash",
+            "quote": "Within two weeks of daily use my cortisol spikes and work stress dropped dramatically. I feel steady, grounded energy throughout training and office hours."
+          },
+          {
+            "name": "Vivek Nair",
+            "avatarAssetId": "reviewer-vivek",
+            "date": "Jul 10, 2023",
+            "verifiedText": "Verified Buyer",
+            "title": "Stronger lifts & faster recovery",
+            "quote": "Fine-milled root powder blends effortlessly into my post-workout protein shake. Noticeable boost in strength, stamina, and overnight muscle recovery."
+          },
+          {
+            "name": "Priya Patel",
+            "avatarAssetId": "reviewer-priya",
+            "date": "Sep 29, 2023",
+            "verifiedText": "Verified Buyer",
+            "title": "Authentic root-only quality",
+            "quote": "Zero artificial fillers or leaf dilution compared to cheap market powders. Pure cold-milled Withania Somnifera with unmatched potency."
+          },
+          {
+            "name": "Rohan Kulkarni",
+            "avatarAssetId": "reviewer-rohan",
+            "date": "Jan 12, 2024",
+            "verifiedText": "Verified Buyer",
+            "title": "Peak vitality & resilience",
+            "quote": "The ultra-fine milling makes a huge difference in mixability and absorption. Easily the benchmark for Indian adaptogenic sports nutrition."
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "question": "What's in MY PAIN ZONE® Ashwagandha Powder?",
+          "answer": "MY PAIN ZONE® Ashwagandha Powder is crafted from 100% pure, shade-dried and stone-milled Withania Somnifera roots. It is naturally rich in active withanolides and alkaloids—with zero added sugar, fillers, gluten, soy, or preservatives."
+        },
+        {
+          "question": "How do I use Ashwagandha powder?",
+          "answer": "Mix 1/2 to 1 teaspoon (2g–5g) into 200ml of warm milk, lukewarm water, or a post-workout smoothie. Take once or twice daily, ideally after meals or 30 minutes before sleep."
+        },
+        {
+          "question": "When will I notice results from Ashwagandha Powder?",
+          "answer": "Many users notice calmer sleep and reduced evening stress within the first 5–7 days. Consistent daily use over 3–6 weeks supports sustained cortisol balance, strength output, and hormonal vitality."
+        },
+        {
+          "question": "Is it best to take Ashwagandha in the morning or at night?",
+          "answer": "Take it in the morning if your goal is calm daytime focus and stress resilience, or in the evening with warm milk if you want deeper sleep and overnight muscle recovery."
+        },
+        {
+          "question": "Can I mix Ashwagandha Powder with protein shakes or warm milk?",
+          "answer": "Yes. It blends smoothly into warm milk with honey or ghee, post-workout whey protein shakes, and smoothies, and stacks cleanly with creatine monohydrate."
+        },
+        {
+          "question": "Why root-only Withania Somnifera instead of leaf blends?",
+          "answer": "Traditional Ayurvedic formulations rely exclusively on Ashwagandha root because it delivers clean adaptogenic withanolides without the harsh bitterness or unwanted alkaloids found in leaf-diluted powders."
+        },
+        {
+          "question": "How should I store Ashwagandha powder after opening?",
+          "answer": "Reseal the aroma-locked zipper pouch tightly after every use and store it in a cool, dry place away from direct sunlight and moisture. Always use a dry spoon to preserve freshness."
+        }
+      ],
+      "trustPillars": [
+        {
+          "icon": "eco",
+          "title": "100% PURE & NATURAL",
+          "description": "Pure cold-milled Withania Somnifera root with zero additives."
+        },
+        {
+          "icon": "spa",
+          "title": "WITHANOLIDE POTENCY TESTED",
+          "description": "Screened for natural withanolides, heavy metals, and purity."
+        },
+        {
+          "icon": "verified_user",
+          "title": "FRESH SEAL GUARANTEE",
+          "description": "Aroma-locked zipper pouch preserving raw adaptogenic potency."
+        }
+      ]
     }
   ]
 }

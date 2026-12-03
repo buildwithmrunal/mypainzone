@@ -82,7 +82,7 @@ export interface DetailProductRecord extends ProductRecord {
     facts: GalleryPanelData;
     usage: GalleryPanelData;
   };
-  scienceVariant: "lab-standard" | "moringa-anatomy";
+  scienceVariant: "lab-standard" | "moringa-anatomy" | "root-potency" | "beet-conversion";
   labStandard?: {
     eyebrow: string;
     heading: string;
@@ -100,6 +100,30 @@ export interface DetailProductRecord extends ProductRecord {
     productHeading: string;
     bigMetric: string;
     metricSubline: string;
+  };
+  rootPotency?: {
+    headingLine1: string;
+    headingLine2: string;
+    description: string;
+    stats: Array<{ value: string; label: string; accent: boolean }>;
+    verifications: string[];
+    assetId: string;
+    imageAlt: string;
+    captionLabel: string;
+    captionValue: string;
+  };
+  beetConversion?: {
+    eyebrow: string;
+    leftHeadingAccent: string;
+    leftHeadingSuffix: string;
+    leftAssetId: string;
+    leftAlt: string;
+    rightHeadingAccent: string;
+    rightHeadingSuffix: string;
+    description: string;
+    rightAssetId: string;
+    rightAlt: string;
+    verifications: string[];
   };
   nutrientStrip?: {
     eyebrow: string;
