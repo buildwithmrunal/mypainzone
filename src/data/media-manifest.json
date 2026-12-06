@@ -1,15 +1,63 @@
 {
+  "ashwagandha-root-leaf": {
+    "id": "ashwagandha-root-leaf",
+    "vaultPath": "/media/ashwagandha-root-leaf.jpg",
+    "mimeType": "image/jpeg",
+    "width": 896,
+    "height": 1200,
+    "bytes": 645990
+  },
+  "beetroot-whole": {
+    "id": "beetroot-whole",
+    "vaultPath": "/media/beetroot-whole.jpg",
+    "mimeType": "image/jpeg",
+    "width": 896,
+    "height": 1200,
+    "bytes": 691060
+  },
   "brand-logo": {
     "id": "brand-logo",
-    "vaultPath": "/vault/brand-logo.524acb969f.mpz",
+    "vaultPath": "/media/brand-logo.png",
     "mimeType": "image/png",
     "width": 512,
     "height": 285,
     "bytes": 37103
   },
+  "creatine-benefit-muscle": {
+    "id": "creatine-benefit-muscle",
+    "vaultPath": "/media/creatine-benefit-muscle.jpg",
+    "mimeType": "image/jpeg",
+    "width": 800,
+    "height": 533,
+    "bytes": 60565
+  },
+  "creatine-benefit-power": {
+    "id": "creatine-benefit-power",
+    "vaultPath": "/media/creatine-benefit-power.jpg",
+    "mimeType": "image/jpeg",
+    "width": 800,
+    "height": 533,
+    "bytes": 81937
+  },
+  "creatine-benefit-recovery": {
+    "id": "creatine-benefit-recovery",
+    "vaultPath": "/media/creatine-benefit-recovery.jpg",
+    "mimeType": "image/jpeg",
+    "width": 800,
+    "height": 533,
+    "bytes": 74077
+  },
+  "creatine-benefit-strength": {
+    "id": "creatine-benefit-strength",
+    "vaultPath": "/media/creatine-benefit-strength.jpg",
+    "mimeType": "image/jpeg",
+    "width": 800,
+    "height": 533,
+    "bytes": 52094
+  },
   "creatine-lab-testing": {
     "id": "creatine-lab-testing",
-    "vaultPath": "/vault/creatine-lab-testing.dd74e63088.mpz",
+    "vaultPath": "/media/creatine-lab-testing.jpg",
     "mimeType": "image/jpeg",
     "width": 512,
     "height": 286,
@@ -17,7 +65,7 @@
   },
   "creatine-pdp-showcase": {
     "id": "creatine-pdp-showcase",
-    "vaultPath": "/vault/creatine-pdp-showcase.1959dc7c4d.mpz",
+    "vaultPath": "/media/creatine-pdp-showcase.jpg",
     "mimeType": "image/jpeg",
     "width": 512,
     "height": 512,
@@ -25,7 +73,7 @@
   },
   "creatine-tilted-jar": {
     "id": "creatine-tilted-jar",
-    "vaultPath": "/vault/creatine-tilted-jar.ead2fd19ef.mpz",
+    "vaultPath": "/media/creatine-tilted-jar.png",
     "mimeType": "image/png",
     "width": 500,
     "height": 500,
@@ -33,7 +81,7 @@
   },
   "creator-reel-aakash": {
     "id": "creator-reel-aakash",
-    "vaultPath": "/vault/creator-reel-aakash.de1b8cf77f.mpz",
+    "vaultPath": "/media/creator-reel-aakash.jpg",
     "mimeType": "image/jpeg",
     "width": 286,
     "height": 512,
@@ -41,7 +89,7 @@
   },
   "creator-reel-priya": {
     "id": "creator-reel-priya",
-    "vaultPath": "/vault/creator-reel-priya.8c4fd96dc7.mpz",
+    "vaultPath": "/media/creator-reel-priya.jpg",
     "mimeType": "image/jpeg",
     "width": 286,
     "height": 512,
@@ -49,7 +97,7 @@
   },
   "creator-reel-rohit": {
     "id": "creator-reel-rohit",
-    "vaultPath": "/vault/creator-reel-rohit.9fe2d14755.mpz",
+    "vaultPath": "/media/creator-reel-rohit.jpg",
     "mimeType": "image/jpeg",
     "width": 286,
     "height": 512,
@@ -57,7 +105,7 @@
   },
   "founder-tanmay": {
     "id": "founder-tanmay",
-    "vaultPath": "/vault/founder-tanmay.90edeb6054.mpz",
+    "vaultPath": "/media/founder-tanmay.jpg",
     "mimeType": "image/jpeg",
     "width": 382,
     "height": 512,
@@ -65,7 +113,7 @@
   },
   "hero-gym-atmosphere": {
     "id": "hero-gym-atmosphere",
-    "vaultPath": "/vault/hero-gym-atmosphere.60f349ca02.mpz",
+    "vaultPath": "/media/hero-gym-atmosphere.jpg",
     "mimeType": "image/jpeg",
     "width": 1376,
     "height": 768,
@@ -73,7 +121,7 @@
   },
   "moringa-benefit-cellular": {
     "id": "moringa-benefit-cellular",
-    "vaultPath": "/vault/moringa-benefit-cellular.525e16851f.mpz",
+    "vaultPath": "/media/moringa-benefit-cellular.jpg",
     "mimeType": "image/jpeg",
     "width": 382,
     "height": 512,
@@ -81,7 +129,7 @@
   },
   "moringa-benefit-energy": {
     "id": "moringa-benefit-energy",
-    "vaultPath": "/vault/moringa-benefit-energy.a218639a3d.mpz",
+    "vaultPath": "/media/moringa-benefit-energy.jpg",
     "mimeType": "image/jpeg",
     "width": 382,
     "height": 512,
@@ -89,7 +137,7 @@
   },
   "moringa-benefit-immunity": {
     "id": "moringa-benefit-immunity",
-    "vaultPath": "/vault/moringa-benefit-immunity.dc5fa5c992.mpz",
+    "vaultPath": "/media/moringa-benefit-immunity.jpg",
     "mimeType": "image/jpeg",
     "width": 382,
     "height": 512,
@@ -97,7 +145,7 @@
   },
   "moringa-benefit-metabolism": {
     "id": "moringa-benefit-metabolism",
-    "vaultPath": "/vault/moringa-benefit-metabolism.9f944a1698.mpz",
+    "vaultPath": "/media/moringa-benefit-metabolism.jpg",
     "mimeType": "image/jpeg",
     "width": 382,
     "height": 512,
@@ -105,7 +153,7 @@
   },
   "moringa-clear-pouch": {
     "id": "moringa-clear-pouch",
-    "vaultPath": "/vault/moringa-clear-pouch.fd7a9388bf.mpz",
+    "vaultPath": "/media/moringa-clear-pouch.png",
     "mimeType": "image/png",
     "width": 405,
     "height": 405,
@@ -113,7 +161,7 @@
   },
   "moringa-pdp-showcase": {
     "id": "moringa-pdp-showcase",
-    "vaultPath": "/vault/moringa-pdp-showcase.18f541ae79.mpz",
+    "vaultPath": "/media/moringa-pdp-showcase.jpg",
     "mimeType": "image/jpeg",
     "width": 512,
     "height": 512,
@@ -121,7 +169,7 @@
   },
   "reviewer-ananya": {
     "id": "reviewer-ananya",
-    "vaultPath": "/vault/reviewer-ananya.285f40099a.mpz",
+    "vaultPath": "/media/reviewer-ananya.jpg",
     "mimeType": "image/jpeg",
     "width": 512,
     "height": 279,
@@ -129,7 +177,7 @@
   },
   "reviewer-priya": {
     "id": "reviewer-priya",
-    "vaultPath": "/vault/reviewer-priya.e73ed132d4.mpz",
+    "vaultPath": "/media/reviewer-priya.jpg",
     "mimeType": "image/jpeg",
     "width": 512,
     "height": 279,
@@ -137,7 +185,7 @@
   },
   "reviewer-rahul": {
     "id": "reviewer-rahul",
-    "vaultPath": "/vault/reviewer-rahul.51e5f85c22.mpz",
+    "vaultPath": "/media/reviewer-rahul.jpg",
     "mimeType": "image/jpeg",
     "width": 512,
     "height": 279,
@@ -145,7 +193,7 @@
   },
   "reviewer-rohan": {
     "id": "reviewer-rohan",
-    "vaultPath": "/vault/reviewer-rohan.a2775ecdc3.mpz",
+    "vaultPath": "/media/reviewer-rohan.jpg",
     "mimeType": "image/jpeg",
     "width": 512,
     "height": 279,
@@ -153,7 +201,7 @@
   },
   "reviewer-vivek": {
     "id": "reviewer-vivek",
-    "vaultPath": "/vault/reviewer-vivek.e08ee23a3e.mpz",
+    "vaultPath": "/media/reviewer-vivek.jpg",
     "mimeType": "image/jpeg",
     "width": 512,
     "height": 279,
@@ -161,7 +209,7 @@
   },
   "shop-ashwagandha-pouch": {
     "id": "shop-ashwagandha-pouch",
-    "vaultPath": "/vault/shop-ashwagandha-pouch.6dffb14827.mpz",
+    "vaultPath": "/media/shop-ashwagandha-pouch.png",
     "mimeType": "image/png",
     "width": 500,
     "height": 500,
@@ -169,7 +217,7 @@
   },
   "shop-beetroot-pouch": {
     "id": "shop-beetroot-pouch",
-    "vaultPath": "/vault/shop-beetroot-pouch.dab2a5279a.mpz",
+    "vaultPath": "/media/shop-beetroot-pouch.png",
     "mimeType": "image/png",
     "width": 500,
     "height": 500,
@@ -177,7 +225,7 @@
   },
   "shop-creatine-jar": {
     "id": "shop-creatine-jar",
-    "vaultPath": "/vault/shop-creatine-jar.a170375357.mpz",
+    "vaultPath": "/media/shop-creatine-jar.png",
     "mimeType": "image/png",
     "width": 408,
     "height": 510,
@@ -185,7 +233,7 @@
   },
   "shop-moringa-pouch": {
     "id": "shop-moringa-pouch",
-    "vaultPath": "/vault/shop-moringa-pouch.abfb3011a6.mpz",
+    "vaultPath": "/media/shop-moringa-pouch.png",
     "mimeType": "image/png",
     "width": 500,
     "height": 500,

@@ -4,7 +4,7 @@ import crypto from "node:crypto";
 
 const ROOT = process.cwd();
 const SOURCE_DIR = path.join(ROOT, "src", "assets", "stitch");
-const VAULT_DIR = path.join(ROOT, "public", "vault");
+const MEDIA_DIR = path.join(ROOT, "public", "media");
 const MANIFEST_PATH = path.join(ROOT, "src", "data", "media-manifest.json");
 
 const MAGIC = Buffer.from("MPZ1", "ascii");
@@ -84,12 +84,12 @@ function encodePayload(rawBuffer, assetId, mimeType) {
 }
 
 function main() {
-  fs.mkdirSync(VAULT_DIR, { recursive: true });
+  fs.mkdirSync(MEDIA_DIR, { recursive: true });
   fs.mkdirSync(path.dirname(MANIFEST_PATH), { recursive: true });
 
-  for (const existing of fs.readdirSync(VAULT_DIR)) {
-    if (existing.endsWith(".mpz")) {
-      fs.unlinkSync(path.join(VAULT_DIR, existing));
+  for (const existing of fs.readdirSync(MEDIA_DIR)) {
+    if (/\.(png|jpe?g|webp)$/i.test(existing)) {
+      fs.unlinkSync(path.join(MEDIA_DIR, existing));
     }
   }
 
@@ -104,14 +104,11 @@ function main() {
     const fullPath = path.join(SOURCE_DIR, file);
     const rawBuffer = fs.readFileSync(fullPath);
     const { mimeType, width, height } = readImageDimensions(rawBuffer, ext);
-    const hash = crypto.createHash("sha256").update(rawBuffer).digest("hex").slice(0, 10);
-    const vaultFileName = `${assetId}.${hash}.mpz`;
-    const vaultBuffer = encodePayload(rawBuffer, assetId, mimeType);
-    fs.writeFileSync(path.join(VAULT_DIR, vaultFileName), vaultBuffer);
+    fs.copyFileSync(fullPath, path.join(MEDIA_DIR, file));
 
     manifest[assetId] = {
       id: assetId,
-      vaultPath: `/vault/${vaultFileName}`,
+      vaultPath: `/media/${file}`,
       mimeType,
       width,
       height,
@@ -120,7 +117,7 @@ function main() {
   }
 
   fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2) + "\n", "utf8");
-  console.log(`Packed ${Object.keys(manifest).length} Stitch assets into public/vault/`);
+  console.log(`Synced ${Object.keys(manifest).length} Stitch assets into public/media/`);
 }
 
 main();

@@ -26,11 +26,11 @@
   "navigation": {
     "items": [
       { "label": "Shop", "href": "/shop", "matchPrefix": "/shop" },
-      { "label": "Training & Services", "href": "/#creators-club", "matchPrefix": "" },
+      { "label": "Training & Services", "href": "", "matchPrefix": "" },
       { "label": "Verify", "href": "/verify/", "matchPrefix": "/verify" },
-      { "label": "Creator's Club", "href": "/#creators-club", "isPill": true, "matchPrefix": "" },
-      { "label": "About Us", "href": "/#brand-manifesto", "matchPrefix": "" },
-      { "label": "Our Story", "href": "/#founder-manifesto", "matchPrefix": "" }
+      { "label": "Creator's Club", "href": "", "isPill": true, "matchPrefix": "" },
+      { "label": "About Us", "href": "", "matchPrefix": "" },
+      { "label": "Our Story", "href": "", "matchPrefix": "" }
     ],
     "mobileDrawer": {
       "conciergeLabel": "WhatsApp Concierge",

@@ -242,7 +242,7 @@ export function ProductDetailView({ product }: { product: DetailProductRecord })
                 <ProtectedImage
                   assetId={product.rootPotency.assetId}
                   alt={product.rootPotency.imageAlt}
-                  pendingLabel={`Stitch Visual: ${product.rootPotency.imageAlt}`}
+                  pendingLabel={product.rootPotency.imageAlt}
                   className="absolute inset-0 w-full h-full object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
@@ -272,7 +272,7 @@ export function ProductDetailView({ product }: { product: DetailProductRecord })
                 <ProtectedImage
                   assetId={product.beetConversion.leftAssetId}
                   alt={product.beetConversion.leftAlt}
-                  pendingLabel={`Stitch Visual: ${product.beetConversion.leftAlt}`}
+                  pendingLabel={product.beetConversion.leftAlt}
                   className="absolute inset-0 w-full h-full object-cover object-bottom"
                 />
                 <div className="absolute inset-0 bg-gradient-to-b from-[#0e0e11]/95 via-[#0e0e11]/45 to-transparent pointer-events-none" />
@@ -290,7 +290,7 @@ export function ProductDetailView({ product }: { product: DetailProductRecord })
                 <ProtectedImage
                   assetId={product.beetConversion.rightAssetId}
                   alt={product.beetConversion.rightAlt}
-                  pendingLabel={`Stitch Visual: ${product.beetConversion.rightAlt}`}
+                  pendingLabel={product.beetConversion.rightAlt}
                   className="absolute inset-0 w-full h-full object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/35 pointer-events-none" />
@@ -355,7 +355,7 @@ export function ProductDetailView({ product }: { product: DetailProductRecord })
                   <ProtectedImage
                     assetId={card.assetId}
                     alt={card.alt}
-                    pendingLabel={`Stitch Visual: ${card.titleLine1} ${card.titleLine2}`}
+                    pendingLabel={`${card.titleLine1} ${card.titleLine2}`}
                     className={`absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105 filter ${card.imageClass}`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent pointer-events-none" />

@@ -10,39 +10,50 @@ import { Icon } from "@/components/Icon";
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [bannerOpen, setBannerOpen] = useState(true);
+  const [bannerHeight, setBannerHeight] = useState(33);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterStatus, setNewsletterStatus] = useState("");
+  const bannerRef = useRef<HTMLDivElement | null>(null);
   const dialogRef = useRef<HTMLDialogElement | null>(null);
 
-  const openDrawer = () => {
-    const dlg = dialogRef.current;
-    if (!dlg) return;
-    if (!dlg.open) {
-      dlg.showModal();
-    }
-    setDrawerOpen(true);
-  };
-
-  const closeDrawer = () => {
-    setDrawerOpen(false);
-    const dlg = dialogRef.current;
-    if (!dlg) return;
-    window.setTimeout(() => {
-      if (dlg.open) dlg.close();
-    }, 220);
-  };
+  const openDrawer = () => setDrawerOpen(true);
+  const closeDrawer = () => setDrawerOpen(false);
 
   useEffect(() => {
-    const dlg = dialogRef.current;
-    if (!dlg) return;
-    const handleCancel = (e: Event) => {
-      e.preventDefault();
-      closeDrawer();
+    if (!bannerOpen) {
+      setBannerHeight(0);
+      return;
+    }
+    const el = bannerRef.current;
+    if (!el) return;
+    const updateHeight = () => setBannerHeight(el.offsetHeight);
+    updateHeight();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [bannerOpen]);
+
+  useEffect(() => {
+    setDrawerOpen(false);
+    if (typeof window !== "undefined" && !window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    }
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeDrawer();
     };
-    dlg.addEventListener("cancel", handleCancel);
-    return () => dlg.removeEventListener("cancel", handleCancel);
-  }, []);
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [drawerOpen]);
 
   const isNavActive = (matchPrefix: string) => {
     if (!matchPrefix) return false;
@@ -60,16 +71,17 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     <>
       {bannerOpen && (
         <div
+          ref={bannerRef}
           role="region"
           aria-label="Promotional announcement"
-          className="announcement-banner fixed top-0 left-0 w-full z-50 bg-[#08080a]/95 backdrop-blur-md border-b border-white/[0.08] py-2 px-4 sm:px-6 flex items-center justify-between text-[11px] font-label-caps-mono uppercase tracking-widest text-[#9ca3af] transition-all"
+          className="announcement-banner fixed top-0 left-0 w-full z-50 bg-[#08080a]/95 backdrop-blur-md border-b border-white/[0.08] py-2 px-4 sm:px-6 flex items-center justify-between gap-2 text-[11px] font-label-caps-mono uppercase tracking-widest text-[#9ca3af] transition-all"
         >
-          <div className="flex-1 text-center px-2 truncate sm:whitespace-normal">
+          <div className="flex-1 text-center px-1 whitespace-normal leading-snug">
             {SITE_CONTENT.announcementBanner.prefix}{" "}
             <span className="text-[#fe7c01] font-semibold">
               {SITE_CONTENT.announcementBanner.highlight}
             </span>{" "}
-            <span className="text-[#71717a] hidden md:inline">
+            <span className="text-[#71717a]">
               {SITE_CONTENT.announcementBanner.suffix}
             </span>
           </div>
@@ -86,7 +98,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
       <header
         className="fixed left-0 w-full z-50 bg-[#050505]/90 backdrop-blur-md border-b border-white/[0.06] shadow-[0_4px_20px_rgba(0,0,0,0.8)] transition-[top] duration-200"
-        style={{ top: bannerOpen ? "33px" : "0px" }}
+        style={{ top: bannerOpen ? `${bannerHeight}px` : "0px" }}
       >
         <div className="h-20 w-full px-gutter lg:px-gutter-desktop flex items-center justify-between">
           <Link
@@ -109,6 +121,27 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <nav aria-label="Primary" className="hidden xl:flex items-center gap-space-xl ml-auto">
             {SITE_CONTENT.navigation.items.map((item) => {
               const active = isNavActive(item.matchPrefix);
+              if (!item.href) {
+                if (item.isPill) {
+                  return (
+                    <span
+                      key={item.label}
+                      className="group relative inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#18181b] border border-white/[0.08] font-label-caps-mono text-label-caps-mono text-[#fe7c01] uppercase tracking-widest cursor-default select-none"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#fe7c01] animate-pulse" />
+                      <span>{item.label}</span>
+                    </span>
+                  );
+                }
+                return (
+                  <span
+                    key={item.label}
+                    className="font-label-caps-mono text-label-caps-mono text-[#9ca3af] tracking-widest uppercase pb-0.5 cursor-default select-none"
+                  >
+                    {item.label}
+                  </span>
+                );
+              }
               if (item.isPill) {
                 return (
                   <Link
@@ -156,22 +189,19 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <dialog
-        ref={dialogRef}
-        id="mobile-nav-drawer"
-        aria-label="Mobile navigation"
-        className="mpz-drawer xl:hidden"
-        onClick={(e) => {
-          if (e.target === dialogRef.current) {
-            closeDrawer();
-          }
-        }}
-      >
+      {drawerOpen && (
         <div
-          className={`relative w-4/5 max-w-[340px] h-full bg-[#0e0e11]/95 backdrop-blur-md border-r border-white/[0.08] flex flex-col justify-between py-6 px-6 shadow-[0_0_40px_rgba(0,0,0,0.95)] transition-transform duration-300 ease-out ${
-            drawerOpen ? "translate-x-0" : "-translate-x-full"
-          }`}
+          id="mobile-nav-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation"
+          className="fixed inset-0 z-[100] xl:hidden flex"
         >
+          <div
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
+            onClick={closeDrawer}
+          />
+          <div className="relative z-10 w-4/5 max-w-[340px] h-full bg-[#0e0e11]/95 backdrop-blur-md border-r border-white/[0.08] flex flex-col justify-between py-6 px-6 shadow-[0_0_40px_rgba(0,0,0,0.95)]">
           <div className="flex flex-col space-y-8">
             <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
               <Link
@@ -204,6 +234,27 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <nav aria-label="Mobile" className="flex flex-col space-y-4">
               {SITE_CONTENT.navigation.items.map((item) => {
                 const active = isNavActive(item.matchPrefix);
+                if (!item.href) {
+                  if (item.isPill) {
+                    return (
+                      <span
+                        key={item.label}
+                        className="flex items-center justify-between font-body-md font-light text-base tracking-wide text-[#fe7c01] uppercase py-1.5 border-b border-white/[0.04] cursor-default select-none"
+                      >
+                        <span>{item.label}</span>
+                        <span className="w-2 h-2 rounded-full bg-[#fe7c01] animate-pulse" />
+                      </span>
+                    );
+                  }
+                  return (
+                    <span
+                      key={item.label}
+                      className="font-body-md font-light text-base tracking-wide uppercase py-1.5 border-b border-white/[0.04] text-[#f4f4f5] cursor-default select-none"
+                    >
+                      {item.label}
+                    </span>
+                  );
+                }
                 if (item.isPill) {
                   return (
                     <Link
@@ -211,7 +262,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                       href={item.href}
                       prefetch={false}
                       onClick={closeDrawer}
-                      className="flex items-center justify-between font-anton text-2xl tracking-wider text-[#fe7c01] uppercase py-1 border-b border-white/[0.04]"
+                      className="flex items-center justify-between font-body-md font-light text-base tracking-wide text-[#fe7c01] uppercase py-1.5 border-b border-white/[0.04]"
                     >
                       <span>{item.label}</span>
                       <span className="w-2 h-2 rounded-full bg-[#fe7c01] animate-pulse" />
@@ -225,7 +276,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                     prefetch={false}
                     onClick={closeDrawer}
                     aria-current={active ? "page" : undefined}
-                    className={`font-anton text-2xl tracking-wider uppercase py-1 border-b border-white/[0.04] transition-colors ${
+                    className={`font-body-md font-light text-base tracking-wide uppercase py-1.5 border-b border-white/[0.04] transition-colors ${
                       active
                         ? "text-[#fe7c01] pl-3 border-l-2 border-l-[#fe7c01]"
                         : "text-[#f4f4f5] hover:text-[#fe7c01]"
@@ -252,14 +303,15 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               {SITE_CONTENT.navigation.mobileDrawer.tagline}
             </div>
           </div>
+          </div>
         </div>
-      </dialog>
+      )}
 
       <main
         id="main-content"
         tabIndex={-1}
         className="w-full bg-[#050505] transition-[padding-top] duration-200 focus:outline-none"
-        style={{ paddingTop: bannerOpen ? "calc(33px + 5rem)" : "5rem" }}
+        style={{ paddingTop: bannerOpen ? `calc(${bannerHeight}px + 5rem)` : "5rem" }}
       >
         <div className="flex flex-col w-full">{children}</div>
       </main>

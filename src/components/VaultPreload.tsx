@@ -5,8 +5,7 @@ export function VaultPreload({ assetId }: { assetId: string }) {
   const entry = MEDIA_MANIFEST[assetId];
   if (entry) {
     preload(entry.vaultPath, {
-      as: "fetch",
-      crossOrigin: "anonymous",
+      as: "image",
       fetchPriority: "high",
     });
   }
