@@ -1,0 +1,58 @@
+{
+  "seo": {
+    "title": "Verify | MY PAIN ZONE®",
+    "description": "Buy direct. Verify direct. Confirm authenticity, batch testing, and official MY PAIN ZONE® channels."
+  },
+  "breadcrumb": {
+    "homeLabel": "Home",
+    "homeHref": "/",
+    "currentLabel": "Verify"
+  },
+  "hero": {
+    "title": "Verify.",
+    "subtitle": "Every MY PAIN ZONE® product is formulated, packed, and sealed under strict quality controls. Verify your product before you train."
+  },
+  "banner": {
+    "heading": "BUY DIRECT. VERIFY DIRECT.",
+    "pillars": [
+      {
+        "code": "01 // AUTHENTICITY",
+        "text": "Every tub and pouch carries a unique batch code and tamper-evident seal"
+      },
+      {
+        "code": "02 // LAB TESTED",
+        "text": "Third-party tested for purity, heavy metals, and label accuracy"
+      },
+      {
+        "code": "03 // OFFICIAL CHANNELS",
+        "text": "Only purchase from mypainzone.com or authorized partners"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "code": "STEP 01",
+      "title": "Inspect the Seal",
+      "description": "Ensure the outer shrink band and inner induction seal are completely intact before opening."
+    },
+    {
+      "code": "STEP 02",
+      "title": "Locate Your Batch Code",
+      "description": "Find the printed Batch No. and Mfg./Exp. date on the base of the tub or back of the pouch."
+    },
+    {
+      "code": "STEP 03",
+      "title": "Verify With Our Team",
+      "description": "Send a photo of your batch code on WhatsApp or email support@mypainzone.com for instant batch & COA confirmation."
+    }
+  ],
+  "cta": {
+    "titlePrefix": "Verify Your ",
+    "titleAccent": "Batch Now",
+    "description": "Need a Certificate of Analysis (COA) or want to confirm an authorized seller? Message us directly.",
+    "whatsappLabel": "Verify via WhatsApp",
+    "whatsappMessage": "Hi MY PAIN ZONE® Team, I would like to verify my product batch code.",
+    "emailLabel": "Email Support",
+    "emailHref": "mailto:support@mypainzone.com?subject=Product%20Batch%20Verification"
+  }
+}

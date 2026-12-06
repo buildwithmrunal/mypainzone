@@ -63,6 +63,14 @@
     "height": 512,
     "bytes": 40048
   },
+  "hero-gym-atmosphere": {
+    "id": "hero-gym-atmosphere",
+    "vaultPath": "/vault/hero-gym-atmosphere.60f349ca02.mpz",
+    "mimeType": "image/jpeg",
+    "width": 1376,
+    "height": 768,
+    "bytes": 642894
+  },
   "moringa-benefit-cellular": {
     "id": "moringa-benefit-cellular",
     "vaultPath": "/vault/moringa-benefit-cellular.525e16851f.mpz",

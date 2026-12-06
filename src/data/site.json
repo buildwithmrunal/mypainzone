@@ -27,7 +27,7 @@
     "items": [
       { "label": "Shop", "href": "/shop", "matchPrefix": "/shop" },
       { "label": "Training & Services", "href": "/#creators-club", "matchPrefix": "" },
-      { "label": "Verify", "href": "/#creatine-featured", "matchPrefix": "" },
+      { "label": "Verify", "href": "/verify/", "matchPrefix": "/verify" },
       { "label": "Creator's Club", "href": "/#creators-club", "isPill": true, "matchPrefix": "" },
       { "label": "About Us", "href": "/#brand-manifesto", "matchPrefix": "" },
       { "label": "Our Story", "href": "/#founder-manifesto", "matchPrefix": "" }
@@ -40,8 +40,8 @@
   "footer": {
     "ordersHeading": "ORDERS & POLICIES",
     "ordersLinks": [
-      { "label": "Shipping & Delivery", "href": "/shop#brand-trust-pillars" },
-      { "label": "Returns", "href": "/shop#brand-trust-pillars" }
+      { "label": "Shipping & Delivery", "href": "/shipping/" },
+      { "label": "Returns", "href": "/returns/" }
     ],
     "customerCareHeading": "CUSTOMER CARE",
     "certificationsHeading": "CERTIFICATIONS",

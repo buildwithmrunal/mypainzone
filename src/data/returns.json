@@ -1,0 +1,116 @@
+{
+  "seo": {
+    "title": "Returns, Replacements & Refunds | MY PAIN ZONE®",
+    "description": "Order with confidence. Every MY PAIN ZONE® order should arrive sealed, correct and ready to use. Learn about our 7-day return window, replacements, and refunds."
+  },
+  "breadcrumb": {
+    "homeLabel": "Home",
+    "homeHref": "/",
+    "currentLabel": "Returns"
+  },
+  "hero": {
+    "titlePrefix": "Returns, Replacements",
+    "titleAccent": "& Refunds",
+    "subtitle": "Order with confidence. Every MY PAIN ZONE® order should arrive sealed, correct and ready to use. If something isn't right, tell us. We'll make it right."
+  },
+  "confidence": {
+    "heading": "ORDER WITH CONFIDENCE.",
+    "pillars": [
+      {
+        "code": "01 // WINDOW",
+        "text": "7 days to request a return"
+      },
+      {
+        "code": "02 // CONDITION",
+        "text": "Unopened products in their original condition are eligible"
+      },
+      {
+        "code": "03 // PROTECTION",
+        "text": "Damaged, defective or incorrect orders are protected"
+      },
+      {
+        "code": "04 // REFUNDS",
+        "text": "Approved refunds are processed to your original payment method"
+      },
+      {
+        "code": "05 // SUPPORT",
+        "text": "Real support from a real team"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "changed-your-mind",
+      "titlePrefix": "Changed Your ",
+      "titleAccent": "Mind?",
+      "titleSuffix": "",
+      "lead": "That's okay. You may request a return within 7 days of delivery, provided the product is:",
+      "bullets": [
+        "Unopened and unused",
+        "In its original packaging with all seals intact",
+        "Accompanied by your order number or proof of purchase"
+      ],
+      "note": "Opened or unsealed nutritional supplements cannot be returned for hygiene and safety reasons unless the product arrived damaged, defective, or incorrect."
+    },
+    {
+      "id": "make-it-right",
+      "titlePrefix": "If We Get It Wrong, ",
+      "titleAccent": "We Make It Right.",
+      "titleSuffix": "",
+      "lead": "If your order arrives damaged, defective, tampered with, or contains the wrong item, contact us within 48 hours of delivery with your order ID and clear photos.",
+      "bullets": [
+        "Priority replacement dispatched at zero extra cost",
+        "Full refund if a replacement is unavailable",
+        "No return shipping fees for damaged or incorrect items"
+      ],
+      "note": "Our quality team reviews every claim directly so you are never stuck in automated loops."
+    },
+    {
+      "id": "promotional-orders",
+      "titlePrefix": "Promotional and ",
+      "titleAccent": "Sale Orders",
+      "titleSuffix": "",
+      "lead": "Items purchased during promotional campaigns, bundle offers, or flash sales follow the same quality protection:",
+      "bullets": [
+        "Eligible for replacement or refund if damaged, defective, or incorrect",
+        "Bundle returns must include all items from the original bundle",
+        "Refunds reflect the actual discounted amount paid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "refunds",
+      "titlePrefix": "",
+      "titleAccent": "Refunds",
+      "titleSuffix": "",
+      "lead": "Once your return is received and inspected, we will notify you of the approval status.",
+      "bullets": [
+        "Approved refunds are credited to your original payment method within 5–7 business days",
+        "COD orders are refunded via UPI or bank transfer after verification",
+        "You will receive an email confirmation as soon as the refund is initiated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "cancellations",
+      "titlePrefix": "Order ",
+      "titleAccent": "Cancellations",
+      "titleSuffix": "",
+      "lead": "Need to cancel or modify your order? Reach out to us as soon as possible before dispatch.",
+      "bullets": [
+        "Orders can be cancelled for a full refund prior to warehouse dispatch",
+        "Once dispatched, the order cannot be cancelled and falls under the 7-day return policy"
+      ],
+      "note": ""
+    }
+  ],
+  "helpCta": {
+    "titlePrefix": "Start a Return or ",
+    "titleAccent": "Get Help",
+    "description": "Have your order ID ready and reach out to our support team. We respond within 24 hours.",
+    "whatsappLabel": "WhatsApp Support",
+    "whatsappMessage": "Hi MY PAIN ZONE® Support, I need help with a return, replacement, or refund for my order.",
+    "emailLabel": "Email Support",
+    "emailHref": "mailto:support@mypainzone.com?subject=Return%20%2F%20Replacement%20Request"
+  }
+}

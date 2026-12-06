@@ -2,6 +2,9 @@ import siteData from "@/data/site.json";
 import homepageData from "@/data/homepage.json";
 import shopData from "@/data/shop.json";
 import productsData from "@/data/products.json";
+import returnsData from "@/data/returns.json";
+import verifyData from "@/data/verify.json";
+import shippingData from "@/data/shipping.json";
 import mediaManifest from "@/data/media-manifest.json";
 
 export interface MediaAssetEntry {
@@ -158,6 +161,9 @@ export const MEDIA_MANIFEST: MediaManifest = mediaManifest as MediaManifest;
 export const SITE_CONTENT = siteData;
 export const HOMEPAGE_CONTENT = homepageData;
 export const SHOP_CONTENT = shopData;
+export const RETURNS_CONTENT = returnsData;
+export const VERIFY_CONTENT = verifyData;
+export const SHIPPING_CONTENT = shippingData;
 export const ALL_PRODUCTS: ProductRecord[] = productsData.products as ProductRecord[];
 
 export function getDetailProducts(): DetailProductRecord[] {

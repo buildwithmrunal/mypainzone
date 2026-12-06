@@ -1,0 +1,75 @@
+{
+  "seo": {
+    "title": "Shipping & Delivery | MY PAIN ZONE®",
+    "description": "Fast, tracked, free shipping across India. Learn about dispatch times, delivery windows, order tracking, and parcel protection."
+  },
+  "breadcrumb": {
+    "homeLabel": "Home",
+    "homeHref": "/",
+    "currentLabel": "Shipping & Delivery"
+  },
+  "hero": {
+    "titlePrefix": "Shipping &",
+    "titleAccent": "Delivery",
+    "subtitle": "Fast, tracked delivery across India. Every MY PAIN ZONE® order is packed securely and dispatched directly from our facility."
+  },
+  "banner": {
+    "heading": "FAST. TRACKED. FREE ACROSS INDIA.",
+    "pillars": [
+      {
+        "code": "01 // DISPATCH",
+        "text": "Orders placed before 2:00 PM IST ship the same business day"
+      },
+      {
+        "code": "02 // TRACKING",
+        "text": "Live tracking link sent via SMS, WhatsApp, and email"
+      },
+      {
+        "code": "03 // SHIPPING",
+        "text": "Free standard delivery on all prepaid orders across India"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "when-ship",
+      "title": "When Will My Order Ship?",
+      "description": "Orders placed Monday through Saturday before 2:00 PM IST are dispatched the same day. Orders placed after 2:00 PM IST or on Sundays/public holidays ship the next business day."
+    },
+    {
+      "id": "when-arrive",
+      "title": "When Will My Order Arrive?",
+      "description": "Metro cities typically receive orders within 2–4 business days. Tier 2/3 cities and remote pin codes typically receive orders within 4–7 business days."
+    },
+    {
+      "id": "how-track",
+      "title": "How Do I Track My Order?",
+      "description": "As soon as your order leaves our warehouse, you will receive a tracking link via WhatsApp, SMS, and email with real-time courier updates."
+    },
+    {
+      "id": "tracking-stuck",
+      "title": "What If My Tracking Hasn't Moved?",
+      "description": "Courier scans can occasionally pause for 24–36 hours during transit hubs. If your tracking hasn't updated for more than 48 hours, message our support team with your order ID and we will escalate it immediately."
+    },
+    {
+      "id": "check-details",
+      "title": "Please Check Your Delivery Details",
+      "description": "Double-check your shipping address, pin code, and phone number at checkout. Incorrect details may delay delivery or cause the parcel to be returned to origin."
+    },
+    {
+      "id": "damaged-parcels",
+      "title": "Damaged or Tampered Parcels",
+      "description": "If the outer box or product seal appears tampered with or damaged upon arrival, please record a quick unboxing video or take clear photos and contact us within 48 hours for a priority replacement."
+    },
+    {
+      "id": "international",
+      "title": "Do You Ship Internationally?",
+      "description": "Currently, MY PAIN ZONE® ships across India. International shipping is coming soon — reach out on WhatsApp for bulk or special export inquiries."
+    },
+    {
+      "id": "need-help",
+      "title": "Need Help With Your Order?",
+      "description": "Our support team is available Monday to Saturday, 10:00 AM – 7:00 PM IST via WhatsApp and support@mypainzone.com."
+    }
+  ]
+}
