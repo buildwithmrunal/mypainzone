@@ -1,9 +1,9 @@
 {
-  "concierge": "Hi MY PAIN ZONE® Team, I have a question and would like assistance.",
-  "creatorsClub": "Hi MY PAIN ZONE® Team, I'd like to apply for the Creators Club.\n\n*Instagram / YouTube Handle:* ",
-  "featuredCreatine": "Hi MY PAIN ZONE® Team, I'd like to order:\n*Product:* Micronized Creatine Monohydrate (250g)\n*Link:* {{productUrl}}",
-  "productOrder": "Hi MY PAIN ZONE® Team, I'd like to order:\n*Product:* {{productName}}\n*Price:* {{price}}\n*Link:* {{productUrl}}",
-  "productOrderWithPromo": "Hi MY PAIN ZONE® Team, I'd like to order:\n*Product:* {{productName}}\n*Price:* {{price}}\n*Promo Code:* {{promoCode}}\n*Link:* {{productUrl}}",
-  "returnsSupport": "Hi MY PAIN ZONE® Support, I need help with a return, replacement, or refund.\n\n*Order ID:* ",
-  "batchVerify": "Hi MY PAIN ZONE® Team, I'd like to verify my product batch code.\n\n*Batch No.:* "
+  "concierge": "Hi MY PAIN ZONE® Team,\n\nI have a question and would like assistance.",
+  "creatorsClub": "Hi MY PAIN ZONE® Team,\n\nI'd like to apply for the Creators Club.\n\n*Instagram / YouTube Handle:* ",
+  "featuredCreatine": "Hi MY PAIN ZONE® Team,\n\nI'd like to order:\n*Product:* Micronized Creatine Monohydrate (250g)\n*Link:* {{productUrl}}",
+  "productOrder": "Hi MY PAIN ZONE® Team,\n\nI'd like to order:\n*Product:* {{productName}}\n*Price:* {{price}}\n*Link:* {{productUrl}}",
+  "productOrderWithPromo": "Hi MY PAIN ZONE® Team,\n\nI'd like to order:\n*Product:* {{productName}}\n*Price:* {{price}}\n*Promo Code:* {{promoCode}}\n*Link:* {{productUrl}}",
+  "returnsSupport": "Hi MY PAIN ZONE® Support,\n\nI need help with a return, replacement, or refund.\n\n*Order ID:* ",
+  "batchVerify": "Hi MY PAIN ZONE® Team,\n\nI'd like to verify my product batch code.\n\n*Batch No.:* "
 }
