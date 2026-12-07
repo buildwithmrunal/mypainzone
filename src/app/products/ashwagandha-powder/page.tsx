@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 import { ProductDetailView } from "@/components/ProductDetailView";
 import { VaultPreload } from "@/components/VaultPreload";
-import { getProductBySlug } from "@/lib/content";
+import { getProductBySlug, getProductMetadata } from "@/lib/content";
 
 const product = getProductBySlug("ashwagandha-powder")!;
 
-export const metadata: Metadata = {
-  title: product.seo.title,
-  description: product.seo.description,
-};
+export const metadata: Metadata = getProductMetadata("ashwagandha-powder");
 
 export default function AshwagandhaProductPage() {
   return (

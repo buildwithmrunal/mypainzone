@@ -8,7 +8,8 @@ import { TrustPillars } from "@/components/TrustPillars";
 import {
   ALL_PRODUCTS,
   SHOP_CONTENT,
-  buildWhatsAppUrl,
+  buildWhatsAppTemplateUrl,
+  getProductUrl,
   type ProductRecord,
 } from "@/lib/content";
 
@@ -236,7 +237,11 @@ export function ShopCatalog() {
 
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
               <a
-                href={buildWhatsAppUrl(previewProduct.whatsappMessage)}
+                href={buildWhatsAppTemplateUrl("productOrder", {
+                  productName: previewProduct.shopTitle,
+                  price: `${previewProduct.currency}${previewProduct.price}`,
+                  productUrl: getProductUrl(previewProduct.slug),
+                })}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1 py-3 px-4 rounded bg-[#fe7c01] hover:bg-[#ff8f24] text-black font-bold font-label-caps-mono text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-colors"

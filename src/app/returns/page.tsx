@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { RETURNS_CONTENT, SHOP_CONTENT, buildMailtoUrl, buildWhatsAppUrl } from "@/lib/content";
+import { RETURNS_CONTENT, SHOP_CONTENT, buildMailtoUrl, buildWhatsAppTemplateUrl } from "@/lib/content";
 import { TrustPillars } from "@/components/TrustPillars";
 
 export const metadata: Metadata = {
@@ -114,7 +114,7 @@ export default function ReturnsPage() {
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
               <a
-                href={buildWhatsAppUrl(helpCta.whatsappMessage)}
+                href={buildWhatsAppTemplateUrl("returnsSupport")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3 bg-[#fe7c01] hover:bg-[#ff8f24] text-black font-label-caps-mono text-label-caps-mono font-bold uppercase tracking-widest rounded text-center transition-colors whitespace-nowrap"

@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { SITE_CONTENT, buildWhatsAppUrl } from "@/lib/content";
+import { SITE_CONTENT, buildWhatsAppTemplateUrl } from "@/lib/content";
 import { ProtectedImage } from "@/components/ProtectedImage";
 import { Icon } from "@/components/Icon";
 
@@ -299,7 +299,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
           <div className="pt-6 border-t border-white/[0.08] flex flex-col space-y-4">
             <a
-              href={buildWhatsAppUrl(SITE_CONTENT.contact.whatsappConciergeMessage)}
+              href={buildWhatsAppTemplateUrl("concierge")}
               rel="noopener noreferrer"
               target="_blank"
               className="w-full py-3 px-4 bg-[#111114] border border-white/[0.1] hover:border-[#fe7c01]/50 rounded text-center font-label-caps-mono text-[11px] uppercase tracking-widest text-[#f4f4f5] flex items-center justify-center gap-2 transition-colors"

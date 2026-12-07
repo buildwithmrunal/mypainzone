@@ -5,6 +5,15 @@ import crypto from "node:crypto";
 const ROOT = process.cwd();
 const SOURCE_DIR = path.join(ROOT, "src", "assets", "stitch");
 const MEDIA_DIR = path.join(ROOT, "public", "media");
+const OG_DIR = path.join(ROOT, "public", "og");
+const OG_ASSETS = new Set([
+  "creatine-pdp-showcase",
+  "moringa-pdp-showcase",
+  "shop-creatine-jar",
+  "shop-moringa-pouch",
+  "shop-beetroot-pouch",
+  "shop-ashwagandha-pouch",
+]);
 const MANIFEST_PATH = path.join(ROOT, "src", "data", "media-manifest.json");
 
 const MAGIC = Buffer.from("MPZ1", "ascii");
@@ -85,11 +94,14 @@ function encodePayload(rawBuffer, assetId, mimeType) {
 
 function main() {
   fs.mkdirSync(MEDIA_DIR, { recursive: true });
+  fs.mkdirSync(OG_DIR, { recursive: true });
   fs.mkdirSync(path.dirname(MANIFEST_PATH), { recursive: true });
 
-  for (const existing of fs.readdirSync(MEDIA_DIR)) {
-    if (/\.(png|jpe?g|webp)$/i.test(existing)) {
-      fs.unlinkSync(path.join(MEDIA_DIR, existing));
+  for (const dir of [MEDIA_DIR, OG_DIR]) {
+    for (const existing of fs.readdirSync(dir)) {
+      if (/\.(png|jpe?g|webp)$/i.test(existing)) {
+        fs.unlinkSync(path.join(dir, existing));
+      }
     }
   }
 
@@ -105,6 +117,9 @@ function main() {
     const rawBuffer = fs.readFileSync(fullPath);
     const { mimeType, width, height } = readImageDimensions(rawBuffer, ext);
     fs.copyFileSync(fullPath, path.join(MEDIA_DIR, file));
+    if (OG_ASSETS.has(assetId)) {
+      fs.copyFileSync(fullPath, path.join(OG_DIR, file));
+    }
 
     manifest[assetId] = {
       id: assetId,

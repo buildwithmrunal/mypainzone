@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { HOMEPAGE_CONTENT, buildWhatsAppUrl } from "@/lib/content";
+import { HOMEPAGE_CONTENT, buildWhatsAppTemplateUrl, getProductUrl } from "@/lib/content";
 import { ProtectedImage } from "@/components/ProtectedImage";
 import { Icon } from "@/components/Icon";
 import { VaultPreload } from "@/components/VaultPreload";
@@ -327,7 +327,7 @@ export default function HomePage() {
 
           <div className="flex items-center justify-center pt-10">
             <a
-              href={buildWhatsAppUrl(creatorsClub.whatsappMessage)}
+              href={buildWhatsAppTemplateUrl("creatorsClub")}
               target="_blank"
               rel="noopener noreferrer"
               className="group relative px-6 py-3 bg-[#111114] border border-[#fe7c01]/40 hover:border-[#fe7c01] rounded-full text-[12px] font-label-caps-mono uppercase tracking-widest text-[#f4f4f5] hover:text-[#fe7c01] transition-all flex items-center gap-2 shadow-[0_4px_20px_rgba(254,124,1,0.15)]"
@@ -491,7 +491,9 @@ export default function HomePage() {
                 {featuredProduct.exploreLabel}
               </Link>
               <a
-                href={buildWhatsAppUrl(featuredProduct.whatsappMessage)}
+                href={buildWhatsAppTemplateUrl("featuredCreatine", {
+                  productUrl: getProductUrl("creatine-monohydrate"),
+                })}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#fe7c01] to-[#ff8f24] hover:brightness-110 text-black font-bold text-[11px] font-label-caps-mono uppercase tracking-widest leading-none transition-all text-center shadow-[0_4px_24px_rgba(254,124,1,0.35)]"

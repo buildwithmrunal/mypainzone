@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { Icon } from "@/components/Icon";
-import { buildWhatsAppUrl, type DetailProductRecord } from "@/lib/content";
+import { buildWhatsAppTemplateUrl, getProductUrl, type DetailProductRecord } from "@/lib/content";
 
 export function ProductBuyBox({ product }: { product: DetailProductRecord }) {
   const [promoCode, setPromoCode] = useState("");
@@ -25,10 +25,21 @@ export function ProductBuyBox({ product }: { product: DetailProductRecord }) {
     }
   };
 
-  const whatsappMessage =
+  const productUrl = getProductUrl(product.slug);
+  const priceLabel = `${product.currency}${product.price}`;
+  const whatsappHref =
     promoMessage?.ok && promoCode.trim()
-      ? `${product.whatsappMessage} (Promo: ${promoCode.trim().toUpperCase()})`
-      : product.whatsappMessage;
+      ? buildWhatsAppTemplateUrl("productOrderWithPromo", {
+          productName: product.shopTitle,
+          price: priceLabel,
+          promoCode: promoCode.trim().toUpperCase(),
+          productUrl,
+        })
+      : buildWhatsAppTemplateUrl("productOrder", {
+          productName: product.shopTitle,
+          price: priceLabel,
+          productUrl,
+        });
 
   return (
     <div className="flex flex-col w-full space-y-6">
@@ -120,7 +131,7 @@ export function ProductBuyBox({ product }: { product: DetailProductRecord }) {
 
         <div className="flex flex-col sm:flex-row gap-3 pt-2">
           <a
-            href={buildWhatsAppUrl(whatsappMessage)}
+            href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
             className="py-3 px-4 rounded bg-[#18181b] hover:bg-[#222226] border border-white/[0.1] hover:border-[#fe7c01]/40 text-white font-label-caps-mono text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all w-full"

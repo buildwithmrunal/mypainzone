@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import siteData from "@/data/site.json";
 import homepageData from "@/data/homepage.json";
 import shopData from "@/data/shop.json";
@@ -5,6 +6,7 @@ import productsData from "@/data/products.json";
 import returnsData from "@/data/returns.json";
 import verifyData from "@/data/verify.json";
 import shippingData from "@/data/shipping.json";
+import whatsappTemplatesData from "@/data/whatsapp-templates.json";
 import mediaManifest from "@/data/media-manifest.json";
 
 export interface MediaAssetEntry {
@@ -58,7 +60,7 @@ export interface ProductRecord {
   sizeLabel: string;
   shopAssetId: string;
   shopImageAlt: string;
-  whatsappMessage: string;
+  whatsappMessage?: string;
   summary?: string;
 }
 
@@ -203,6 +205,8 @@ export const SHOP_CONTENT = shopData;
 export const RETURNS_CONTENT = returnsData;
 export const VERIFY_CONTENT = verifyData;
 export const SHIPPING_CONTENT = shippingData;
+export const WHATSAPP_TEMPLATES = whatsappTemplatesData;
+export type WhatsAppTemplateKey = keyof typeof whatsappTemplatesData;
 export const ALL_PRODUCTS: ProductRecord[] = productsData.products as ProductRecord[];
 
 export function getDetailProducts(): DetailProductRecord[] {
@@ -221,7 +225,67 @@ export function buildWhatsAppUrl(message: string): string {
   return `${base}${separator}?text=${encodeURIComponent(message)}`;
 }
 
+export function getWhatsAppMessage(
+  key: WhatsAppTemplateKey,
+  vars?: Record<string, string>
+): string {
+  let template: string = WHATSAPP_TEMPLATES[key];
+  if (vars) {
+    for (const [k, v] of Object.entries(vars)) {
+      template = template.replaceAll(`{{${k}}}`, v);
+    }
+  }
+  return template;
+}
+
+export function buildWhatsAppTemplateUrl(
+  key: WhatsAppTemplateKey,
+  vars?: Record<string, string>
+): string {
+  return buildWhatsAppUrl(getWhatsAppMessage(key, vars));
+}
+
 export function buildMailtoUrl(subject?: string): string {
   if (!subject) return SITE_CONTENT.contact.emailHref;
   return `${SITE_CONTENT.contact.emailHref}?subject=${encodeURIComponent(subject)}`;
+}
+
+export function getProductUrl(slug: string): string {
+  const base = SITE_CONFIG.siteUrl.replace(/\/+$/, "");
+  return `${base}/products/${slug}/`;
+}
+
+export function getProductMetadata(slug: string): Metadata {
+  const product = getProductBySlug(slug);
+  if (!product) return {};
+  const meta = MEDIA_MANIFEST[product.pdpAssetId] || MEDIA_MANIFEST[product.shopAssetId];
+  const ogImagePath = meta ? meta.vaultPath.replace(/^\/media\//, "/og/") : undefined;
+  const productUrl = getProductUrl(slug);
+
+  return {
+    title: product.seo.title,
+    description: product.seo.description,
+    openGraph: {
+      type: "website",
+      title: product.seo.title,
+      description: product.seo.description,
+      url: productUrl,
+      images: ogImagePath && meta
+        ? [
+            {
+              url: ogImagePath,
+              width: meta.width,
+              height: meta.height,
+              alt: product.shopImageAlt,
+            },
+          ]
+        : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: product.seo.title,
+      description: product.seo.description,
+      images: ogImagePath ? [ogImagePath] : undefined,
+    },
+  };
 }
