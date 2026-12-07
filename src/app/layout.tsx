@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Anton, Manrope, Alex_Brush, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { SiteShell } from "@/components/SiteShell";
-import { SITE_CONTENT } from "@/lib/content";
+import { SITE_CONFIG, SITE_CONTENT } from "@/lib/content";
 
 const anton = Anton({
   weight: "400",
@@ -40,6 +40,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_CONFIG.siteUrl),
   title: {
     default: `${SITE_CONTENT.brand.name} — Brand Vision & Sports Nutrition`,
     template: `%s`,

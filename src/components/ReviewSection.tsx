@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ProtectedImage } from "@/components/ProtectedImage";
 import { Icon } from "@/components/Icon";
 import type { DetailProductRecord } from "@/lib/content";
@@ -8,7 +8,28 @@ import type { DetailProductRecord } from "@/lib/content";
 export function ReviewSection({ reviews }: { reviews: DetailProductRecord["reviews"] }) {
   const [currentIndex, setCurrentIndex] = useState(reviews.initialSlideIndex ?? 0);
   const [paused, setPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
   const totalSlides = reviews.items.length;
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    setPaused(true);
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    const startX = touchStartX.current;
+    touchStartX.current = null;
+    setPaused(false);
+    if (startX === null || totalSlides <= 1) return;
+    const endX = e.changedTouches[0]?.clientX;
+    if (typeof endX !== "number") return;
+    const deltaX = endX - startX;
+    if (deltaX <= -40) {
+      setCurrentIndex((prev) => (prev + 1) % totalSlides);
+    } else if (deltaX >= 40) {
+      setCurrentIndex((prev) => (prev - 1 + totalSlides) % totalSlides);
+    }
+  };
 
   useEffect(() => {
     if (paused || totalSlides <= 1) return;
@@ -70,7 +91,9 @@ export function ReviewSection({ reviews }: { reviews: DetailProductRecord["revie
               onMouseLeave={() => setPaused(false)}
               onFocusCapture={() => setPaused(true)}
               onBlurCapture={() => setPaused(false)}
-              className="w-full flex flex-col bg-[#0e0e11] border border-white/[0.08] rounded-xl p-5 sm:p-6 shadow-[0_4px_20px_rgba(0,0,0,0.8)] relative overflow-hidden my-auto"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+              className="w-full flex flex-col bg-[#0e0e11] border border-white/[0.08] rounded-xl p-5 sm:p-6 shadow-[0_4px_20px_rgba(0,0,0,0.8)] relative overflow-hidden my-auto touch-pan-y select-none"
             >
               <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#fe7c01]/10 rounded-full blur-3xl pointer-events-none" />
               <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/[0.06] relative z-10">

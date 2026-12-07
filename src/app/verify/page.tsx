@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { VERIFY_CONTENT, SHOP_CONTENT, buildWhatsAppUrl } from "@/lib/content";
+import { VERIFY_CONTENT, SHOP_CONTENT, buildMailtoUrl, buildWhatsAppUrl } from "@/lib/content";
 import { TrustPillars } from "@/components/TrustPillars";
 
 export const metadata: Metadata = {
@@ -106,7 +106,7 @@ export default function VerifyPage() {
                 {cta.whatsappLabel}
               </a>
               <a
-                href={cta.emailHref}
+                href={buildMailtoUrl("Product Batch Verification")}
                 className="px-6 py-3 bg-[#141417] hover:bg-[#1f1f23] text-[#f4f4f5] border border-white/[0.12] hover:border-[#fe7c01]/40 font-label-caps-mono text-label-caps-mono uppercase tracking-widest rounded text-center transition-colors whitespace-nowrap"
               >
                 {cta.emailLabel}

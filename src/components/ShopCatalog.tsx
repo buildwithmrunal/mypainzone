@@ -138,7 +138,7 @@ export function ShopCatalog() {
                     className="w-full h-full object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.85)] group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
-                <h2 className="font-body-md font-normal text-sm sm:text-base text-[#f4f4f5] tracking-wide text-center group-hover:text-[#fe7c01] transition-colors mt-3 uppercase">
+                <h2 className="font-body-md font-normal text-sm sm:text-base leading-5 sm:leading-6 min-h-[2.5rem] sm:min-h-[3rem] line-clamp-2 flex items-center justify-center text-[#f4f4f5] tracking-wide text-center group-hover:text-[#fe7c01] transition-colors mt-3 uppercase">
                   {product.shopTitle}
                 </h2>
                 <div className="text-center mt-1.5 flex items-center justify-center gap-2 font-label-caps-mono text-sm sm:text-base">

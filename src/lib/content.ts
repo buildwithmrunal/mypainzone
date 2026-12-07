@@ -157,8 +157,47 @@ export interface DetailProductRecord extends ProductRecord {
   trustPillars: Array<{ icon: string; title: string; description: string }>;
 }
 
+const ENV_BRAND_NAME = process.env.NEXT_PUBLIC_BRAND_NAME?.trim();
+const ENV_WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/[^\d]/g, "");
+const ENV_WHATSAPP_BASE_URL = process.env.NEXT_PUBLIC_WHATSAPP_BASE_URL?.trim();
+const ENV_PHONE_DISPLAY = process.env.NEXT_PUBLIC_CONTACT_PHONE_DISPLAY?.trim();
+const ENV_PHONE_HREF = process.env.NEXT_PUBLIC_CONTACT_PHONE_HREF?.trim();
+const ENV_CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
+const ENV_SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || process.env.RENDER_EXTERNAL_URL?.trim();
+
+const resolvedEmail = ENV_CONTACT_EMAIL || siteData.contact.email;
+const resolvedPhoneDisplay = ENV_PHONE_DISPLAY || siteData.contact.phoneDisplay;
+const resolvedPhoneHref =
+  ENV_PHONE_HREF ||
+  (ENV_WHATSAPP_NUMBER ? `tel:+${ENV_WHATSAPP_NUMBER}` : siteData.contact.phoneHref);
+const resolvedWhatsappBaseUrl =
+  ENV_WHATSAPP_BASE_URL ||
+  (ENV_WHATSAPP_NUMBER
+    ? `https://wa.me/${ENV_WHATSAPP_NUMBER}`
+    : siteData.contact.whatsappBaseUrl);
+
+export const SITE_CONFIG = {
+  siteUrl: ENV_SITE_URL || "https://mypainzone.com",
+  whatsappNumber: ENV_WHATSAPP_NUMBER || "",
+};
+
 export const MEDIA_MANIFEST: MediaManifest = mediaManifest as MediaManifest;
-export const SITE_CONTENT = siteData;
+export const SITE_CONTENT = {
+  ...siteData,
+  brand: {
+    ...siteData.brand,
+    name: ENV_BRAND_NAME || siteData.brand.name,
+  },
+  contact: {
+    ...siteData.contact,
+    phoneDisplay: resolvedPhoneDisplay,
+    phoneHref: resolvedPhoneHref,
+    email: resolvedEmail,
+    emailHref: `mailto:${resolvedEmail}`,
+    whatsappBaseUrl: resolvedWhatsappBaseUrl,
+  },
+};
 export const HOMEPAGE_CONTENT = homepageData;
 export const SHOP_CONTENT = shopData;
 export const RETURNS_CONTENT = returnsData;
@@ -177,5 +216,12 @@ export function getProductBySlug(slug: string): DetailProductRecord | undefined 
 }
 
 export function buildWhatsAppUrl(message: string): string {
-  return `${SITE_CONTENT.contact.whatsappBaseUrl}?text=${encodeURIComponent(message)}`;
+  const base = SITE_CONTENT.contact.whatsappBaseUrl.replace(/\/+$/, "");
+  const separator = base === "https://wa.me" ? "/" : "";
+  return `${base}${separator}?text=${encodeURIComponent(message)}`;
+}
+
+export function buildMailtoUrl(subject?: string): string {
+  if (!subject) return SITE_CONTENT.contact.emailHref;
+  return `${SITE_CONTENT.contact.emailHref}?subject=${encodeURIComponent(subject)}`;
 }

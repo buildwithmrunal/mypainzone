@@ -110,7 +110,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <ProtectedImage
               assetId={SITE_CONTENT.brand.logoAssetId}
               alt={SITE_CONTENT.brand.logoAlt}
-              className="h-8 w-auto object-contain"
+              className="h-11 sm:h-12 w-auto object-contain"
               priority
             />
             <span className="font-label-caps-mono text-label-caps-mono text-[#f4f4f5] group-hover:text-[#fe7c01] transition-colors uppercase tracking-widest inline-block">
@@ -189,19 +189,27 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      {drawerOpen && (
+      <div
+        id="mobile-nav-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-hidden={!drawerOpen}
+        aria-label="Mobile navigation"
+        className={`fixed inset-0 z-[100] xl:hidden flex transition-visibility duration-300 ${
+          drawerOpen ? "visible pointer-events-auto" : "invisible pointer-events-none"
+        }`}
+      >
         <div
-          id="mobile-nav-drawer"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile navigation"
-          className="fixed inset-0 z-[100] xl:hidden flex"
+          className={`fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity duration-300 ease-out ${
+            drawerOpen ? "opacity-100" : "opacity-0"
+          }`}
+          onClick={closeDrawer}
+        />
+        <div
+          className={`relative z-10 w-4/5 max-w-[340px] h-full bg-[#0e0e11]/95 backdrop-blur-md border-r border-white/[0.08] flex flex-col justify-between py-6 px-6 shadow-[0_0_40px_rgba(0,0,0,0.95)] transform transition-transform duration-300 ease-out ${
+            drawerOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
         >
-          <div
-            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
-            onClick={closeDrawer}
-          />
-          <div className="relative z-10 w-4/5 max-w-[340px] h-full bg-[#0e0e11]/95 backdrop-blur-md border-r border-white/[0.08] flex flex-col justify-between py-6 px-6 shadow-[0_0_40px_rgba(0,0,0,0.95)]">
           <div className="flex flex-col space-y-8">
             <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
               <Link
@@ -214,7 +222,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   assetId={SITE_CONTENT.brand.logoAssetId}
                   alt={SITE_CONTENT.brand.logoAlt}
                   priority
-                  className="h-7 w-auto object-contain"
+                  className="h-11 sm:h-12 w-auto object-contain"
                 />
                 <span className="font-label-caps-mono text-label-caps-mono text-[#f4f4f5] uppercase tracking-widest">
                   {SITE_CONTENT.brand.name}
@@ -303,9 +311,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               {SITE_CONTENT.navigation.mobileDrawer.tagline}
             </div>
           </div>
-          </div>
         </div>
-      )}
+      </div>
 
       <main
         id="main-content"
