@@ -22,7 +22,7 @@ Both the public site (`src/components/SiteShell.tsx` newsletter form) and the ad
 
 - [`src/lib/firebase/config.ts`](../src/lib/firebase/config.ts): Reads `NEXT_PUBLIC_FIREBASE_*` once.
 - [`src/lib/firebase/app.ts`](../src/lib/firebase/app.ts): Initializes a single singleton `FirebaseApp` (`getApps().length > 0 ? getApp() : initializeApp(...)`), `Auth`, and `Firestore`.
-- [`src/lib/firebase/auth.ts`](../src/lib/firebase/auth.ts): Handles Email/Password + Google sign-in and verifies active admin membership against `admins/{uid}` (or custom claim `admin == true`).
+- [`src/lib/firebase/auth.ts`](../src/lib/firebase/auth.ts): Handles Google Sign-In and verifies active admin membership against `admins/{uid}` (or custom claim `admin == true`).
 - [`src/lib/firebase/firestore.ts`](../src/lib/firebase/firestore.ts): Shared Firestore collections & CRUD operations (`orders`, `products`, `inquiries`, `site_config`, `audit_logs`).
 - [`firestore.rules`](../firestore.rules): Server-enforced Security Rules restricting dashboard collections to active verified admins only.
 
@@ -74,7 +74,7 @@ Then connect `yourdomain.com` to the `public` Hosting site and `admin.yourdomain
 
 ## 4. Firebase Auth & First Admin User Setup
 
-1. In **Firebase Console → Authentication → Sign-in method**, enable **Email/Password** (and **Google** if desired).
+1. In **Firebase Console → Authentication → Sign-in method**, enable **Google**.
 2. In **Authentication → Settings → Authorized domains**, add:
    - `yourdomain.com`
    - `admin.yourdomain.com`

@@ -37,7 +37,7 @@ Instead of running and paying for a heavy backend API server, our architecture u
 | **Domain Name** | Custom domain (`yourdomain.com` + `admin.`) | ~\$10–\$15 / year | Yes |
 | **Cloudflare (Free)** | DDoS protection, rate limiting, `/media/*` hotlink protection | **\$0 / month** | Yes |
 | **Firebase Hosting** | Hosts both `public` and `admin` targets on Google's CDN | **\$0 / month** | **Yes (never sleeps)** |
-| **Firebase Auth** | Admin login (Email/Password + Google Sign-In) | **\$0 / month** | Yes |
+| **Firebase Auth** | Admin login (Google Sign-In only) | **\$0 / month** | Yes |
 | **Cloud Firestore** | Stores orders, products, inquiries, CMS config, audit logs | **\$0 / month** *(50K reads / 20K writes/day free)* | Yes |
 | **Firebase App Check** | Stops bots from abusing Firestore outside your real website | **\$0 / month** | Yes |
 | *(Alternative)* **Render Free** | Node static server (`server.mjs`) without Cloudflare | \$0 / month *(sleeps after 15m idle)* | No (\$7/mo for always-on) |
@@ -73,7 +73,7 @@ Instead of running and paying for a heavy backend API server, our architecture u
 
 ### Step 1: Create & Configure Your Firebase Project
 1. Go to [Firebase Console](https://console.firebase.google.com/) and create one project (e.g., `mypainzone-prod`).
-2. Enable **Cloud Firestore** (choose your nearest region, e.g. `asia-south1` Mumbai) and **Authentication** (enable **Email/Password** and **Google**).
+2. Enable **Cloud Firestore** (choose your nearest region, e.g. `asia-south1` Mumbai) and **Authentication** (enable **Google** Sign-In).
 3. Register a **Web App** in Project Settings and copy the config values into `.env.local` (or CI build env) using [`.env.example`](../.env.example) as your template.
 4. Go to **Authentication → Settings → Authorized domains** and add:
    - `yourdomain.com`

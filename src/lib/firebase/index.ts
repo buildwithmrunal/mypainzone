@@ -1,7 +1,6 @@
 export { firebaseConfig, isFirebaseConfigured, type FirebaseWebConfig } from "./config";
 export { getFirebaseApp, getFirebaseAuth, getFirebaseDb } from "./app";
 export {
-  signInAdminWithEmail,
   signInAdminWithGoogle,
   signOutAdmin,
   subscribeToAdminAuth,
