@@ -6,6 +6,7 @@ const ROOT = process.cwd();
 const SOURCE_DIR = path.join(ROOT, "src", "assets", "stitch");
 const MEDIA_DIR = path.join(ROOT, "public", "media");
 const OG_DIR = path.join(ROOT, "public", "og");
+const ADMIN_PUBLIC_DIR = path.join(ROOT, "admin", "public");
 const OG_ASSETS = new Set([
   "creatine-pdp-showcase",
   "moringa-pdp-showcase",
@@ -119,6 +120,10 @@ function main() {
     fs.copyFileSync(fullPath, path.join(MEDIA_DIR, file));
     if (OG_ASSETS.has(assetId)) {
       fs.copyFileSync(fullPath, path.join(OG_DIR, file));
+    }
+    if (assetId === "brand-logo") {
+      fs.mkdirSync(ADMIN_PUBLIC_DIR, { recursive: true });
+      fs.copyFileSync(fullPath, path.join(ADMIN_PUBLIC_DIR, file));
     }
 
     manifest[assetId] = {

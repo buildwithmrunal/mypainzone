@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #050505;
+    color: #f4f4f5;
+  }
+
+  body {
+    overscroll-behavior: none;
+  }
+}
+
+:where(a:any-link, button, input, select, textarea):focus-visible {
+  outline: 2px solid #fe7c01;
+  outline-offset: 2px;
+}

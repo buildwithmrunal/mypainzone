@@ -3,6 +3,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { addDoc, collection, serverTimestamp } from "firebase/firestore";
+import { FIRESTORE_COLLECTIONS, getFirebaseDb } from "@/lib/firebase";
 import { SITE_CONTENT, buildWhatsAppTemplateUrl } from "@/lib/content";
 import { ProtectedImage } from "@/components/ProtectedImage";
 import { Icon } from "@/components/Icon";
@@ -60,9 +62,22 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     return pathname === matchPrefix || pathname.startsWith(`${matchPrefix}/`);
   };
 
-  const handleNewsletterSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleNewsletterSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!newsletterEmail.trim()) return;
+    const trimmedEmail = newsletterEmail.trim();
+    if (!trimmedEmail) return;
+    const db = getFirebaseDb();
+    if (db) {
+      try {
+        await addDoc(collection(db, FIRESTORE_COLLECTIONS.inquiries), {
+          type: "newsletter",
+          email: trimmedEmail,
+          createdAt: serverTimestamp(),
+        });
+      } catch {
+        // Keep public storefront resilient even if Firebase rules/env aren't active locally
+      }
+    }
     setNewsletterStatus(SITE_CONTENT.footer.newsletter.successMessage);
     setNewsletterEmail("");
   };

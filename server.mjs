@@ -4,9 +4,17 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const OUT_DIR = path.join(__dirname, "out");
+const PUBLIC_OUT_DIR = path.join(__dirname, "out");
+const ADMIN_OUT_DIR = path.join(__dirname, "admin", "out");
 const PORT = Number(process.env.PORT) || 10000;
 const HOST = "0.0.0.0";
+
+const EXPLICIT_ADMIN_HOSTS = new Set(
+  (process.env.ADMIN_HOSTS || "")
+    .split(",")
+    .map((h) => h.trim().toLowerCase())
+    .filter(Boolean)
+);
 
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -24,6 +32,19 @@ const MIME_TYPES = {
   ".woff": "font/woff",
   ".txt": "text/plain; charset=utf-8",
 };
+
+function getRequestHostname(req) {
+  const forwardedHost = String(req.headers["x-forwarded-host"] || "");
+  const rawHost = forwardedHost.split(",")[0].trim() || String(req.headers["host"] || "");
+  return rawHost.split(":")[0].trim().toLowerCase();
+}
+
+function isAdminSubdomainRequest(req) {
+  const hostname = getRequestHostname(req);
+  if (!hostname) return false;
+  if (EXPLICIT_ADMIN_HOSTS.has(hostname)) return true;
+  return hostname.startsWith("admin.");
+}
 
 function isAuthorizedMediaRequest(req) {
   const fetchSite = String(req.headers["sec-fetch-site"] || "").toLowerCase();
@@ -52,8 +73,8 @@ function isAuthorizedMediaRequest(req) {
   return false;
 }
 
-function send403(res) {
-  const page403 = path.join(OUT_DIR, "403.html");
+function send403(res, baseDir) {
+  const page403 = path.join(baseDir, "403.html");
   res.writeHead(403, {
     "Content-Type": "text/html; charset=utf-8",
     "Cache-Control": "no-store",
@@ -65,12 +86,12 @@ function send403(res) {
   }
 }
 
-function resolveStaticFile(urlPath) {
+function resolveStaticFile(baseDir, urlPath) {
   const cleanPath = decodeURIComponent(urlPath.split("?")[0]);
   const safePath = path.normalize(cleanPath).replace(/^(\.\.[/\\])+/, "");
-  let candidate = path.join(OUT_DIR, safePath);
+  let candidate = path.join(baseDir, safePath);
 
-  if (!candidate.startsWith(OUT_DIR)) {
+  if (!candidate.startsWith(baseDir)) {
     return null;
   }
 
@@ -100,15 +121,17 @@ const server = http.createServer((req, res) => {
   }
 
   const reqPath = (req.url || "/").split("?")[0];
+  const isAdminHost = isAdminSubdomainRequest(req);
+  const activeOutDir = isAdminHost ? ADMIN_OUT_DIR : PUBLIC_OUT_DIR;
 
-  if (reqPath.startsWith("/media/") && !isAuthorizedMediaRequest(req)) {
-    send403(res);
+  if (!isAdminHost && reqPath.startsWith("/media/") && !isAuthorizedMediaRequest(req)) {
+    send403(res, PUBLIC_OUT_DIR);
     return;
   }
 
-  const filePath = resolveStaticFile(reqPath);
+  const filePath = resolveStaticFile(activeOutDir, reqPath);
   if (!filePath) {
-    const page404 = path.join(OUT_DIR, "404.html");
+    const page404 = path.join(activeOutDir, "404.html");
     res.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
     if (req.method === "HEAD") {
       res.end();
@@ -124,17 +147,28 @@ const server = http.createServer((req, res) => {
 
   const ext = path.extname(filePath).toLowerCase();
   const contentType = MIME_TYPES[ext] || "application/octet-stream";
-  const cacheControl = reqPath.startsWith("/_next/static/")
-    ? "public, max-age=31536000, immutable"
-    : reqPath.startsWith("/media/")
-      ? "private, max-age=3600"
-      : "public, max-age=300";
+  const cacheControl = isAdminHost
+    ? reqPath.startsWith("/_next/static/")
+      ? "public, max-age=31536000, immutable"
+      : "no-store"
+    : reqPath.startsWith("/_next/static/")
+      ? "public, max-age=31536000, immutable"
+      : reqPath.startsWith("/media/")
+        ? "private, max-age=3600"
+        : "public, max-age=300";
 
-  res.writeHead(200, {
+  const headers = {
     "Content-Type": contentType,
     "Cache-Control": cacheControl,
     "X-Content-Type-Options": "nosniff",
-  });
+    "X-Frame-Options": "DENY",
+  };
+
+  if (isAdminHost) {
+    headers["X-Robots-Tag"] = "noindex, nofollow";
+  }
+
+  res.writeHead(200, headers);
 
   if (req.method === "HEAD") {
     res.end();
@@ -145,5 +179,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`MY PAIN ZONE® server listening on http://${HOST}:${PORT}`);
+  console.log(`MY PAIN ZONE® server listening on http://${HOST}:${PORT} (public: out/, admin subdomain: admin/out/)`);
 });

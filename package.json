@@ -6,12 +6,16 @@
     "pack:media": "node scripts/pack-media.mjs",
     "predev": "node scripts/pack-media.mjs",
     "dev": "next dev",
+    "dev:admin": "node scripts/pack-media.mjs && next dev admin -p 3001",
     "prebuild": "node scripts/pack-media.mjs",
-    "build": "next build",
+    "build:public": "next build",
+    "build:admin": "next build admin",
+    "build": "npm run build:public && npm run build:admin",
     "start": "node server.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p admin/tsconfig.json"
   },
   "dependencies": {
+    "firebase": "^13.5.1",
     "next": "^16.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

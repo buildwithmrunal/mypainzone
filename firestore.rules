@@ -1,0 +1,398 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — MY PAIN ZONE® (mypainzone)
+// ===============================================================
+//
+// Shared Firebase project & Cloud Firestore database serving:
+//   - Public storefront (yourdomain.com)
+//   - Protected admin portal (admin.yourdomain.com)
+//
+// Collection: admins/{uid}
+//   Provisioned strictly via Firebase Admin SDK / Console.
+//   Fields:
+//     - email: string (required, valid email)
+//     - role: string (required, "super_admin" | "admin")
+//     - active: bool (required)
+//     - displayName: string (required)
+//     - createdAt: timestamp (required, immutable)
+//
+// Collection: products/{productId}
+//   Fields:
+//     - title: string (required, 1..160 chars)
+//     - slug: string (required, 1..100 chars)
+//     - price: number (required, 0..1000000)
+//     - published: bool (required)
+//     - stockStatus: string (required, "in_stock" | "low_stock" | "out_of_stock")
+//     - updatedAt: timestamp (required)
+//     - Optional fields: id, shopTitle, compareAtPrice, currency, stockCount,
+//       sizeLabel, badge, badgeUppercase, summary, description, category, sku,
+//       featuredOrder, bestSellerRank, releaseOrder, hasDetailPage,
+//       shopAssetId, pdpAssetId, imageUrl, shopImageAlt, pdpImageAlt,
+//       whatsappMessage, createdAt (immutable), updatedBy
+//
+// Collection: site_config/{docId}
+//   Public storefront configuration (e.g., whatsapp_templates, announcement, general).
+//   MUST NOT contain PII.
+//   Fields:
+//     - updatedAt: timestamp (required)
+//     - Dynamic config keys (total keys <= 30)
+//
+// Collection: orders/{orderId}
+//   Strictly admin-only (contains customer PII).
+//   Fields:
+//     - customerName: string (required, 1..120 chars)
+//     - phone: string (required, 1..30 chars)
+//     - productName: string (required, 1..160 chars)
+//     - amount: number (required, 0..10000000)
+//     - status: string (required, "pending" | "confirmed" | "shipped" | "delivered" | "cancelled")
+//     - updatedAt: timestamp (required)
+//     - Optional fields: orderNumber, email, productId, productSlug, quantity,
+//       currency, promoCode, shippingAddress, city, state, pincode,
+//       paymentMethod, paymentStatus, source, notes, inquiryId,
+//       createdAt (immutable), createdBy, updatedBy
+//
+// Collection: inquiries/{inquiryId}
+//   Public lead capture (newsletter, concierge, Creators Club).
+//   Create fields (public):
+//     - type: string (required, "newsletter" | "concierge" | "creators_club", immutable)
+//     - createdAt: timestamp (required, == request.time, immutable)
+//     - email: string (optional, <= 160 chars, valid email if non-empty, immutable)
+//     - name: string (optional, <= 120 chars, immutable)
+//     - phone: string (optional, <= 30 chars, immutable)
+//     - message: string (optional, <= 500 chars, immutable)
+//   Update fields (admin-only status management):
+//     - status: string (optional, "new" | "pending" | "in_progress" | "contacted" | "resolved" | "archived")
+//     - notes: string (optional, <= 1000 chars)
+//     - updatedAt: timestamp (optional)
+//     - updatedBy: string (optional, <= 128 chars)
+//
+// Collection: dashboard_metrics/{metricId}
+//   Admin-only aggregated KPI / analytics documents (total keys <= 40).
+//
+// Collection: audit_logs/{logId}
+//   Append-only admin audit trail (create only; update/delete denied).
+//   Fields:
+//     - actorUid: string (required, == request.auth.uid)
+//     - action: string (required, 1..120 chars)
+//     - createdAt: timestamp (required, == request.time)
+//     - Optional fields: actorEmail, targetCollection, targetId, summary,
+//       details, metadata
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===========================================================
+    // Helper Functions
+    // ===========================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && (
+        ('admin' in request.auth.token && request.auth.token.admin == true) ||
+        (
+          exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.get('active', false) == true
+        )
+      );
+    }
+
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == request.auth.uid;
+    }
+
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() <= 160 &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isValidUrl(url) {
+      return url is string &&
+        url.size() <= 500 &&
+        (url.matches("^https://.*") || url.matches("^http://.*") || url.matches("^/.*"));
+    }
+
+    function isValidOptionalString(data, field, minLen, maxLen) {
+      return !(field in data) ||
+        (data[field] is string &&
+         data[field].size() >= minLen &&
+         data[field].size() <= maxLen);
+    }
+
+    function isValidOptionalNullableString(data, field, maxLen) {
+      return !(field in data) ||
+        data[field] == null ||
+        (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidOptionalNonNegativeNumber(data, field, maxVal) {
+      return !(field in data) ||
+        (data[field] is number && data[field] >= 0 && data[field] <= maxVal);
+    }
+
+    function isValidOptionalBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
+    function isValidOptionalTimestamp(data, field) {
+      return !(field in data) || data[field] is timestamp;
+    }
+
+    function isCreatedAtImmutable() {
+      return !('createdAt' in resource.data) ||
+        ('createdAt' in request.resource.data &&
+         request.resource.data.createdAt == resource.data.createdAt);
+    }
+
+    // ===========================================================
+    // Domain Validators
+    // ===========================================================
+
+    function isValidProduct(data) {
+      return hasRequiredFields(['title', 'slug', 'price', 'published', 'stockStatus', 'updatedAt']) &&
+        hasOnlyAllowedFields([
+          'id', 'title', 'shopTitle', 'slug', 'price', 'compareAtPrice',
+          'currency', 'published', 'stockStatus', 'stockCount', 'sizeLabel',
+          'badge', 'badgeUppercase', 'summary', 'description', 'category',
+          'sku', 'featuredOrder', 'bestSellerRank', 'releaseOrder',
+          'hasDetailPage', 'shopAssetId', 'pdpAssetId', 'imageUrl',
+          'shopImageAlt', 'pdpImageAlt', 'whatsappMessage',
+          'createdAt', 'updatedAt', 'updatedBy'
+        ]) &&
+        data.title is string && data.title.size() > 0 && data.title.size() <= 160 &&
+        data.slug is string && data.slug.size() > 0 && data.slug.size() <= 100 &&
+        data.price is number && data.price >= 0 && data.price <= 1000000 &&
+        data.published is bool &&
+        data.stockStatus is string &&
+        data.stockStatus in ['in_stock', 'low_stock', 'out_of_stock'] &&
+        data.updatedAt is timestamp &&
+        isValidOptionalString(data, 'id', 1, 100) &&
+        isValidOptionalString(data, 'shopTitle', 0, 160) &&
+        isValidOptionalNonNegativeNumber(data, 'compareAtPrice', 1000000) &&
+        isValidOptionalString(data, 'currency', 1, 10) &&
+        isValidOptionalNonNegativeNumber(data, 'stockCount', 1000000) &&
+        isValidOptionalString(data, 'sizeLabel', 0, 120) &&
+        isValidOptionalNullableString(data, 'badge', 60) &&
+        isValidOptionalNullableString(data, 'badgeUppercase', 60) &&
+        isValidOptionalString(data, 'summary', 0, 1000) &&
+        isValidOptionalString(data, 'description', 0, 3000) &&
+        isValidOptionalString(data, 'category', 0, 80) &&
+        isValidOptionalString(data, 'sku', 0, 80) &&
+        isValidOptionalNonNegativeNumber(data, 'featuredOrder', 10000) &&
+        isValidOptionalNonNegativeNumber(data, 'bestSellerRank', 10000) &&
+        isValidOptionalNonNegativeNumber(data, 'releaseOrder', 10000) &&
+        isValidOptionalBool(data, 'hasDetailPage') &&
+        isValidOptionalString(data, 'shopAssetId', 0, 160) &&
+        isValidOptionalString(data, 'pdpAssetId', 0, 160) &&
+        (!('imageUrl' in data) || data.imageUrl == '' || isValidUrl(data.imageUrl)) &&
+        isValidOptionalString(data, 'shopImageAlt', 0, 240) &&
+        isValidOptionalString(data, 'pdpImageAlt', 0, 240) &&
+        isValidOptionalString(data, 'whatsappMessage', 0, 500) &&
+        isValidOptionalTimestamp(data, 'createdAt') &&
+        isValidOptionalString(data, 'updatedBy', 1, 128);
+    }
+
+    function isValidSiteConfig(data) {
+      return data.keys().size() >= 1 &&
+        data.keys().size() <= 30 &&
+        'updatedAt' in data &&
+        data.updatedAt is timestamp &&
+        isValidOptionalTimestamp(data, 'createdAt') &&
+        isValidOptionalString(data, 'updatedBy', 1, 128);
+    }
+
+    function isValidOrder(data) {
+      return hasRequiredFields(['customerName', 'phone', 'productName', 'amount', 'status', 'updatedAt']) &&
+        hasOnlyAllowedFields([
+          'orderNumber', 'customerName', 'phone', 'email', 'productId',
+          'productSlug', 'productName', 'quantity', 'amount', 'currency',
+          'promoCode', 'status', 'shippingAddress', 'city', 'state',
+          'pincode', 'paymentMethod', 'paymentStatus', 'source', 'notes',
+          'inquiryId', 'createdAt', 'updatedAt', 'createdBy', 'updatedBy'
+        ]) &&
+        data.customerName is string && data.customerName.size() > 0 && data.customerName.size() <= 120 &&
+        data.phone is string && data.phone.size() > 0 && data.phone.size() <= 30 &&
+        data.productName is string && data.productName.size() > 0 && data.productName.size() <= 160 &&
+        data.amount is number && data.amount >= 0 && data.amount <= 10000000 &&
+        data.status is string &&
+        data.status in ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'] &&
+        data.updatedAt is timestamp &&
+        isValidOptionalString(data, 'orderNumber', 1, 60) &&
+        (!('email' in data) || data.email == '' || isValidEmail(data.email)) &&
+        isValidOptionalString(data, 'productId', 1, 100) &&
+        isValidOptionalString(data, 'productSlug', 1, 100) &&
+        (!('quantity' in data) || (data.quantity is number && data.quantity >= 1 && data.quantity <= 1000)) &&
+        isValidOptionalString(data, 'currency', 1, 10) &&
+        isValidOptionalString(data, 'promoCode', 0, 50) &&
+        isValidOptionalString(data, 'shippingAddress', 0, 500) &&
+        isValidOptionalString(data, 'city', 0, 100) &&
+        isValidOptionalString(data, 'state', 0, 100) &&
+        isValidOptionalString(data, 'pincode', 0, 20) &&
+        isValidOptionalString(data, 'paymentMethod', 0, 40) &&
+        isValidOptionalString(data, 'paymentStatus', 0, 40) &&
+        isValidOptionalString(data, 'source', 0, 40) &&
+        isValidOptionalString(data, 'notes', 0, 1000) &&
+        isValidOptionalString(data, 'inquiryId', 0, 128) &&
+        isValidOptionalTimestamp(data, 'createdAt') &&
+        isValidOptionalString(data, 'createdBy', 1, 128) &&
+        isValidOptionalString(data, 'updatedBy', 1, 128);
+    }
+
+    function isValidInquiryCoreFields(data) {
+      return data.type is string &&
+        data.type in ['newsletter', 'concierge', 'creators_club'] &&
+        data.createdAt is timestamp &&
+        (!('email' in data) || (data.email is string && data.email.size() <= 160 && (data.email.size() == 0 || isValidEmail(data.email)))) &&
+        isValidOptionalString(data, 'name', 0, 120) &&
+        isValidOptionalString(data, 'phone', 0, 30) &&
+        isValidOptionalString(data, 'message', 0, 500);
+    }
+
+    function isValidInquiryCreate(data) {
+      return hasRequiredFields(['type', 'createdAt']) &&
+        hasOnlyAllowedFields(['type', 'email', 'name', 'phone', 'message', 'createdAt']) &&
+        isValidInquiryCoreFields(data) &&
+        data.createdAt == request.time &&
+        (
+          ('email' in data && data.email is string && data.email.size() > 0) ||
+          ('phone' in data && data.phone is string && data.phone.size() >= 5)
+        );
+    }
+
+    function isValidInquiryUpdate(data) {
+      return hasRequiredFields(['type', 'createdAt']) &&
+        hasOnlyAllowedFields([
+          'type', 'email', 'name', 'phone', 'message', 'createdAt',
+          'status', 'notes', 'updatedAt', 'updatedBy'
+        ]) &&
+        isValidInquiryCoreFields(data) &&
+        (!('status' in data) || (data.status is string && data.status in ['new', 'pending', 'in_progress', 'contacted', 'resolved', 'archived'])) &&
+        isValidOptionalString(data, 'notes', 0, 1000) &&
+        isValidOptionalTimestamp(data, 'updatedAt') &&
+        isValidOptionalString(data, 'updatedBy', 1, 128);
+    }
+
+    function isValidDashboardMetric(data) {
+      return data.keys().size() >= 1 &&
+        data.keys().size() <= 40 &&
+        isValidOptionalTimestamp(data, 'updatedAt') &&
+        isValidOptionalTimestamp(data, 'createdAt') &&
+        isValidOptionalString(data, 'label', 1, 160) &&
+        isValidOptionalString(data, 'period', 1, 60) &&
+        isValidOptionalString(data, 'updatedBy', 1, 128);
+    }
+
+    function isValidAuditLog(data) {
+      return hasRequiredFields(['actorUid', 'action', 'createdAt']) &&
+        hasOnlyAllowedFields([
+          'actorUid', 'actorEmail', 'action', 'targetCollection',
+          'targetId', 'summary', 'details', 'metadata', 'createdAt'
+        ]) &&
+        data.actorUid is string &&
+        data.actorUid == request.auth.uid &&
+        data.action is string && data.action.size() > 0 && data.action.size() <= 120 &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time &&
+        isValidOptionalString(data, 'actorEmail', 1, 160) &&
+        isValidOptionalString(data, 'targetCollection', 1, 80) &&
+        isValidOptionalString(data, 'targetId', 1, 128) &&
+        isValidOptionalString(data, 'summary', 0, 500) &&
+        (!('details' in data) ||
+          (data.details is string && data.details.size() <= 2000) ||
+          (data.details is map && data.details.keys().size() <= 20)) &&
+        (!('metadata' in data) || (data.metadata is map && data.metadata.keys().size() <= 20));
+    }
+
+    // ===========================================================
+    // Collection Rules
+    // ===========================================================
+
+    // 1. Admins directory: self-read or verified admin read; server-only writes.
+    match /admins/{uid} {
+      allow read: if isAuthenticated() && (isOwner(uid) || isAdmin());
+      allow create, update, delete: if false;
+    }
+
+    // 2. Storefront products: published items public; drafts & writes admin-only.
+    match /products/{productId} {
+      allow read: if isAdmin() || (resource != null && resource.data.published == true);
+      allow create: if isAdmin() && isValidProduct(request.resource.data);
+      allow update: if isAdmin() && isValidProduct(request.resource.data) && isCreatedAtImmutable();
+      allow delete: if isAdmin();
+    }
+
+    // 3. Public storefront configuration (non-PII): public read, admin-only write.
+    match /site_config/{docId} {
+      allow read: if true;
+      allow create: if isAdmin() && docId.size() > 0 && docId.size() <= 100 && isValidSiteConfig(request.resource.data);
+      allow update: if isAdmin() && docId.size() > 0 && docId.size() <= 100 && isValidSiteConfig(request.resource.data) && isCreatedAtImmutable();
+      allow delete: if isAdmin();
+    }
+
+    // 4. Customer orders (PII): strictly admin-only CRUD with schema validation.
+    match /orders/{orderId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() && isValidOrder(request.resource.data);
+      allow update: if isAdmin() && isValidOrder(request.resource.data) && isCreatedAtImmutable();
+      allow delete: if isAdmin();
+    }
+
+    // 5. Public inquiries / leads (PII): public create with strict bounds; admin-only read/manage.
+    match /inquiries/{inquiryId} {
+      allow read: if isAdmin();
+      allow create: if isValidInquiryCreate(request.resource.data);
+      allow update: if isAdmin() &&
+        isValidInquiryUpdate(request.resource.data) &&
+        areImmutableFieldsUnchanged(['type', 'email', 'name', 'phone', 'message', 'createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    // 6. Admin dashboard metrics: strictly admin-only.
+    match /dashboard_metrics/{metricId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() && isValidDashboardMetric(request.resource.data);
+      allow update: if isAdmin() && isValidDashboardMetric(request.resource.data) && isCreatedAtImmutable();
+      allow delete: if isAdmin();
+    }
+
+    // 7. Immutable admin audit logs: admin read & append-only create.
+    match /audit_logs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() && isValidAuditLog(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // 8. Default deny catch-all for any unspecified collections or subcollections.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
