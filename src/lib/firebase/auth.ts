@@ -1,7 +1,6 @@
 import {
-  GoogleAuthProvider,
   onAuthStateChanged,
-  signInWithPopup,
+  signInWithEmailAndPassword,
   signOut,
   type Unsubscribe,
   type User,
@@ -70,18 +69,16 @@ export async function verifyAdminAccess(user: User): Promise<AdminProfile | null
   return null;
 }
 
-export async function signInAdminWithGoogle(): Promise<AdminProfile> {
+export async function signInAdminWithEmail(email: string, password: string): Promise<AdminProfile> {
   const auth = getFirebaseAuth();
   if (!auth) {
     throw new Error("Firebase is not configured. Check NEXT_PUBLIC_FIREBASE_* environment variables.");
   }
-  const provider = new GoogleAuthProvider();
-  provider.setCustomParameters({ prompt: "select_account" });
-  const credential = await signInWithPopup(auth, provider);
+  const credential = await signInWithEmailAndPassword(auth, email.trim(), password);
   const profile = await verifyAdminAccess(credential.user);
   if (!profile) {
     await signOut(auth);
-    throw new Error("This Google account does not have active admin permissions.");
+    throw new Error("This account does not have active admin permissions in Firestore (admins/{uid}).");
   }
   return profile;
 }

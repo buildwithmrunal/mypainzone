@@ -4,13 +4,15 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   isFirebaseConfigured,
-  signInAdminWithGoogle,
+  signInAdminWithEmail,
 } from "@/lib/firebase";
 import { useAdminAuth } from "@admin/components/AdminAuthProvider";
 
 export default function AdminLoginPage() {
   const router = useRouter();
   const { status, error: authError } = useAdminAuth();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -22,14 +24,15 @@ export default function AdminLoginPage() {
     }
   }, [status, router]);
 
-  const handleGoogleLogin = async () => {
+  const handleEmailLogin = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
     setError(null);
     setSubmitting(true);
     try {
-      await signInAdminWithGoogle();
+      await signInAdminWithEmail(email, password);
       router.replace("/");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Google sign-in failed.");
+      setError(err instanceof Error ? err.message : "Failed to sign in.");
     } finally {
       setSubmitting(false);
     }
@@ -52,7 +55,7 @@ export default function AdminLoginPage() {
               Admin Sign In
             </h1>
             <p className="text-xs text-[#9ca3af]">
-              Authenticate with an authorized MY PAIN ZONE® Google admin account.
+              Sign in with your authorized MY PAIN ZONE® admin email and password.
             </p>
           </div>
         </div>
@@ -75,17 +78,56 @@ export default function AdminLoginPage() {
           </div>
         )}
 
-        <button
-          type="button"
-          onClick={handleGoogleLogin}
-          disabled={!configured || submitting}
-          className="w-full py-3.5 px-4 rounded bg-[#fe7c01] hover:bg-[#ff8f24] disabled:opacity-50 text-black font-label-caps-mono text-xs font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2.5"
-        >
-          <span>{submitting ? "Signing In..." : "Continue with Google"}</span>
-        </button>
+        <form onSubmit={handleEmailLogin} className="space-y-4">
+          <div className="space-y-1.5">
+            <label
+              htmlFor="admin-email"
+              className="block font-label-caps-mono text-[10px] uppercase tracking-widest text-[#9ca3af]"
+            >
+              Admin Email
+            </label>
+            <input
+              id="admin-email"
+              type="email"
+              required
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="admin@mypainzone.com"
+              className="w-full px-3.5 py-2.5 rounded bg-[#141417] border border-white/[0.1] text-sm text-[#f4f4f5] placeholder:text-[#52525b] focus:border-[#fe7c01] focus:outline-none"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label
+              htmlFor="admin-password"
+              className="block font-label-caps-mono text-[10px] uppercase tracking-widest text-[#9ca3af]"
+            >
+              Password
+            </label>
+            <input
+              id="admin-password"
+              type="password"
+              required
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••••••"
+              className="w-full px-3.5 py-2.5 rounded bg-[#141417] border border-white/[0.1] text-sm text-[#f4f4f5] placeholder:text-[#52525b] focus:border-[#fe7c01] focus:outline-none"
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={!configured || submitting}
+            className="w-full py-3.5 px-4 rounded bg-[#fe7c01] hover:bg-[#ff8f24] disabled:opacity-50 text-black font-label-caps-mono text-xs font-bold uppercase tracking-widest transition-colors"
+          >
+            {submitting ? "Signing In..." : "Sign In"}
+          </button>
+        </form>
 
         <p className="text-center text-[11px] text-[#71717a] leading-relaxed">
-          Access is restricted to approved admin UIDs registered in Firestore.
+          Admin accounts are provisioned directly in Firebase Authentication &amp; verified against Firestore <code className="text-[#9ca3af]">admins/{"{uid}"}</code>.
         </p>
       </div>
     </div>
