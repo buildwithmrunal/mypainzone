@@ -1,4 +1,36 @@
 {
+  "ashwagandha-benefit-immunity": {
+    "id": "ashwagandha-benefit-immunity",
+    "vaultPath": "/media/ashwagandha-benefit-immunity.jpg",
+    "mimeType": "image/jpeg",
+    "width": 896,
+    "height": 1200,
+    "bytes": 144601
+  },
+  "ashwagandha-benefit-muscle": {
+    "id": "ashwagandha-benefit-muscle",
+    "vaultPath": "/media/ashwagandha-benefit-muscle.jpg",
+    "mimeType": "image/jpeg",
+    "width": 896,
+    "height": 1200,
+    "bytes": 99036
+  },
+  "ashwagandha-benefit-sleep": {
+    "id": "ashwagandha-benefit-sleep",
+    "vaultPath": "/media/ashwagandha-benefit-sleep.jpg",
+    "mimeType": "image/jpeg",
+    "width": 896,
+    "height": 1200,
+    "bytes": 86390
+  },
+  "ashwagandha-benefit-stress": {
+    "id": "ashwagandha-benefit-stress",
+    "vaultPath": "/media/ashwagandha-benefit-stress.jpg",
+    "mimeType": "image/jpeg",
+    "width": 896,
+    "height": 1200,
+    "bytes": 121087
+  },
   "ashwagandha-root-leaf": {
     "id": "ashwagandha-root-leaf",
     "vaultPath": "/media/ashwagandha-root-leaf.jpg",
