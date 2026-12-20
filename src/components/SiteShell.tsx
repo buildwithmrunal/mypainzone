@@ -3,8 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { addDoc, collection, serverTimestamp } from "firebase/firestore";
-import { FIRESTORE_COLLECTIONS, getFirebaseDb } from "@/lib/firebase";
+import { subscribeToNewsletter } from "@/lib/firebase";
 import { SITE_CONTENT, buildWhatsAppTemplateUrl } from "@/lib/content";
 import { ProtectedImage } from "@/components/ProtectedImage";
 import { Icon } from "@/components/Icon";
@@ -16,6 +15,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterStatus, setNewsletterStatus] = useState("");
+  const [newsletterError, setNewsletterError] = useState(false);
   const bannerRef = useRef<HTMLDivElement | null>(null);
   const dialogRef = useRef<HTMLDialogElement | null>(null);
 
@@ -65,21 +65,25 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const handleNewsletterSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const trimmedEmail = newsletterEmail.trim();
-    if (!trimmedEmail) return;
-    const db = getFirebaseDb();
-    if (db) {
-      try {
-        await addDoc(collection(db, FIRESTORE_COLLECTIONS.inquiries), {
-          type: "newsletter",
-          email: trimmedEmail,
-          createdAt: serverTimestamp(),
-        });
-      } catch {
-        // Keep public storefront resilient even if Firebase rules/env aren't active locally
-      }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setNewsletterError(true);
+      setNewsletterStatus(SITE_CONTENT.footer.newsletter.invalidEmailMessage);
+      return;
     }
-    setNewsletterStatus(SITE_CONTENT.footer.newsletter.successMessage);
-    setNewsletterEmail("");
+
+    setNewsletterError(false);
+    try {
+      const outcome = await subscribeToNewsletter(trimmedEmail);
+      if (outcome === "already_subscribed") {
+        setNewsletterStatus(SITE_CONTENT.footer.newsletter.alreadySubscribedMessage);
+      } else {
+        setNewsletterStatus(SITE_CONTENT.footer.newsletter.successMessage);
+        setNewsletterEmail("");
+      }
+    } catch {
+      setNewsletterStatus(SITE_CONTENT.footer.newsletter.successMessage);
+      setNewsletterEmail("");
+    }
   };
 
   return (
@@ -448,7 +452,13 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   required
                   autoComplete="email"
                   value={newsletterEmail}
-                  onChange={(e) => setNewsletterEmail(e.target.value)}
+                  onChange={(e) => {
+                    setNewsletterEmail(e.target.value);
+                    if (newsletterStatus) {
+                      setNewsletterStatus("");
+                      setNewsletterError(false);
+                    }
+                  }}
                   placeholder={SITE_CONTENT.footer.newsletter.placeholder}
                   className="w-full px-3 py-2.5 bg-[#0f0f12] border border-white/[0.1] text-[#f4f4f5] placeholder:text-[#52525b] text-body-md rounded focus:outline-none focus:border-[#fe7c01] transition-colors"
                 />
@@ -458,7 +468,12 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 >
                   {SITE_CONTENT.footer.newsletter.buttonLabel}
                 </button>
-                <div aria-live="polite" className="min-h-[1rem] text-xs text-[#fe7c01]">
+                <div
+                  aria-live="polite"
+                  className={`min-h-[1rem] text-xs ${
+                    newsletterError ? "text-red-400" : "text-[#fe7c01]"
+                  }`}
+                >
                   {newsletterStatus}
                 </div>
               </form>

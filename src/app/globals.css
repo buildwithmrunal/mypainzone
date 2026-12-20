@@ -213,6 +213,39 @@ dialog.mpz-modal::backdrop {
   backdrop-filter: blur(8px);
 }
 
+@keyframes confettiBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.4) rotate(0deg);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx, 0px), var(--ty, 120px)) scale(1) rotate(var(--rot, 360deg));
+  }
+}
+
+@keyframes promoModalPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.86) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-confetti-piece {
+  animation: confettiBurst 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-promo-pop {
+  animation: promoModalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-bg,
   .animate-ambient-glow,
@@ -220,6 +253,8 @@ dialog.mpz-modal::backdrop {
   .animate-phrase-1,
   .animate-phrase-2,
   .animate-phrase-3,
+  .animate-confetti-piece,
+  .animate-promo-pop,
   .animate-pulse {
     animation: none !important;
   }

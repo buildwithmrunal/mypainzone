@@ -20,6 +20,7 @@ export const FIRESTORE_COLLECTIONS = {
   products: "products",
   orders: "orders",
   inquiries: "inquiries",
+  newsletterSubscribers: "newsletter_subscribers",
   siteConfig: "site_config",
   dashboardMetrics: "dashboard_metrics",
   auditLogs: "audit_logs",
@@ -159,6 +160,95 @@ export async function deleteProduct(productId: string): Promise<void> {
   await deleteDoc(doc(db, FIRESTORE_COLLECTIONS.products, productId));
 }
 
+export interface FirestoreNewsletterSubscriber {
+  id: string;
+  email: string;
+  createdAt?: Timestamp;
+}
+
+export async function sha256Hex(value: string): Promise<string> {
+  if (typeof crypto !== "undefined" && crypto.subtle) {
+    const encoded = new TextEncoder().encode(value);
+    const hashBuffer = await crypto.subtle.digest("SHA-256", encoded);
+    return Array.from(new Uint8Array(hashBuffer))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+  }
+  throw new Error("Web Crypto API unavailable for email hashing.");
+}
+
+export async function subscribeToNewsletter(
+  rawEmail: string
+): Promise<"subscribed" | "already_subscribed"> {
+  const normalized = rawEmail.trim().toLowerCase();
+  const storageKey = "mpz_newsletter_emails";
+
+  let localEmails: string[] = [];
+  if (typeof window !== "undefined") {
+    try {
+      const parsed = JSON.parse(window.localStorage.getItem(storageKey) || "[]");
+      if (Array.isArray(parsed)) {
+        localEmails = parsed.map((e) => String(e).toLowerCase());
+      }
+    } catch {
+      localEmails = [];
+    }
+    if (localEmails.includes(normalized)) {
+      return "already_subscribed";
+    }
+  }
+
+  const db = getFirebaseDb();
+  if (db) {
+    const emailHash = await sha256Hex(normalized);
+    try {
+      await setDoc(doc(db, FIRESTORE_COLLECTIONS.newsletterSubscribers, emailHash), {
+        email: normalized,
+        createdAt: serverTimestamp(),
+      });
+    } catch (err) {
+      const code =
+        typeof err === "object" && err !== null && "code" in err
+          ? String((err as { code?: unknown }).code)
+          : "";
+      if (code.includes("permission-denied") || code.includes("already-exists")) {
+        if (typeof window !== "undefined") {
+          window.localStorage.setItem(
+            storageKey,
+            JSON.stringify([...new Set([...localEmails, normalized])])
+          );
+        }
+        return "already_subscribed";
+      }
+      throw err;
+    }
+  }
+
+  if (typeof window !== "undefined") {
+    window.localStorage.setItem(
+      storageKey,
+      JSON.stringify([...new Set([...localEmails, normalized])])
+    );
+  }
+  return "subscribed";
+}
+
+export async function listNewsletterSubscribers(
+  maxRows = 100
+): Promise<FirestoreNewsletterSubscriber[]> {
+  const db = requireDb();
+  const q = query(
+    collection(db, FIRESTORE_COLLECTIONS.newsletterSubscribers),
+    orderBy("createdAt", "desc"),
+    limit(maxRows)
+  );
+  const snap = await getDocs(q);
+  return snap.docs.map((d) => ({
+    id: d.id,
+    ...(d.data() as Omit<FirestoreNewsletterSubscriber, "id">),
+  }));
+}
+
 export async function listInquiries(maxRows = 50): Promise<FirestoreInquiry[]> {
   const db = requireDb();
   const q = query(
@@ -197,10 +287,11 @@ export async function saveSiteConfigDoc<T extends Record<string, unknown>>(
 }
 
 export async function fetchDashboardSummary(): Promise<DashboardSummary> {
-  const [orders, products, inquiries] = await Promise.all([
+  const [orders, products, inquiries, subscribers] = await Promise.all([
     listOrders(100),
     listProducts(100),
     listInquiries(100),
+    listNewsletterSubscribers(100),
   ]);
 
   return {
@@ -210,7 +301,7 @@ export async function fetchDashboardSummary(): Promise<DashboardSummary> {
       .filter((o) => o.status !== "cancelled")
       .reduce((sum, o) => sum + (Number(o.amount) || 0), 0),
     totalProducts: products.length,
-    totalInquiries: inquiries.length,
+    totalInquiries: inquiries.length + subscribers.length,
   };
 }
 

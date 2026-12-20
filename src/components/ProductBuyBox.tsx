@@ -1,45 +1,79 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { buildWhatsAppTemplateUrl, getProductUrl, type DetailProductRecord } from "@/lib/content";
 
+const CONFETTI_PIECES = [
+  { tx: "-140px", ty: "-150px", rot: "-240deg", color: "#fe7c01", delay: "0ms" },
+  { tx: "-90px", ty: "-180px", rot: "190deg", color: "#ffbd59", delay: "30ms" },
+  { tx: "-35px", ty: "-195px", rot: "-310deg", color: "#ffffff", delay: "15ms" },
+  { tx: "40px", ty: "-190px", rot: "270deg", color: "#fe7c01", delay: "40ms" },
+  { tx: "95px", ty: "-170px", rot: "-180deg", color: "#25D366", delay: "20ms" },
+  { tx: "145px", ty: "-145px", rot: "320deg", color: "#ffbd59", delay: "35ms" },
+  { tx: "-165px", ty: "-65px", rot: "-150deg", color: "#25D366", delay: "45ms" },
+  { tx: "165px", ty: "-60px", rot: "210deg", color: "#ffffff", delay: "25ms" },
+  { tx: "-130px", ty: "60px", rot: "160deg", color: "#ffbd59", delay: "55ms" },
+  { tx: "-70px", ty: "95px", rot: "-210deg", color: "#fe7c01", delay: "50ms" },
+  { tx: "75px", ty: "90px", rot: "240deg", color: "#fe7c01", delay: "40ms" },
+  { tx: "135px", ty: "55px", rot: "-270deg", color: "#25D366", delay: "60ms" },
+  { tx: "-185px", ty: "-120px", rot: "300deg", color: "#ff8f24", delay: "10ms" },
+  { tx: "185px", ty: "-115px", rot: "-300deg", color: "#ff8f24", delay: "15ms" },
+  { tx: "0px", ty: "-210px", rot: "420deg", color: "#fe7c01", delay: "0ms" },
+  { tx: "-55px", ty: "-130px", rot: "-120deg", color: "#ffffff", delay: "70ms" },
+  { tx: "55px", ty: "-135px", rot: "145deg", color: "#ffbd59", delay: "65ms" },
+  { tx: "0px", ty: "115px", rot: "195deg", color: "#ffffff", delay: "75ms" },
+];
+
 export function ProductBuyBox({ product }: { product: DetailProductRecord }) {
   const [promoCode, setPromoCode] = useState("");
-  const [promoMessage, setPromoMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const [appliedPromo, setAppliedPromo] = useState<{ code: string; benefit: string } | null>(null);
+  const [promoError, setPromoError] = useState<string | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (!modalOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setModalOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [modalOpen]);
 
   const handleApplyPromo = () => {
     const normalized = promoCode.trim().toUpperCase();
     if (!normalized) {
-      setPromoMessage({ ok: false, text: "Enter a membership or promo code first." });
+      setAppliedPromo(null);
+      setPromoError("Enter a membership or promo code first.");
       return;
     }
     const validCodes = product.validPromoCodes as Record<string, string>;
     if (validCodes[normalized]) {
-      setPromoMessage({ ok: true, text: validCodes[normalized] });
+      setPromoError(null);
+      setAppliedPromo({ code: normalized, benefit: validCodes[normalized] });
+      setModalOpen(true);
     } else {
-      setPromoMessage({
-        ok: false,
-        text: `Code "${normalized}" not recognized. Try MPZCLUB for Creator's Club benefits.`,
-      });
+      setAppliedPromo(null);
+      setPromoError(
+        `Code "${normalized}" not recognized. Try MPZCLUB for Creator's Club benefits.`
+      );
     }
   };
 
   const productUrl = getProductUrl(product.slug);
   const priceLabel = `${product.currency}${product.price}`;
-  const whatsappHref =
-    promoMessage?.ok && promoCode.trim()
-      ? buildWhatsAppTemplateUrl("productOrderWithPromo", {
-          productName: product.shopTitle,
-          price: priceLabel,
-          promoCode: promoCode.trim().toUpperCase(),
-          productUrl,
-        })
-      : buildWhatsAppTemplateUrl("productOrder", {
-          productName: product.shopTitle,
-          price: priceLabel,
-          productUrl,
-        });
+  const whatsappHref = appliedPromo
+    ? buildWhatsAppTemplateUrl("productOrderWithPromo", {
+        productName: product.shopTitle,
+        price: priceLabel,
+        promoCode: appliedPromo.code,
+        productUrl,
+      })
+    : buildWhatsAppTemplateUrl("productOrder", {
+        productName: product.shopTitle,
+        price: priceLabel,
+        productUrl,
+      });
 
   return (
     <div className="flex flex-col w-full space-y-6">
@@ -122,10 +156,10 @@ export function ProductBuyBox({ product }: { product: DetailProductRecord }) {
           <div
             aria-live="polite"
             className={`text-xs font-body-md min-h-[1rem] ${
-              promoMessage ? (promoMessage.ok ? "text-[#fe7c01]" : "text-[#9ca3af]") : "sr-only"
+              promoError ? "text-[#9ca3af]" : "sr-only"
             }`}
           >
-            {promoMessage?.text}
+            {promoError}
           </div>
         </div>
 
@@ -150,13 +184,13 @@ export function ProductBuyBox({ product }: { product: DetailProductRecord }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+      <div className="grid grid-cols-2 gap-3 pt-2">
         {product.highlights.map((item) => (
           <div
             key={item.title}
             className="p-3 rounded bg-[#0e0e11] border border-white/[0.06] flex items-center gap-2.5"
           >
-            <Icon name={item.icon} className="w-5 h-5 text-[#fe7c01] shrink-0" />
+            <Icon name="check_circle" className="w-4 h-4 text-[#fe7c01] shrink-0" />
             <div>
               <div className="font-label-caps-mono text-[11px] font-semibold text-[#f4f4f5] uppercase tracking-wider">
                 {item.title}
@@ -166,6 +200,81 @@ export function ProductBuyBox({ product }: { product: DetailProductRecord }) {
           </div>
         ))}
       </div>
+
+      {modalOpen && appliedPromo && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={`promo-modal-title-${product.id}`}
+          className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+          onClick={() => setModalOpen(false)}
+        >
+          <div
+            className="relative w-full max-w-md rounded-xl bg-[#0e0e11] border border-[#fe7c01]/50 p-6 sm:p-8 text-center shadow-[0_24px_70px_rgba(0,0,0,0.95)] animate-promo-pop overflow-visible"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Party popper confetti burst centered on modal */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-visible"
+            >
+              {CONFETTI_PIECES.map((piece, idx) => (
+                <span
+                  key={`${appliedPromo.code}-${idx}`}
+                  className="animate-confetti-piece absolute w-2.5 h-4 rounded-sm"
+                  style={
+                    {
+                      backgroundColor: piece.color,
+                      animationDelay: piece.delay,
+                      "--tx": piece.tx,
+                      "--ty": piece.ty,
+                      "--rot": piece.rot,
+                    } as React.CSSProperties
+                  }
+                />
+              ))}
+            </div>
+
+            <div className="relative z-10 flex flex-col items-center space-y-4">
+              <div className="w-14 h-14 rounded-full bg-[#fe7c01]/15 border border-[#fe7c01]/50 flex items-center justify-center text-3xl">
+                🎉
+              </div>
+
+              <div className="space-y-1.5">
+                <span className="font-label-caps-mono text-[10px] uppercase tracking-widest text-[#fe7c01]">
+                  REWARD UNLOCKED
+                </span>
+                <h2
+                  id={`promo-modal-title-${product.id}`}
+                  className="font-anton text-2xl sm:text-3xl uppercase tracking-tight text-[#f4f4f5]"
+                >
+                  Promo Code Applied!
+                </h2>
+              </div>
+
+              <p className="font-body-md text-sm text-[#e4e4e7] leading-relaxed">
+                Promo code{" "}
+                <span className="font-label-caps-mono font-bold text-[#fe7c01]">
+                  &lsquo;{appliedPromo.code}&rsquo;
+                </span>{" "}
+                applied successfully.
+              </p>
+
+              <p className="font-body-md text-xs text-[#9ca3af] bg-[#141417] border border-white/[0.08] rounded-lg px-4 py-2.5 w-full">
+                {appliedPromo.benefit}
+              </p>
+
+              <button
+                type="button"
+                onClick={() => setModalOpen(false)}
+                className="w-full py-3 px-5 rounded bg-[#fe7c01] hover:bg-[#ff8f24] text-black font-label-caps-mono text-xs font-bold uppercase tracking-widest transition-colors"
+              >
+                Continue to Order
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -79,6 +79,13 @@ rules_version = '2';
 //     - Optional fields: actorEmail, targetCollection, targetId, summary,
 //       details, metadata
 //
+// Collection: newsletter_subscribers/{subscriberHash}
+//   Unique newsletter registration keyed by lowercase SHA-256 hex of email.
+//   Document ID: 64-char lowercase hex SHA-256 string (^[a-f0-9]{64}$).
+//   Fields:
+//     - email: string (required, <= 160 chars, valid email, immutable)
+//     - createdAt: timestamp (required, == request.time, immutable)
+//
 // ===============================================================
 
 service cloud.firestore {
@@ -331,6 +338,14 @@ service cloud.firestore {
         (!('metadata' in data) || (data.metadata is map && data.metadata.keys().size() <= 20));
     }
 
+    function isValidNewsletterSubscriber(data) {
+      return hasRequiredFields(['email', 'createdAt']) &&
+        hasOnlyAllowedFields(['email', 'createdAt']) &&
+        isValidEmail(data.email) &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time;
+    }
+
     // ===========================================================
     // Collection Rules
     // ===========================================================
@@ -390,7 +405,16 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    // 8. Default deny catch-all for any unspecified collections or subcollections.
+    // 8. Unique newsletter subscribers (PII): public create-only keyed by SHA-256 email hash; admin-only read/delete.
+    match /newsletter_subscribers/{subscriberHash} {
+      allow read: if isAdmin();
+      allow create: if subscriberHash.matches('^[a-f0-9]{64}$') &&
+        isValidNewsletterSubscriber(request.resource.data);
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    // 9. Default deny catch-all for any unspecified collections or subcollections.
     match /{document=**} {
       allow read, write: if false;
     }
