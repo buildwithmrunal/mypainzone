@@ -21,9 +21,15 @@ export default function HomePage() {
       {/* SECTION 1: HERO / BRAND INTRODUCTION & VISION */}
       <section
         id={hero.id}
-        className="relative w-full overflow-hidden bg-[#050505] flex flex-col justify-center items-center border-b border-white/[0.06] min-h-[100dvh] py-16 px-gutter lg:px-gutter-desktop"
+        className="relative w-full overflow-clip bg-[#050505] flex flex-col justify-center items-center py-10 sm:py-14 lg:py-20 px-gutter lg:px-gutter-desktop"
       >
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <div
+          className="absolute inset-0 z-0 overflow-hidden pointer-events-none"
+          style={{
+            maskImage:
+              "linear-gradient(to bottom, black 0%, black 48%, rgba(0, 0, 0, 0.55) 78%, transparent 100%)",
+          }}
+        >
           <ProtectedImage
             assetId={hero.backgroundAssetId}
             alt={hero.backgroundAlt}
@@ -31,7 +37,7 @@ export default function HomePage() {
             decorative
             className="w-full h-full object-cover object-center filter contrast-125 opacity-65 animate-hero-bg"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-[#050505]/80" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/45 to-[#050505]/80" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#050505] via-[#050505]/40 to-transparent" />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(254,124,1,0.12)_0%,rgba(5,5,5,0)_70%)]" />
         </div>
@@ -39,6 +45,12 @@ export default function HomePage() {
         <div className="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden z-0">
           <div className="w-[780px] h-[780px] rounded-full bg-[radial-gradient(circle_at_center,rgba(254,124,1,0.18)_0%,rgba(5,5,5,0)_70%)] blur-3xl animate-ambient-glow" />
         </div>
+
+        {/* Seamless bottom fade merging hero photo and glow into Section 2 (#050505) */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-32 sm:h-40 z-[1] pointer-events-none bg-gradient-to-t from-[#050505] via-[#050505]/80 to-transparent"
+        />
 
         <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col items-start text-left space-y-3 bg-transparent">
           <div className="flex items-center gap-2 font-label-caps-mono text-xl sm:text-2xl uppercase tracking-widest text-[#fe7c01]">
