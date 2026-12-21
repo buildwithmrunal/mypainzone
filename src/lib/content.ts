@@ -165,7 +165,8 @@ const ENV_WHATSAPP_BASE_URL = process.env.NEXT_PUBLIC_WHATSAPP_BASE_URL?.trim();
 const ENV_PHONE_DISPLAY = process.env.NEXT_PUBLIC_CONTACT_PHONE_DISPLAY?.trim();
 const ENV_PHONE_HREF = process.env.NEXT_PUBLIC_CONTACT_PHONE_HREF?.trim();
 const ENV_CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
-const ENV_SITE_URL = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+const ENV_SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || process.env.RENDER_EXTERNAL_URL?.trim();
 
 const resolvedEmail = ENV_CONTACT_EMAIL || siteData.contact.email;
 const resolvedPhoneDisplay = ENV_PHONE_DISPLAY || siteData.contact.phoneDisplay;

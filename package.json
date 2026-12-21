@@ -11,7 +11,7 @@
     "build:public": "next build",
     "build:admin": "next build admin",
     "build": "npm run build:public && npm run build:admin",
-    "start": "npx serve out",
+    "start": "node server.mjs",
     "typecheck": "tsc --noEmit && tsc --noEmit -p admin/tsconfig.json"
   },
   "dependencies": {
