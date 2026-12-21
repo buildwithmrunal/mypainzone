@@ -2,7 +2,13 @@
 
 import React, { useEffect, useId, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
-import { buildWhatsAppTemplateUrl, getProductUrl, type DetailProductRecord } from "@/lib/content";
+import {
+  buildWhatsAppTemplateUrl,
+  formatPrice,
+  getDiscountSummary,
+  getProductUrl,
+  type DetailProductRecord,
+} from "@/lib/content";
 
 interface SparkParticle {
   kind: "spark" | "ember";
@@ -363,7 +369,8 @@ export function ProductBuyBox({ product }: { product: DetailProductRecord }) {
   };
 
   const productUrl = getProductUrl(product.slug);
-  const priceLabel = `${product.currency}${product.price}`;
+  const priceLabel = formatPrice(product.price, product.currency);
+  const discount = getDiscountSummary(product.price, product.compareAtPrice);
   const whatsappHref = appliedPromo
     ? buildWhatsAppTemplateUrl("productOrderWithPromo", {
         productName: product.shopTitle,
@@ -407,12 +414,22 @@ export function ProductBuyBox({ product }: { product: DetailProductRecord }) {
           </div>
         </div>
 
-        <div className="flex items-baseline gap-2 pb-4 border-b border-white/[0.08]">
-          <span className="font-anton text-4xl text-[#f4f4f5] tracking-tight">
-            {product.currency}
-            {product.price}
+        <div className="flex items-baseline flex-wrap gap-2.5 pb-4 border-b border-white/[0.08]">
+          <span className="font-anton text-4xl text-[#f4f4f5] tracking-tight leading-none">
+            {priceLabel}
           </span>
-          <span className="text-xs text-[#71717a] font-label-caps-mono self-end pb-0.5">
+          {discount && (
+            <>
+              <del className="font-anton text-xl text-[#71717a] line-through leading-none">
+                <span className="sr-only">Original price: </span>
+                {formatPrice(discount.compareAtPrice, product.currency)}
+              </del>
+              <span className="self-end mb-[2px] px-2 py-0.5 rounded bg-[#22c55e]/15 border border-[#22c55e]/40 text-[#4ade80] font-label-caps-mono text-[10px] font-bold uppercase tracking-widest leading-none">
+                {discount.discountPercent}% OFF
+              </span>
+            </>
+          )}
+          <span className="text-xs text-[#71717a] font-label-caps-mono leading-none">
             {product.taxNote}
           </span>
         </div>

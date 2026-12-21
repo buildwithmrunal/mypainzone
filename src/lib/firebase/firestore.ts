@@ -46,6 +46,7 @@ export interface FirestoreProduct {
   title: string;
   slug: string;
   price: number;
+  compareAtPrice?: number;
   published: boolean;
   stockStatus: StockStatus;
   badge?: string;
@@ -145,6 +146,9 @@ export async function upsertProduct(
     stockStatus: payload.stockStatus,
     updatedAt: serverTimestamp(),
   };
+  if (typeof payload.compareAtPrice === "number") {
+    docData.compareAtPrice = payload.compareAtPrice;
+  }
   if (payload.badge !== undefined) {
     docData.badge = payload.badge;
   }

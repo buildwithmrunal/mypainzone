@@ -9,6 +9,8 @@ import {
   ALL_PRODUCTS,
   SHOP_CONTENT,
   buildWhatsAppTemplateUrl,
+  formatPrice,
+  getDiscountSummary,
   getProductUrl,
   type ProductRecord,
 } from "@/lib/content";
@@ -34,6 +36,10 @@ export function ShopCatalog() {
         return list.sort((a, b) => a.featuredOrder - b.featuredOrder);
     }
   }, [sortBy]);
+
+  const previewDiscount = previewProduct
+    ? getDiscountSummary(previewProduct.price, previewProduct.compareAtPrice)
+    : null;
 
   const openPreview = (product: ProductRecord) => {
     setPreviewProduct(product);
@@ -123,6 +129,7 @@ export function ShopCatalog() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 pt-4 pb-12 w-full">
           {sortedProducts.map((product) => {
+            const discount = getDiscountSummary(product.price, product.compareAtPrice);
             const cardContent = (
               <>
                 <div className="aspect-square w-full rounded-lg bg-[#0e0e11] overflow-hidden flex items-center justify-center p-6 relative border border-white/[0.06] group-hover:border-[#fe7c01]/40 transition-colors">
@@ -142,11 +149,21 @@ export function ShopCatalog() {
                 <h2 className="font-body-md font-normal text-sm sm:text-base leading-5 sm:leading-6 min-h-[2.5rem] sm:min-h-[3rem] line-clamp-2 flex items-center justify-center text-[#f4f4f5] tracking-wide text-center group-hover:text-[#fe7c01] transition-colors mt-3 uppercase">
                   {product.shopTitle}
                 </h2>
-                <div className="text-center mt-1.5 flex items-center justify-center gap-2 font-label-caps-mono text-sm sm:text-base">
-                  <span className="font-bold text-white">
-                    {product.currency}
-                    {product.price}
+                <div className="text-center mt-1.5 flex items-baseline justify-center flex-wrap gap-2 font-label-caps-mono text-sm sm:text-base">
+                  <span className="font-bold text-white leading-none">
+                    {formatPrice(product.price, product.currency)}
                   </span>
+                  {discount && (
+                    <>
+                      <del className="text-xs text-[#71717a] line-through leading-none">
+                        <span className="sr-only">Original price: </span>
+                        {formatPrice(discount.compareAtPrice, product.currency)}
+                      </del>
+                      <span className="self-end mb-[1px] px-1.5 py-0.5 rounded bg-[#fe7c01]/15 text-[#fe7c01] text-[10px] font-bold uppercase tracking-wider leading-none">
+                        Save {formatPrice(discount.savings, product.currency)}
+                      </span>
+                    </>
+                  )}
                 </div>
               </>
             );
@@ -225,9 +242,21 @@ export function ShopCatalog() {
                 />
               </div>
               <div className="space-y-3 text-left">
-                <div className="font-anton text-3xl text-white">
-                  {previewProduct.currency}
-                  {previewProduct.price}
+                <div className="flex items-baseline flex-wrap gap-2.5">
+                  <span className="font-anton text-3xl text-white leading-none">
+                    {formatPrice(previewProduct.price, previewProduct.currency)}
+                  </span>
+                  {previewDiscount && (
+                    <>
+                      <del className="font-anton text-lg text-[#71717a] line-through leading-none">
+                        <span className="sr-only">Original price: </span>
+                        {formatPrice(previewDiscount.compareAtPrice, previewProduct.currency)}
+                      </del>
+                      <span className="self-end mb-[2px] px-2 py-0.5 rounded bg-[#22c55e]/15 border border-[#22c55e]/40 text-[#4ade80] font-label-caps-mono text-[10px] font-bold uppercase tracking-widest leading-none">
+                        {previewDiscount.discountPercent}% OFF
+                      </span>
+                    </>
+                  )}
                 </div>
                 {"summary" in previewProduct && previewProduct.summary && (
                   <p className="text-sm text-[#9ca3af] leading-relaxed">{previewProduct.summary}</p>
@@ -239,7 +268,7 @@ export function ShopCatalog() {
               <a
                 href={buildWhatsAppTemplateUrl("productOrder", {
                   productName: previewProduct.shopTitle,
-                  price: `${previewProduct.currency}${previewProduct.price}`,
+                  price: formatPrice(previewProduct.price, previewProduct.currency),
                   productUrl: getProductUrl(previewProduct.slug),
                 })}
                 target="_blank"

@@ -55,6 +55,7 @@ export interface ProductRecord {
   shopTitle: string;
   title: string;
   price: number;
+  compareAtPrice?: number;
   currency: string;
   badge: string | null;
   sizeLabel: string;
@@ -217,6 +218,24 @@ export function getDetailProducts(): DetailProductRecord[] {
 
 export function getProductBySlug(slug: string): DetailProductRecord | undefined {
   return getDetailProducts().find((p) => p.slug === slug);
+}
+
+/** Format a product price using Indian locale grouping alongside the currency symbol. */
+export function formatPrice(amount: number, currency = "₹"): string {
+  return `${currency}${amount.toLocaleString("en-IN")}`;
+}
+
+/** Compute savings and discount percentage when a higher original price is configured. */
+export function getDiscountSummary(
+  price: number,
+  compareAtPrice?: number
+): { compareAtPrice: number; savings: number; discountPercent: number } | null {
+  if (typeof compareAtPrice !== "number" || compareAtPrice <= price) {
+    return null;
+  }
+  const savings = compareAtPrice - price;
+  const discountPercent = Math.round((savings / compareAtPrice) * 100);
+  return { compareAtPrice, savings, discountPercent };
 }
 
 export function buildWhatsAppUrl(message: string): string {

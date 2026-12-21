@@ -46,6 +46,7 @@ export default function AdminProductsPage() {
             title: p.shopTitle,
             slug: p.slug,
             price: p.price,
+            compareAtPrice: p.compareAtPrice,
             published: true,
             stockStatus: "in_stock",
             badge: p.badge ?? undefined,
@@ -71,6 +72,7 @@ export default function AdminProductsPage() {
         title: item.title,
         slug: item.slug,
         price: item.price,
+        compareAtPrice: item.compareAtPrice,
         published: item.published,
         stockStatus,
         badge: item.badge,
@@ -90,6 +92,7 @@ export default function AdminProductsPage() {
         title: item.title,
         slug: item.slug,
         price: item.price,
+        compareAtPrice: item.compareAtPrice,
         published: nextPublished,
         stockStatus: item.stockStatus,
         badge: item.badge,
@@ -155,7 +158,14 @@ export default function AdminProductsPage() {
                     </h3>
                     <div className="text-xs text-[#71717a] mt-0.5">/{item.slug}/</div>
                   </div>
-                  <span className="font-anton text-2xl text-[#fe7c01]">₹{item.price}</span>
+                  <div className="flex items-baseline gap-2 shrink-0">
+                    <span className="font-anton text-2xl text-[#fe7c01]">₹{item.price}</span>
+                    {typeof item.compareAtPrice === "number" && item.compareAtPrice > item.price && (
+                      <del className="font-anton text-sm text-[#71717a] line-through">
+                        ₹{item.compareAtPrice}
+                      </del>
+                    )}
+                  </div>
                 </div>
 
                 <div className="flex items-center justify-between gap-3 pt-2 border-t border-white/[0.06]">
