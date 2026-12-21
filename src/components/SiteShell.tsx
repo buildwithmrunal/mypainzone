@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { subscribeToNewsletter } from "@/lib/firebase";
-import { SITE_CONTENT, buildWhatsAppTemplateUrl } from "@/lib/content";
+import { SITE_CONTENT } from "@/lib/content";
 import { ProtectedImage } from "@/components/ProtectedImage";
 import { Icon } from "@/components/Icon";
 
@@ -316,16 +316,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             </nav>
           </div>
 
-          <div className="pt-6 border-t border-white/[0.08] flex flex-col space-y-4">
-            <a
-              href={buildWhatsAppTemplateUrl("concierge")}
-              rel="noopener noreferrer"
-              target="_blank"
-              className="w-full py-3 px-4 bg-[#111114] border border-white/[0.1] hover:border-[#fe7c01]/50 rounded text-center font-label-caps-mono text-[11px] uppercase tracking-widest text-[#f4f4f5] flex items-center justify-center gap-2 transition-colors"
-            >
-              <Icon name="whatsapp" className="w-4 h-4 text-[#fe7c01]" />
-              <span>{SITE_CONTENT.navigation.mobileDrawer.conciergeLabel}</span>
-            </a>
+          <div className="pt-6 border-t border-white/[0.08]">
             <div className="text-center font-label-caps-sub text-[10px] text-[#71717a] uppercase tracking-widest">
               {SITE_CONTENT.navigation.mobileDrawer.tagline}
             </div>
@@ -420,13 +411,19 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               <ul className="space-y-2.5 font-body-md text-body-md text-[#9ca3af]">
                 {SITE_CONTENT.footer.certifications.map((cert) => (
                   <li key={cert.label}>
-                    <Link
-                      href={cert.href}
-                      prefetch={false}
-                      className="hover:text-[#fe7c01] transition-colors inline-block text-[#9ca3af]"
-                    >
-                      {cert.label}
-                    </Link>
+                    {cert.href ? (
+                      <Link
+                        href={cert.href}
+                        prefetch={false}
+                        className="hover:text-[#fe7c01] transition-colors inline-block text-[#9ca3af]"
+                      >
+                        {cert.label}
+                      </Link>
+                    ) : (
+                      <span className="inline-block text-[#9ca3af] cursor-default select-none">
+                        {cert.label}
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>
