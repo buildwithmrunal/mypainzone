@@ -337,7 +337,14 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="flex items-center justify-center pt-10">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-10">
+            <Link
+              href="/creators-club/"
+              prefetch={false}
+              className="px-6 py-3 rounded-full border border-white/[0.16] hover:border-[#fe7c01] text-[12px] font-label-caps-mono uppercase tracking-widest text-[#f4f4f5] hover:text-[#fe7c01] transition-all text-center bg-black/40 backdrop-blur-sm"
+            >
+              Program Details →
+            </Link>
             <a
               href={buildWhatsAppTemplateUrl("creatorsClub")}
               target="_blank"

@@ -6,6 +6,8 @@ import productsData from "@/data/products.json";
 import returnsData from "@/data/returns.json";
 import verifyData from "@/data/verify.json";
 import shippingData from "@/data/shipping.json";
+import trainingData from "@/data/training.json";
+import creatorsClubData from "@/data/creators-club.json";
 import whatsappTemplatesData from "@/data/whatsapp-templates.json";
 import mediaManifest from "@/data/media-manifest.json";
 
@@ -206,6 +208,8 @@ export const SHOP_CONTENT = shopData;
 export const RETURNS_CONTENT = returnsData;
 export const VERIFY_CONTENT = verifyData;
 export const SHIPPING_CONTENT = shippingData;
+export const TRAINING_CONTENT = trainingData;
+export const CREATORS_CLUB_CONTENT = creatorsClubData;
 export const WHATSAPP_TEMPLATES = whatsappTemplatesData;
 export type WhatsAppTemplateKey = keyof typeof whatsappTemplatesData;
 export const ALL_PRODUCTS: ProductRecord[] = productsData.products as ProductRecord[];

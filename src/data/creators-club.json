@@ -1,0 +1,79 @@
+{
+  "seo": {
+    "title": "MPZ Creators Club | MY PAIN ZONE®",
+    "description": "A community for fitness creators, athletes, and fitness enthusiasts who believe in consistency, discipline, and meaningful content."
+  },
+  "breadcrumb": {
+    "homeLabel": "Home",
+    "homeHref": "/",
+    "currentLabel": "Creator's Club"
+  },
+  "hero": {
+    "titlePrefix": "MPZ",
+    "titleAccent": "CREATORS CLUB",
+    "scriptLine": "Create. Connect. Grow.",
+    "description": "A community for fitness creators, athletes and fitness enthusiasts who believe in consistency, discipline and meaningful content.",
+    "steps": ["01 CREATE", "02 CONNECT", "03 GROW"],
+    "ctaLabel": "Apply to Creators Club",
+    "ctaHref": "#apply"
+  },
+  "showcase": [
+    {
+      "stepHeadline": "CREATE",
+      "assetId": "creators-club-create",
+      "alt": "Indian fitness creator filming a vertical reel with MY PAIN ZONE Creatine Monohydrate and Moringa Leaf Powder on a smartphone tripod",
+      "tag": "REELS & REVIEWS",
+      "handle": "@Aarav_Trains",
+      "caption": "Recording honest supplement breakdowns and training reels powered by MY PAIN ZONE®."
+    },
+    {
+      "stepHeadline": "CONNECT",
+      "assetId": "creators-club-connect",
+      "alt": "Two Indian fitness creators collaborating over a smartphone beside MY PAIN ZONE Creatine Monohydrate in a dark gym studio",
+      "tag": "COMMUNITY & COLLAB",
+      "handle": "@Meera_Moves",
+      "caption": "Collaborating across strength, mobility, and clean sports nutrition."
+    },
+    {
+      "stepHeadline": "GROW",
+      "assetId": "creators-club-grow",
+      "alt": "Indian fitness creator at a content desk showcasing MY PAIN ZONE Creatine Monohydrate and Ashwagandha Powder",
+      "tag": "BRAND PARTNERSHIP",
+      "handle": "@Kabir_Performance",
+      "caption": "Building long-term creator momentum alongside MY PAIN ZONE®."
+    }
+  ],
+  "benefits": {
+    "eyebrow": "MEMBER VALUE",
+    "heading": "WHAT MEMBERS GET",
+    "items": [
+      "Opportunities to collaborate with MY PAIN ZONE.",
+      "Product sponsorship opportunities.",
+      "Performance-based creator rewards.",
+      "Community recognition and features.",
+      "Opportunities to grow with an emerging sports nutrition brand."
+    ]
+  },
+  "eligibility": {
+    "eyebrow": "ELIGIBILITY",
+    "heading": "WHO CAN APPLY?",
+    "lead": "We welcome creators who:",
+    "items": [
+      "Create fitness, nutrition or wellness content.",
+      "Have an active and authentic audience.",
+      "Maintain consistency in content creation.",
+      "Believe in responsible fitness and nutrition education."
+    ],
+    "callout": "You don’t need millions of followers. We value authenticity, consistency and engagement."
+  },
+  "apply": {
+    "eyebrow": "CREATE. CONNECT. GROW.",
+    "heading": "INTERESTED IN JOINING?",
+    "description": "Apply to the MPZ Creators Club and tell us about your content.",
+    "handleLabel": "Instagram / YouTube Handle",
+    "handlePlaceholder": "@your_handle",
+    "focusLabel": "Content Focus (Optional)",
+    "focusPlaceholder": "e.g. Strength training, nutrition, calisthenics, running",
+    "whatsappLabel": "Apply on WhatsApp"
+  }
+}

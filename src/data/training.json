@@ -1,0 +1,373 @@
+{
+  "seo": {
+    "title": "Training & Coaching Services | MY PAIN ZONE®",
+    "description": "Structured gym, home, online, partner personal training, and 12-week transformation coaching built around your goals and schedule."
+  },
+  "breadcrumb": {
+    "homeLabel": "Home",
+    "homeHref": "/",
+    "currentLabel": "Training & Services"
+  },
+  "hero": {
+    "titlePrefix": "TRAINING",
+    "titleAccent": "& SERVICES",
+    "tagline": "BUILT AROUND YOU. DRIVEN BY PROGRESS.",
+    "lead": "Your fitness journey deserves a structured approach.",
+    "paragraphs": [
+      "At MY PAIN ZONE, we bring together personalised training, professional guidance and consistent accountability to help you work towards your fitness goals.",
+      "Whether you’re looking to build muscle, improve strength, manage body composition or establish a sustainable fitness routine, our coaching is designed around your individual goals, lifestyle and training experience."
+    ],
+    "manifesto": "No random workouts. No one-size-fits-all plans. Just structured coaching and consistent progress.",
+    "primaryCtaLabel": "Explore Our Services",
+    "primaryCtaHref": "#services",
+    "secondaryCtaLabel": "Get Started",
+    "whatsappProgramName": "MPZ Training & Coaching"
+  },
+  "servicesHeading": "OUR COACHING SERVICES",
+  "servicesSubheading": "Select a coaching format below to compare what's included and package pricing.",
+  "gymPt": {
+    "id": "gym-pt",
+    "tabLabel": "01 · Gym PT",
+    "code": "01. PERSONAL TRAINING – GYM",
+    "title": "Personal Attention. Structured Training. Better Execution.",
+    "description": [
+      "Experience one-to-one coaching designed around your fitness goals and individual capabilities.",
+      "Our gym-based personal training focuses on developing strength, improving exercise technique and building a structured training routine."
+    ],
+    "includesHeading": "Your Experience Includes",
+    "includes": [
+      "Individual fitness assessment.",
+      "Personalised workout programming.",
+      "One-to-one exercise supervision.",
+      "Exercise technique and form correction.",
+      "Strength and performance development.",
+      "Training progression and monitoring.",
+      "Regular progress reviews."
+    ],
+    "tableCaption": "Gym Personal Training Coaching Packages",
+    "packageColumnLabel": "Package",
+    "priceColumnLabel": "Investment",
+    "packages": [
+      { "label": "Single Session", "price": "₹800" },
+      { "label": "8 Sessions", "price": "₹5,600" },
+      { "label": "12 Sessions", "price": "₹7,500" },
+      { "label": "16 Sessions", "price": "₹9,600" }
+    ],
+    "notes": [
+      "Session duration: 45–60 minutes.",
+      "Gym membership and access charges are not included."
+    ],
+    "ctaLabel": "Book Personal Training",
+    "whatsappProgram": "01. Personal Training – Gym"
+  },
+  "homePt": {
+    "id": "home-pt",
+    "tabLabel": "02 · Home PT",
+    "code": "02. HOME PERSONAL TRAINING",
+    "title": "Personal Fitness Coaching. Your Space. Your Convenience.",
+    "description": [
+      "Bring structured personal training to your home or residential gym. Designed for individuals who value privacy, convenience and dedicated one-to-one attention.",
+      "Whether you’re a beginner or an experienced fitness enthusiast, your training sessions are planned around your goals, available equipment and fitness level."
+    ],
+    "includesHeading": "Your Experience Includes",
+    "includes": [
+      "Initial fitness and lifestyle assessment.",
+      "Individualised workout sessions.",
+      "One-to-one coaching and exercise guidance.",
+      "Training adapted to available equipment.",
+      "Strength and conditioning development.",
+      "Progress monitoring and feedback."
+    ],
+    "tableCaption": "Home Personal Training Coaching Packages",
+    "packageColumnLabel": "Package",
+    "priceColumnLabel": "Investment",
+    "packages": [
+      { "label": "Single Session", "price": "₹1,200" },
+      { "label": "8 Sessions", "price": "₹9,000" },
+      { "label": "12 Sessions", "price": "₹12,600" },
+      { "label": "16 Sessions", "price": "₹16,000" }
+    ],
+    "notes": [
+      "Session duration: 45–60 minutes.",
+      "Travel availability and additional charges depend on your location. Equipment requirements will be discussed before enrolment."
+    ],
+    "ctaLabel": "Enquire About Home Training",
+    "whatsappProgram": "02. Home Personal Training"
+  },
+  "partnerPt": {
+    "id": "partner-pt",
+    "tabLabel": "03 · Partner PT",
+    "code": "03. PARTNER PERSONAL TRAINING",
+    "title": "Train Together. Stay Accountable. Progress Together.",
+    "description": [
+      "Fitness can be more enjoyable when you have someone alongside you.",
+      "Partner Training allows two individuals to train together under the guidance of a coach, with exercises adapted to their respective fitness levels and goals."
+    ],
+    "includesHeading": "Includes",
+    "includes": [
+      "Initial fitness assessment for both participants.",
+      "Joint training sessions.",
+      "Individual exercise modifications.",
+      "Technique and form guidance.",
+      "Progress monitoring."
+    ],
+    "tableCaption": "Partner Personal Training Packages",
+    "packageColumnLabel": "Package",
+    "priceColumnLabel": "Investment per person",
+    "packages": [
+      { "label": "12 Sessions", "price": "₹5,500" },
+      { "label": "16 Sessions", "price": "₹7,000" }
+    ],
+    "notes": [
+      "Subject to compatible schedules, training requirements and location availability."
+    ],
+    "ctaLabel": "Enquire About Partner Training",
+    "whatsappProgram": "03. Partner Personal Training"
+  },
+  "onlineCoaching": {
+    "id": "online-coaching",
+    "tabLabel": "04 · Online Coaching",
+    "code": "04. ONLINE FITNESS COACHING",
+    "title": "Expert Guidance. Personalized Programming. Anywhere You Train.",
+    "description": [
+      "Your location shouldn’t limit your commitment to fitness. MPZ Online Coaching provides structured fitness guidance remotely, helping you train with a clear plan, regular accountability and progress reviews.",
+      "Whether you train at a commercial gym or at home, your program is developed around your goals, experience, schedule and available equipment."
+    ],
+    "tiers": [
+      {
+        "id": "essential",
+        "name": "MPZ Essential",
+        "price": "₹2,499",
+        "cadence": "/ MONTH",
+        "featured": false,
+        "summary": "A structured starting point for individuals who want a personalised training program.",
+        "includes": [
+          "Initial fitness assessment.",
+          "Personalised workout program.",
+          "Exercise demonstration references.",
+          "Training schedule and progression.",
+          "Monthly progress review.",
+          "Basic training guidance."
+        ],
+        "ctaLabel": "Choose Essential",
+        "whatsappProgram": "Online Coaching — MPZ Essential (₹2,499/mo)"
+      },
+      {
+        "id": "performance",
+        "name": "MPZ Performance",
+        "price": "₹3,999",
+        "cadence": "/ MONTH",
+        "featured": true,
+        "badge": "MOST POPULAR",
+        "summary": "For individuals looking for more consistent coaching, accountability and ongoing program adjustments.",
+        "includes": [
+          "Everything in Essential.",
+          "Weekly progress check-ins.",
+          "Form-check video reviews.",
+          "Workout adjustments when required.",
+          "General nutrition and lifestyle guidance.",
+          "Progress tracking.",
+          "Individual coaching feedback."
+        ],
+        "ctaLabel": "Choose Performance",
+        "whatsappProgram": "Online Coaching — MPZ Performance (₹3,999/mo)"
+      },
+      {
+        "id": "elite",
+        "name": "MPZ Elite",
+        "price": "₹5,999",
+        "cadence": "/ MONTH",
+        "featured": false,
+        "summary": "A higher-touch coaching experience with scheduled one-to-one interaction and more frequent progress reviews.",
+        "includes": [
+          "Everything in Performance.",
+          "Two scheduled one-to-one video consultations monthly.",
+          "Priority scheduled support.",
+          "More frequent progress reviews.",
+          "Detailed monthly performance report.",
+          "Individualised coaching feedback."
+        ],
+        "ctaLabel": "Choose Elite",
+        "whatsappProgram": "Online Coaching — MPZ Elite (₹5,999/mo)"
+      }
+    ],
+    "note": "All online coaching subscriptions cover 30 days. Coaching support is provided according to the selected package and defined communication schedule."
+  },
+  "transformationProgram": {
+    "id": "12-week-program",
+    "tabLabel": "05 · 12-Week Program",
+    "code": "05. MPZ 12-WEEK TRANSFORMATION PROGRAM",
+    "title": "12 Weeks. One Structured Plan. A Commitment to Yourself.",
+    "description": [
+      "Real progress requires more than motivation. It requires a plan, consistency and accountability.",
+      "The MPZ 12-Week Transformation Program is a structured coaching experience designed to help you establish better training habits, improve fitness and work towards your individual goals. Suitable for individuals who want a more organised approach to their fitness journey."
+    ],
+    "phasesHeading": "Your 12-Week Experience",
+    "phases": [
+      {
+        "code": "PHASE 01 – FOUNDATION",
+        "weeks": "Weeks 1–4",
+        "items": [
+          "Initial fitness assessment.",
+          "Goal setting and baseline measurements.",
+          "Personalised training structure.",
+          "Exercise technique and movement fundamentals.",
+          "Establishing training consistency."
+        ]
+      },
+      {
+        "code": "PHASE 02 – PROGRESSION",
+        "weeks": "Weeks 5–8",
+        "items": [
+          "Progressive workout programming.",
+          "Training performance monitoring.",
+          "Weekly accountability check-ins.",
+          "Program adjustments based on progress.",
+          "Lifestyle and recovery habit development."
+        ]
+      },
+      {
+        "code": "PHASE 03 – PERFORMANCE",
+        "weeks": "Weeks 9–12",
+        "items": [
+          "Continued training progression.",
+          "Review of individual performance.",
+          "Consistency and adherence assessment.",
+          "Final measurements and progress evaluation.",
+          "Recommendations for the next training cycle."
+        ]
+      }
+    ],
+    "inclusionsHeading": "Program Inclusions",
+    "inclusions": [
+      "Individual fitness assessment.",
+      "Personalised workout programming.",
+      "Three progressive training phases.",
+      "Weekly accountability check-ins.",
+      "Form-check video reviews.",
+      "Monthly progress assessments.",
+      "General nutrition and lifestyle guidance.",
+      "Final progress report."
+    ],
+    "investmentLabel": "PROGRAM INVESTMENT",
+    "price": "₹11,999",
+    "investmentSubtitle": "12-week online coaching program.",
+    "ctaLabel": "Apply for the 12-Week Program",
+    "whatsappProgram": "05. MPZ 12-Week Transformation Program (₹11,999)",
+    "disclaimer": "This is a coaching program, not a guaranteed body-transformation outcome. Individual results vary depending on consistency, adherence, recovery and other individual factors."
+  },
+  "coach": {
+    "eyebrow": "MEET YOUR COACH",
+    "name": "TANMAY MISALE",
+    "role": "FOUNDER – MY PAIN ZONE",
+    "portraitAssetId": "founder-tanmay",
+    "portraitAlt": "Tanmay Misale — Founder & Coach at MY PAIN ZONE",
+    "lead": "Fitness is more than lifting weights. It’s about understanding your body, developing discipline and building habits that last.",
+    "paragraphs": [
+      "My experience in gym environments and working with fitness clients has shaped my practical approach to training, consistency and performance.",
+      "Through MY PAIN ZONE, my objective is to make structured fitness guidance accessible to individuals who are serious about improving themselves.",
+      "I believe every individual deserves an approach that considers their goals, experience, lifestyle and capabilities."
+    ],
+    "philosophyLabel": "MY COACHING PHILOSOPHY",
+    "philosophyQuote": "Understand the individual. Build the structure. Track the progress. Stay consistent."
+  },
+  "whyHeading": "WHY MPZ COACHING?",
+  "whyPillars": [
+    {
+      "code": "01",
+      "title": "Personalized Approach",
+      "description": "Training programs are developed around individual goals, fitness levels and available resources."
+    },
+    {
+      "code": "02",
+      "title": "Structured Programming",
+      "description": "A clear training structure with planned progression rather than random workouts."
+    },
+    {
+      "code": "03",
+      "title": "Accountability",
+      "description": "Regular check-ins and progress reviews to help maintain consistency."
+    },
+    {
+      "code": "04",
+      "title": "Progress Tracking",
+      "description": "Monitor training performance, adherence and individual fitness milestones."
+    },
+    {
+      "code": "05",
+      "title": "Long-Term Thinking",
+      "description": "Build sustainable training habits instead of relying on temporary motivation."
+    }
+  ],
+  "stepsHeading": "HOW TO GET STARTED",
+  "steps": [
+    {
+      "code": "01",
+      "title": "Make an Enquiry",
+      "description": "Tell us about your fitness goals and preferred coaching service."
+    },
+    {
+      "code": "02",
+      "title": "Complete Your Assessment",
+      "description": "Share your training history, lifestyle, schedule and relevant fitness information."
+    },
+    {
+      "code": "03",
+      "title": "Choose Your Program",
+      "description": "Select a coaching package suited to your goals and requirements."
+    },
+    {
+      "code": "04",
+      "title": "Begin Your Coaching Journey",
+      "description": "Receive your personalised training structure and begin working towards your goals."
+    },
+    {
+      "code": "05",
+      "title": "Review Your Progress",
+      "description": "Track your consistency, training performance and progress through scheduled reviews."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can beginners join MPZ Coaching?",
+      "answer": "Absolutely. Coaching options are available for beginners as well as individuals with previous training experience. Programs are adapted to individual capabilities."
+    },
+    {
+      "question": "Can I enrol if I live outside Pune?",
+      "answer": "Yes. Online coaching is available remotely, subject to coaching capacity and service availability."
+    },
+    {
+      "question": "Does personal training include gym membership?",
+      "answer": "No. Gym membership and access charges are separate."
+    },
+    {
+      "question": "Does home personal training include equipment?",
+      "answer": "Equipment availability will be discussed before enrolment. Training can be adapted to suitable equipment available at your location."
+    },
+    {
+      "question": "Do you provide diet plans?",
+      "answer": "General nutrition education and lifestyle guidance are included according to the selected service and the coach’s qualifications. Clinical and therapeutic nutrition requirements should be addressed by a qualified registered dietitian."
+    },
+    {
+      "question": "How frequently will my workout be updated?",
+      "answer": "Workout adjustments depend on your selected package, training progression and individual requirements."
+    },
+    {
+      "question": "Are results guaranteed?",
+      "answer": "No. Individual results vary. Training consistency, recovery, lifestyle and adherence all influence outcomes."
+    },
+    {
+      "question": "How can I enrol?",
+      "answer": "Submit an enquiry through our website. Our team will contact you to understand your requirements and discuss the appropriate coaching package."
+    }
+  ],
+  "finalCta": {
+    "eyebrow": "TRAIN WITH MPZ.",
+    "titlePrefix": "YOUR FITNESS JOURNEY DESERVES ",
+    "titleAccent": "A PLAN.",
+    "description": "Stop depending on random workouts. Start building a structured approach to your fitness.",
+    "primaryLabel": "Explore Coaching",
+    "primaryHref": "#services",
+    "whatsappLabel": "Contact Us on WhatsApp"
+  }
+}

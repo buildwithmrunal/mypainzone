@@ -103,6 +103,30 @@
     "height": 512,
     "bytes": 35575
   },
+  "creators-club-connect": {
+    "id": "creators-club-connect",
+    "vaultPath": "/media/creators-club-connect.jpg",
+    "mimeType": "image/jpeg",
+    "width": 864,
+    "height": 1152,
+    "bytes": 581722
+  },
+  "creators-club-create": {
+    "id": "creators-club-create",
+    "vaultPath": "/media/creators-club-create.jpg",
+    "mimeType": "image/jpeg",
+    "width": 864,
+    "height": 1152,
+    "bytes": 593441
+  },
+  "creators-club-grow": {
+    "id": "creators-club-grow",
+    "vaultPath": "/media/creators-club-grow.jpg",
+    "mimeType": "image/jpeg",
+    "width": 864,
+    "height": 1152,
+    "bytes": 567415
+  },
   "founder-tanmay": {
     "id": "founder-tanmay",
     "vaultPath": "/media/founder-tanmay.jpg",

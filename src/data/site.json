@@ -25,9 +25,9 @@
   "navigation": {
     "items": [
       { "label": "Shop", "href": "/shop", "matchPrefix": "/shop" },
-      { "label": "Training & Services", "href": "", "matchPrefix": "" },
+      { "label": "Training & Services", "href": "/training/", "matchPrefix": "/training" },
       { "label": "Verify", "href": "/verify/", "matchPrefix": "/verify" },
-      { "label": "Creator's Club", "href": "", "isPill": true, "matchPrefix": "" },
+      { "label": "Creator's Club", "href": "/creators-club/", "isPill": true, "matchPrefix": "/creators-club" },
       { "label": "About Us", "href": "", "matchPrefix": "" },
       { "label": "Our Story", "href": "", "matchPrefix": "" }
     ],

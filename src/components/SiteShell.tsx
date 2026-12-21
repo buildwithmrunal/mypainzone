@@ -167,7 +167,12 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                     key={item.label}
                     href={item.href}
                     prefetch={false}
-                    className="group relative inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#18181b] border border-white/[0.08] hover:border-[#fe7c01]/40 transition-all font-label-caps-mono text-label-caps-mono text-[#fe7c01] uppercase tracking-widest"
+                    aria-current={active ? "page" : undefined}
+                    className={`group relative inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#18181b] border transition-all font-label-caps-mono text-label-caps-mono text-[#fe7c01] uppercase tracking-widest ${
+                      active
+                        ? "border-[#fe7c01] shadow-[0_0_16px_rgba(254,124,1,0.25)]"
+                        : "border-white/[0.08] hover:border-[#fe7c01]/40"
+                    }`}
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-[#fe7c01] animate-pulse" />
                     <span>{item.label}</span>
@@ -289,7 +294,10 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                       href={item.href}
                       prefetch={false}
                       onClick={closeDrawer}
-                      className="flex items-center justify-between font-body-md font-light text-base tracking-wide text-[#fe7c01] uppercase py-1.5 border-b border-white/[0.04]"
+                      aria-current={active ? "page" : undefined}
+                      className={`flex items-center justify-between font-body-md font-light text-base tracking-wide text-[#fe7c01] uppercase py-1.5 border-b border-white/[0.04] ${
+                        active ? "pl-3 border-l-2 border-l-[#fe7c01]" : ""
+                      }`}
                     >
                       <span>{item.label}</span>
                       <span className="w-2 h-2 rounded-full bg-[#fe7c01] animate-pulse" />

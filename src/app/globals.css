@@ -247,6 +247,32 @@ dialog.mpz-promo-modal::backdrop {
   z-index: 0;
 }
 
+.mpz-tablist {
+  display: flex;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  scroll-snap-type: inline proximity;
+  scrollbar-width: none;
+}
+
+.mpz-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.mpz-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.mpz-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  border-block-end: 2px solid #fe7c01;
+}
+
 @keyframes promoModalPop {
   0% {
     opacity: 0;
