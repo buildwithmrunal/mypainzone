@@ -1,0 +1,140 @@
+{
+  "seo": {
+    "title": "Our Story | MY PAIN ZONE®",
+    "description": "MyPainZone (MPZ) is a father-son journey bringing a passion for agriculture and natural nutrition together with a vision for fitness, sports nutrition and performance."
+  },
+  "breadcrumb": {
+    "homeLabel": "Home",
+    "homeHref": "/",
+    "currentLabel": "Our Story"
+  },
+  "hero": {
+    "eyebrow": "OUR STORY",
+    "titleLine1": "TWO GENERATIONS. ONE VISION.",
+    "titleAccent": "A JOURNEY BUILT ON PURPOSE.",
+    "paragraphs": [
+      "Every meaningful journey begins with a belief. Ours began with a connection to nature, a passion for wellness, and the ambition to build something lasting.",
+      "MyPainZone (MPZ) is a father-son journey that brings together a love for agriculture and natural nutrition with a vision for fitness, sports nutrition and performance."
+    ],
+    "ctaPrimaryLabel": "Read the Journey",
+    "ctaPrimaryHref": "#journey-began",
+    "ctaSecondaryLabel": "Family Legacy",
+    "ctaSecondaryHref": "#family-legacy",
+    "timeline": {
+      "label": "THE MPZ TIMELINE",
+      "est": "EST. 2020",
+      "items": [
+        {
+          "icon": "agriculture",
+          "tag": "THE ROOTS",
+          "text": "Anand Misale's lifelong passion for farming and natural ingredients."
+        },
+        {
+          "icon": "eco",
+          "tag": "2020 · FIRST STEP",
+          "text": "Moringa Powder launched as the very first MPZ product."
+        },
+        {
+          "icon": "sports_gymnastics",
+          "tag": "THE EVOLUTION",
+          "text": "Expanding into sports nutrition, fitness and structured coaching."
+        }
+      ]
+    }
+  },
+  "journeyBegan": {
+    "eyebrow": "THE FOUNDATION",
+    "heading": "WHERE OUR JOURNEY BEGAN",
+    "lead": "The roots of MPZ lie in agriculture.",
+    "paragraphs": [
+      "My father, Anand Misale, has always had a deep passion for farming and natural products. His interest in agriculture introduced us to the value of natural ingredients and their place in everyday nutrition.",
+      "His passion became an important part of the foundation on which MPZ was built."
+    ],
+    "portrait": {
+      "imageAssetId": "anand-misale",
+      "imageAlt": "Anand Misale — Father and Agricultural Foundation of MyPainZone",
+      "name": "ANAND MISALE",
+      "caption": "Passion for Agriculture & Natural Ingredients",
+      "icon": "agriculture"
+    }
+  },
+  "firstProduct": {
+    "eyebrow": "2020 MILESTONE",
+    "headingLine1": "OUR FIRST PRODUCT.",
+    "headingAccent": "OUR FIRST STEP.",
+    "paragraphs": [
+      "In 2020, we took our first step with Moringa Powder — the first product introduced under the MPZ name.",
+      "It represented more than a product launch. It reflected our belief in exploring natural nutrition and making it part of a larger wellness journey."
+    ],
+    "quote": "That first step gave us a direction. The journey gave us a bigger vision.",
+    "product": {
+      "imageAssetId": "moringa-pdp-showcase",
+      "imageAlt": "MPZ Moringa Leaf Powder — First Product Launched in 2020",
+      "tagLabel": "2020 · FIRST LAUNCH",
+      "title": "MORINGA LEAF POWDER",
+      "badge": "ORIGIN"
+    }
+  },
+  "biggerVision": {
+    "eyebrow": "THE NEXT CHAPTER",
+    "headingLine1": "A VISION FOR",
+    "headingAccent": "SOMETHING BIGGER",
+    "paragraphs": [
+      "My passion for fitness and the sports nutrition industry shaped the next chapter of MPZ.",
+      "I wanted to build a brand that goes beyond selling products — a brand that understands the needs of people who train, work towards their goals and believe in continuous improvement.",
+      "Combining my father's connection with agriculture and natural nutrition with my vision for fitness and performance, MPZ began evolving into a broader wellness brand."
+    ],
+    "portrait": {
+      "imageAssetId": "founder-tanmay",
+      "imageAlt": "MyPainZone Founder — Son's Vision for Fitness & Sports Nutrition",
+      "tagLabel": "NEXT GENERATION",
+      "caption": "Fitness, Sports Nutrition & Brand Vision",
+      "icon": "bolt"
+    }
+  },
+  "growingVision": {
+    "eyebrow": "GROWING VISION",
+    "headingLine1": "FROM NATURAL NUTRITION TO",
+    "headingAccent": "SPORTS PERFORMANCE",
+    "intro": "Today, MPZ represents our growing vision across:",
+    "pillars": [
+      {
+        "icon": "eco",
+        "title": "NATURAL NUTRITION",
+        "description": "Exploring nutrition rooted in nature.",
+        "tag": "ROOTED IN AGRICULTURE"
+      },
+      {
+        "icon": "bolt",
+        "title": "SPORTS NUTRITION",
+        "description": "Supporting fitness and performance goals.",
+        "tag": "PERFORMANCE DRIVEN"
+      },
+      {
+        "icon": "sports_gymnastics",
+        "title": "FITNESS & COACHING",
+        "description": "Helping individuals approach training with structure and consistency.",
+        "tag": "DISCIPLINE & STRUCTURE"
+      }
+    ],
+    "closingLine": "Our journey continues to evolve, but our commitment to building with purpose remains the same."
+  },
+  "familyLegacy": {
+    "eyebrow": "TWO GENERATIONS",
+    "headingLine1": "MORE THAN A BUSINESS.",
+    "headingAccent": "A FAMILY LEGACY.",
+    "paragraphs": [
+      "MPZ is a story of two generations bringing different strengths to one shared vision.",
+      "A father's passion for agriculture. A son's ambition to build a brand. And a common belief that meaningful things take time, effort and consistency.",
+      "We know we are still at the beginning of our journey. There is much more to learn, build and achieve."
+    ],
+    "closingLinePrefix": "But every great journey starts somewhere.",
+    "closingLineBold": "Ours started with Moringa. Our vision goes far beyond it.",
+    "welcomeLine": "MYPAINZONE — MPZ",
+    "tagline": "ROOTED IN NATURE. DRIVEN BY PERFORMANCE. BUILT FOR THE JOURNEY.",
+    "ctaPrimaryLabel": "Explore Nutrition Range",
+    "ctaPrimaryHref": "/shop",
+    "ctaSecondaryLabel": "About MyPainZone",
+    "ctaSecondaryHref": "/about/"
+  }
+}

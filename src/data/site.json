@@ -29,8 +29,8 @@
       { "label": "Training & Services", "href": "", "matchPrefix": "" },
       { "label": "Verify", "href": "/verify/", "matchPrefix": "/verify" },
       { "label": "Creator's Club", "href": "", "isPill": true, "matchPrefix": "" },
-      { "label": "About Us", "href": "", "matchPrefix": "" },
-      { "label": "Our Story", "href": "", "matchPrefix": "" }
+      { "label": "About Us", "href": "/about/", "matchPrefix": "/about" },
+      { "label": "Our Story", "href": "/our-story/", "matchPrefix": "/our-story" }
     ],
     "mobileDrawer": {
       "conciergeLabel": "WhatsApp Concierge",
