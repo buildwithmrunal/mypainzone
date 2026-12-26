@@ -57,6 +57,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`dark scroll-smooth ${anton.variable} ${manrope.variable} ${alexBrush.variable} ${playfairDisplay.variable}`}
     >
       <body className="bg-[#050505] font-body-md text-[#f4f4f5] antialiased selection:bg-[#fe7c01] selection:text-black">

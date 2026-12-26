@@ -1,0 +1,144 @@
+{
+  "seo": {
+    "title": "About Us | MY PAIN ZONE®",
+    "description": "MyPainZone (MPZ) is a nutrition, fitness and wellness brand built on natural nutrition, sports nutrition and structured training — engineered by purpose, driven by progress."
+  },
+  "breadcrumb": {
+    "homeLabel": "Home",
+    "homeHref": "/",
+    "currentLabel": "About Us"
+  },
+  "hero": {
+    "eyebrow": "ABOUT MYPAINZONE",
+    "titleLine1": "ENGINEERED BY PURPOSE.",
+    "titleAccent": "DRIVEN BY PROGRESS.",
+    "paragraphs": [
+      "MyPainZone (MPZ) is a nutrition, fitness and wellness brand built on the belief that better performance begins with better choices.",
+      "We bring together natural nutrition, sports nutrition and fitness solutions under one vision — to support individuals who are committed to becoming stronger, healthier and better versions of themselves.",
+      "Our approach goes beyond products. We believe in informed nutrition, responsible product development, consistent training and a lifestyle built around long-term progress."
+    ],
+    "quote": "We are building MPZ with a clear purpose: to create a brand that people can trust, grow with and be proud to be associated with.",
+    "ctaPrimaryLabel": "Explore Our Expertise",
+    "ctaPrimaryHref": "#expertise",
+    "ctaSecondaryLabel": "The MPZ Philosophy",
+    "ctaSecondaryHref": "#philosophy",
+    "imageAssetId": "about-hero-products",
+    "imageAlt": "MY PAIN ZONE® product lineup: Creatine Monohydrate, Moringa Leaf, Beet Root and Ashwagandha powders",
+    "imageCaptionEyebrow": "MYPAINZONE® VISION",
+    "imageCaptionText": "Built for Trust & Long-Term Progress"
+  },
+  "expertise": {
+    "eyebrow": "THREE INTEGRATED PILLARS",
+    "heading": "OUR EXPERTISE",
+    "description": "Uniting nature-backed nutrition, performance science, and structured coaching into one cohesive ecosystem.",
+    "pillars": [
+      {
+        "icon": "eco",
+        "imageAssetId": "about-expertise-natural",
+        "imageAlt": "Natural roots, herbs and superfood powders in bowls on slate",
+        "title": "NATURAL NUTRITION",
+        "description": "Inspired by the potential of nature, we explore nutritional products that complement everyday wellness. Our focus is on responsible product practices, quality and transparency.",
+        "tagLeft": "EVERYDAY WELLNESS",
+        "tagRight": "PURE & TRANSPARENT"
+      },
+      {
+        "icon": "bolt",
+        "imageAssetId": "creatine-tilted-jar",
+        "imageAlt": "MY PAIN ZONE® Micronised Creatine Monohydrate tub with scoop",
+        "imageFit": "contain",
+        "title": "SPORTS NUTRITION",
+        "description": "Performance demands consistency. Our sports nutrition range is developed with the needs of active individuals, fitness enthusiasts and athletes in mind.",
+        "tagLeft": "ACTIVE PERFORMANCE",
+        "tagRight": "ATHLETE-READY"
+      },
+      {
+        "icon": "sports_gymnastics",
+        "imageAssetId": "about-expertise-fitness",
+        "imageAlt": "Athlete gripping a knurled barbell in dramatic gym lighting",
+        "title": "FITNESS & PERFORMANCE",
+        "description": "Through structured training and personalised coaching, we aim to help individuals approach their fitness goals with greater clarity, discipline and consistency.",
+        "tagLeft": "PERSONALISED COACHING",
+        "tagRight": "CLARITY & DISCIPLINE"
+      }
+    ]
+  },
+  "philosophy": {
+    "eyebrow": "THE MPZ PHILOSOPHY",
+    "headingLine1": "PROGRESS IS A PROCESS.",
+    "headingAccent": "NOT A SHORTCUT.",
+    "paragraphs": [
+      "We believe lasting results are built through discipline, knowledge and consistency.",
+      "Every individual has a different starting point, different goals and a different journey. That is why we believe in making thoughtful choices rather than following temporary trends.",
+      "At MPZ, we stand for a more informed and sustainable approach to nutrition, training and personal development."
+    ],
+    "imageAssetId": "about-philosophy-studio",
+    "imageAlt": "MY PAIN ZONE shaker with a weight plate, a bowl of green powder and a wooden scoop on dark slate",
+    "captionEyebrow": "DISCIPLINE & CONSISTENCY",
+    "captionText": "Informed Daily Practice"
+  },
+  "commitments": {
+    "eyebrow": "WHAT WE STAND FOR",
+    "heading": "OUR CORE COMMITMENTS",
+    "backgroundAssetId": "creatine-lab-testing",
+    "featured": [
+      {
+        "icon": "verified",
+        "title": "QUALITY WITHOUT COMPROMISE",
+        "description": "We place importance on product quality, responsible practices and continuous improvement at every stage of our journey."
+      },
+      {
+        "icon": "visibility",
+        "title": "TRANSPARENCY BY PRINCIPLE",
+        "description": "We believe trust is earned through honest communication, clear product information and accountability."
+      }
+    ],
+    "secondary": [
+      {
+        "icon": "lightbulb",
+        "title": "PURPOSE-DRIVEN INNOVATION",
+        "description": "We continuously explore better ways to serve evolving nutrition, fitness and performance needs."
+      },
+      {
+        "icon": "groups",
+        "title": "CUSTOMER-FOCUSED THINKING",
+        "description": "Our customers are at the centre of what we build. We aim to create meaningful experiences through our products, services and support."
+      },
+      {
+        "icon": "trending_up",
+        "title": "LONG-TERM VISION",
+        "description": "We are not here to follow every trend. We are here to build something meaningful, sustainable and enduring."
+      }
+    ]
+  },
+  "missionVision": {
+    "mission": {
+      "icon": "flag",
+      "label": "OUR MISSION",
+      "text": "To elevate everyday wellness and fitness through thoughtfully developed nutrition products, structured fitness solutions and a commitment to quality, transparency and continuous improvement.",
+      "footer": "THOUGHTFUL NUTRITION & STRUCTURED SOLUTIONS",
+      "imageAssetId": "hero-gym-atmosphere",
+      "imageAlt": "MyPainZone training environment"
+    },
+    "vision": {
+      "icon": "explore",
+      "label": "OUR VISION",
+      "text": "To establish MyPainZone as a globally recognised and trusted name in natural nutrition, sports nutrition and fitness — creating a lasting impact on the way people approach health, performance and wellness.",
+      "footer": "GLOBAL TRUST IN HEALTH & PERFORMANCE",
+      "imageAssetId": "founder-tanmay",
+      "imageAlt": "MyPainZone founder portrait"
+    }
+  },
+  "closing": {
+    "heading": "BUILT FOR THOSE WHO REFUSE TO STAND STILL.",
+    "paragraphs": [
+      "Whether you are taking your first step towards fitness, pursuing athletic performance or building a healthier lifestyle, your journey deserves the right approach.",
+      "We are here to support the process — one choice, one effort and one milestone at a time."
+    ],
+    "welcomeLine": "WELCOME TO MYPAINZONE.",
+    "tagline": "ROOTED IN NATURE. DRIVEN BY PERFORMANCE. BUILT FOR PROGRESS.",
+    "ctaPrimaryLabel": "Explore Nutrition Range",
+    "ctaPrimaryHref": "/shop/",
+    "ctaSecondaryLabel": "Training & Coaching",
+    "ctaSecondaryHref": "#expertise"
+  }
+}

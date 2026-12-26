@@ -27,7 +27,15 @@ export type IconName =
   | "mail"
   | "close"
   | "menu"
-  | "chevron_down";
+  | "chevron_down"
+  | "visibility"
+  | "lightbulb"
+  | "groups"
+  | "trending_up"
+  | "flag"
+  | "explore"
+  | "agriculture"
+  | "arrow_downward";
 
 interface IconProps {
   name: IconName | string;
@@ -216,6 +224,65 @@ export function Icon({ name, className = "w-5 h-5" }: IconProps) {
           <path d="M9 3h6" />
           <path d="M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3" />
           <path d="M7.5 15h9" />
+        </svg>
+      );
+    case "visibility":
+      return (
+        <svg aria-hidden="true" className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+          <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+      );
+    case "lightbulb":
+      return (
+        <svg aria-hidden="true" className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+          <path d="M9 18h6M10 21h4M8 13a4 4 0 1 1 8 0c0 1.8-1 2.5-1.6 3.4-.4.6-.4 1.1-.4 1.6H10c0-.5 0-1-.4-1.6C8.98 15.5 8 14.8 8 13Z" />
+        </svg>
+      );
+    case "groups":
+      return (
+        <svg aria-hidden="true" className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="9" cy="8" r="3" />
+          <circle cx="17" cy="9" r="2.4" />
+          <path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" />
+          <path d="M15.5 14.8c2.6.3 4.5 2.2 4.5 5.2" />
+        </svg>
+      );
+    case "trending_up":
+      return (
+        <svg aria-hidden="true" className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+          <polyline points="3 17 9 11 13 15 21 6" />
+          <polyline points="15 6 21 6 21 12" />
+        </svg>
+      );
+    case "flag":
+      return (
+        <svg aria-hidden="true" className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+          <path d="M5 21V4" />
+          <path d="M5 4h13l-3 4 3 4H5" />
+        </svg>
+      );
+    case "explore":
+      return (
+        <svg aria-hidden="true" className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M15 9l-3 6-3-2 3-6 3 2z" />
+        </svg>
+      );
+    case "agriculture":
+      return (
+        <svg aria-hidden="true" className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 22v-9" />
+          <path d="M12 13c0-4 3-6 6-6-1 4-2.5 6-6 6Z" />
+          <path d="M12 16c0-3.2-2.4-4.8-5-4.8.8 3.2 2 4.8 5 4.8Z" />
+          <path d="M5 22h14" />
+        </svg>
+      );
+    case "arrow_downward":
+      return (
+        <svg aria-hidden="true" className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 4v16" />
+          <path d="M6 14l6 6 6-6" />
         </svg>
       );
     default:

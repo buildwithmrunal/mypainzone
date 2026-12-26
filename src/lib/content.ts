@@ -4,6 +4,8 @@ import homepageData from "@/data/homepage.json";
 import shopData from "@/data/shop.json";
 import productsData from "@/data/products.json";
 import returnsData from "@/data/returns.json";
+import aboutData from "@/data/about.json";
+import ourStoryData from "@/data/our-story.json";
 import verifyData from "@/data/verify.json";
 import shippingData from "@/data/shipping.json";
 import trainingData from "@/data/training.json";
@@ -206,6 +208,8 @@ export const SITE_CONTENT = {
 export const HOMEPAGE_CONTENT = homepageData;
 export const SHOP_CONTENT = shopData;
 export const RETURNS_CONTENT = returnsData;
+export const ABOUT_CONTENT = aboutData;
+export const OUR_STORY_CONTENT = ourStoryData;
 export const VERIFY_CONTENT = verifyData;
 export const SHIPPING_CONTENT = shippingData;
 export const TRAINING_CONTENT = trainingData;

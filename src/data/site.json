@@ -28,8 +28,8 @@
       { "label": "Training & Services", "href": "/training/", "matchPrefix": "/training" },
       { "label": "Verify", "href": "/verify/", "matchPrefix": "/verify" },
       { "label": "Creator's Club", "href": "/creators-club/", "isPill": true, "matchPrefix": "/creators-club" },
-      { "label": "About Us", "href": "", "matchPrefix": "" },
-      { "label": "Our Story", "href": "", "matchPrefix": "" }
+      { "label": "About Us", "href": "/about/", "matchPrefix": "/about" },
+      { "label": "Our Story", "href": "/our-story/", "matchPrefix": "/our-story" }
     ],
     "mobileDrawer": {
       "tagline": "Discipline Over Comfort"
