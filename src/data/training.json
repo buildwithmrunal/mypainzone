@@ -18,16 +18,27 @@
       "Whether you’re looking to build muscle, improve strength, manage body composition or establish a sustainable fitness routine, our coaching is designed around your individual goals, lifestyle and training experience."
     ],
     "manifesto": "No random workouts. No one-size-fits-all plans. Just structured coaching and consistent progress.",
-    "primaryCtaLabel": "Explore Our Services",
-    "primaryCtaHref": "#services",
+    "primaryCtaLabel": "Online Coaching",
+    "primaryCtaHref": "#online-coaching",
+    "personalTrainingCtaLabel": "Personal Training",
+    "personalTrainingCtaHref": "#personal-training",
     "secondaryCtaLabel": "Get Started",
     "whatsappProgramName": "MPZ Training & Coaching"
   },
-  "servicesHeading": "OUR COACHING SERVICES",
-  "servicesSubheading": "Select a coaching format below to compare what's included and package pricing.",
+  "onlineSection": {
+    "id": "online-coaching",
+    "eyebrow": "01 // ONLINE COACHING",
+    "heading": "ONLINE COACHING",
+    "subheading": "Structured monthly coaching plans and a guided 12-week transformation program — wherever you train."
+  },
+  "personalTrainingSection": {
+    "id": "personal-training",
+    "eyebrow": "02 // PERSONAL TRAINING",
+    "heading": "PERSONAL TRAINING",
+    "subheading": "In-person gym, home, and partner coaching tailored to your schedule, movement technique, and strength goals."
+  },
   "gymPt": {
     "id": "gym-pt",
-    "tabLabel": "01 · Gym PT",
     "code": "01. PERSONAL TRAINING – GYM",
     "title": "Personal Attention. Structured Training. Better Execution.",
     "description": [
@@ -58,11 +69,10 @@
       "Gym membership and access charges are not included."
     ],
     "ctaLabel": "Book Personal Training",
-    "whatsappProgram": "01. Personal Training – Gym"
+    "whatsappProgram": "Personal Training – Gym"
   },
   "homePt": {
     "id": "home-pt",
-    "tabLabel": "02 · Home PT",
     "code": "02. HOME PERSONAL TRAINING",
     "title": "Personal Fitness Coaching. Your Space. Your Convenience.",
     "description": [
@@ -92,11 +102,10 @@
       "Travel availability and additional charges depend on your location. Equipment requirements will be discussed before enrolment."
     ],
     "ctaLabel": "Enquire About Home Training",
-    "whatsappProgram": "02. Home Personal Training"
+    "whatsappProgram": "Home Personal Training"
   },
   "partnerPt": {
     "id": "partner-pt",
-    "tabLabel": "03 · Partner PT",
     "code": "03. PARTNER PERSONAL TRAINING",
     "title": "Train Together. Stay Accountable. Progress Together.",
     "description": [
@@ -122,12 +131,11 @@
       "Subject to compatible schedules, training requirements and location availability."
     ],
     "ctaLabel": "Enquire About Partner Training",
-    "whatsappProgram": "03. Partner Personal Training"
+    "whatsappProgram": "Partner Personal Training"
   },
   "onlineCoaching": {
-    "id": "online-coaching",
-    "tabLabel": "04 · Online Coaching",
-    "code": "04. ONLINE FITNESS COACHING",
+    "id": "online-fitness-coaching",
+    "code": "MONTHLY COACHING PLANS",
     "title": "Expert Guidance. Personalized Programming. Anywhere You Train.",
     "description": [
       "Your location shouldn’t limit your commitment to fitness. MPZ Online Coaching provides structured fitness guidance remotely, helping you train with a clear plan, regular accountability and progress reviews.",
@@ -195,8 +203,7 @@
   },
   "transformationProgram": {
     "id": "12-week-program",
-    "tabLabel": "05 · 12-Week Program",
-    "code": "05. MPZ 12-WEEK TRANSFORMATION PROGRAM",
+    "code": "MPZ 12-WEEK TRANSFORMATION PROGRAM",
     "title": "12 Weeks. One Structured Plan. A Commitment to Yourself.",
     "description": [
       "Real progress requires more than motivation. It requires a plan, consistency and accountability.",
@@ -253,7 +260,7 @@
     "price": "₹11,999",
     "investmentSubtitle": "12-week online coaching program.",
     "ctaLabel": "Apply for the 12-Week Program",
-    "whatsappProgram": "05. MPZ 12-Week Transformation Program (₹11,999)",
+    "whatsappProgram": "MPZ 12-Week Transformation Program (₹11,999)",
     "disclaimer": "This is a coaching program, not a guaranteed body-transformation outcome. Individual results vary depending on consistency, adherence, recovery and other individual factors."
   },
   "coach": {
@@ -367,7 +374,7 @@
     "titleAccent": "A PLAN.",
     "description": "Stop depending on random workouts. Start building a structured approach to your fitness.",
     "primaryLabel": "Explore Coaching",
-    "primaryHref": "#services",
+    "primaryHref": "#online-coaching",
     "whatsappLabel": "Contact Us on WhatsApp"
   }
 }
